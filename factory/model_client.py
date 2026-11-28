@@ -165,7 +165,7 @@ class ModelClient:
         self.model = model or os.environ.get("FACTORY_MODEL")
         self._bedrock = BedrockConverse(self.model.split("/", 1)[1]) if (self.model or "").startswith("bedrock/") else None
         self._cli = OpencodeCLI(self.model) if self._bedrock is None and uses_opencode_cli(self.model) else None
-        base = os.environ.get("FACTORY_MODEL_URL", "https://api.openai.com/v1")
+        base = os.environ.get("FACTORY_MODEL_URL", "https://api.openai.com/v1").strip()
         url = urlsplit(base)
         if (not url.hostname or url.username or url.password or url.query or url.fragment
                 or (url.scheme != "https" and not (
@@ -176,20 +176,33 @@ class ModelClient:
         self.key = os.environ.get("FACTORY_MODEL_KEY")
         if self.key is None and url.hostname == "api.openai.com":
             self.key = os.environ.get("OPENAI_API_KEY")
+        self.key = self.key.strip() if self.key else None
 
     def _request(self, route: str, data: dict | None = None) -> dict:
+        import time
+
         headers = {"Content-Type": "application/json"}
         if self.key:
             headers["Authorization"] = f"Bearer {self.key}"
-        request = Request(self.base_url + route, headers=headers,
-                          data=None if data is None else json.dumps(data).encode("utf-8"))
-        try:
-            with build_opener(_NoRedirect()).open(request, timeout=180) as response:
-                return json.load(response)
-        except HTTPError as exc:
-            raise ModelProviderError(f"Model provider returned HTTP {exc.code}") from exc
-        except (URLError, OSError, ValueError) as exc:
-            raise ModelProviderError("Could not read a response from the model provider") from exc
+        payload = None if data is None else json.dumps(data).encode("utf-8")
+        for attempt in range(4):
+            request = Request(self.base_url + route, headers=headers, data=payload)
+            try:
+                with build_opener(_NoRedirect()).open(request, timeout=180) as response:
+                    return json.load(response)
+            except HTTPError as exc:
+                if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
+                    retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                    delay = min(30.0, float(retry_after)) if (retry_after and retry_after.isdigit()) else 5 * 2 ** attempt
+                    time.sleep(delay)
+                    continue
+                raise ModelProviderError(f"Model provider returned HTTP {exc.code}") from exc
+            except (URLError, OSError, ValueError) as exc:
+                if attempt < 3:
+                    time.sleep(5 * 2 ** attempt)
+                    continue
+                raise ModelProviderError("Could not read a response from the model provider") from exc
+        raise ModelProviderError("Model provider gave up after retries")
 
     def models(self) -> list[str]:
         try:

@@ -1,0 +1,100 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..277188e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2196,6 +2196,20 @@ class CommandCollection(Group):
+         return sorted(rv)
+ 
+ 
++def _chain_callbacks(
++    callbacks: tuple[t.Callable[[Context, Parameter, t.Any], t.Any], ...],
++) -> t.Callable[[Context, Parameter, t.Any], t.Any]:
++    """Compose parameter callbacks so each receives the previous one's result."""
++
++    def pipeline(ctx: Context, param: Parameter, value: t.Any) -> t.Any:
++        for callback in callbacks:
++            value = callback(ctx, param, value)
++
++        return value
++
++    return pipeline
++
++
+ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     """Check if the value is iterable but not a string. Raises a type
+     error, or return an iterator over the value.
+@@ -2227,7 +2241,9 @@ class Parameter(ABC):
+     :param callback: A function to further process or validate the value
+         after type conversion. It is called as ``f(ctx, param, value)``
+         and must return the value. It is called for all sources,
+-        including prompts.
++        including prompts. A sequence (list, tuple) of such functions forms a
++        pipeline: they are called in order, each receiving the value
++        returned by the previous one.
+     :param nargs: the number of arguments to match.  If not ``1`` the return
+                   value is a tuple instead of single value.  The default for
+                   nargs is ``1`` (except if the type is a tuple, then it's
+@@ -2256,6 +2272,10 @@ class Parameter(ABC):
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
+ 
++    .. versionchanged:: 8.6
++        ``callback`` accepts a sequence (list, tuple) of callbacks, exposed as
++        :attr:`callbacks`.
++
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+         :class:`Argument`.
+@@ -2311,6 +2331,7 @@ class Parameter(ABC):
+     # `Parameter.type` is annotated in `__init__` to avoid confusing mypy
+     required: bool
+     callback: t.Callable[[Context, Parameter, t.Any], t.Any] | None
++    callbacks: tuple[t.Callable[[Context, Parameter, t.Any], t.Any], ...]
+     nargs: int
+     multiple: bool
+     expose_value: bool
+@@ -2339,7 +2360,9 @@ class Parameter(ABC):
+         # think of splitting it in two, not unlike Option.is_flag and Option.flag_value:
+         # we could have something like Parameter.is_default and Parameter.default_value.
+         default: t.Any | t.Callable[[], t.Any] | None = UNSET,
+-        callback: t.Callable[[Context, Parameter, t.Any], t.Any] | None = None,
++        callback: t.Callable[[Context, Parameter, t.Any], t.Any]
++        | cabc.Sequence[t.Callable[[Context, Parameter, t.Any], t.Any]]
++        | None = None,
+         nargs: int | None = None,
+         multiple: bool = False,
+         metavar: str | None = None,
+@@ -2367,7 +2390,32 @@ class Parameter(ABC):
+                 nargs = 1
+ 
+         self.required = required
+-        self.callback = callback
++
++        if callback is None:
++            callbacks: tuple[t.Callable[[Context, Parameter, t.Any], t.Any], ...] = ()
++        elif isinstance(callback, (list, tuple)):
++            callbacks = tuple(callback)
++
++            for item in callbacks:
++                if not callable(item):
++                    raise TypeError("Each callback in 'callback' must be callable.")
++        elif callable(callback):
++            callbacks = (callback,)
++        else:
++            raise TypeError(
++                "'callback' must be a callable or a list or tuple of callables."
++            )
++
++        #: Every callback of this parameter, in the order they run.
++        self.callbacks = callbacks
++
++        if not callbacks:
++            self.callback = None
++        elif len(callbacks) == 1:
++            self.callback = callbacks[0]
++        else:
++            self.callback = _chain_callbacks(callbacks)
++
+         self.nargs = nargs
+         self.multiple = multiple
+         self.expose_value = expose_value

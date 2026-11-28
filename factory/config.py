@@ -13,7 +13,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 # provider list. Add your own in factory.toml: [harness] allowed_hosts = [...].
 MODEL_API_HOSTS = (
     "opencode.ai", "*.opencode.ai", "integrate.api.nvidia.com", "api.tokenrouter.com", "openrouter.ai",
-    "api.anthropic.com", "api.openai.com", "api.groq.com", "bedrock-runtime.*.amazonaws.com",
+    "generativelanguage.googleapis.com", "api.anthropic.com", "api.openai.com", "api.groq.com",
+    "bedrock-runtime.*.amazonaws.com",
 )
 
 ALL_MUTATIONS = [

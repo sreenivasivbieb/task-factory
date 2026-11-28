@@ -1,0 +1,59 @@
+schema_version = "1.4"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[metadata]
+task_id = "click-cf19179-subcommand-aliases-for-click-com-001"
+display_title = "Subcommand aliases for click commands and groups"
+category = "feature"
+tags = ["new endpoint or command", "error handling", "api design"]
+language = "python"
+repository = "click"
+repository_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_commit_hash = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+license_file = "LICENSE.txt"
+generated_by = "task-factory"
+author = "claude-code (mcp)"
+model = "human"
+test_framework = "pytest"
+fail_to_pass = [
+  "tests/test_command_aliases.py::test_alias_conflicts_with_existing_alias",
+  "tests/test_command_aliases.py::test_alias_conflicts_with_existing_command",
+  "tests/test_command_aliases.py::test_alias_in_chain_group",
+  "tests/test_command_aliases.py::test_alias_registered_under_custom_name",
+  "tests/test_command_aliases.py::test_alias_with_token_normalize_func",
+  "tests/test_command_aliases.py::test_aliases_default_is_empty_list",
+  "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad0]",
+  "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad1]",
+  "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad2]",
+  "tests/test_command_aliases.py::test_aliases_order_kept_and_deduplicated",
+  "tests/test_command_aliases.py::test_aliases_string_rejected",
+  "tests/test_command_aliases.py::test_completion_offers_aliases",
+  "tests/test_command_aliases.py::test_get_command_and_resolve_alias",
+  "tests/test_command_aliases.py::test_help_lists_aliases",
+  "tests/test_command_aliases.py::test_hidden_command_alias_hidden",
+  "tests/test_command_aliases.py::test_invoke_via_alias_uses_registered_name[delete]",
+  "tests/test_command_aliases.py::test_invoke_via_alias_uses_registered_name[rm]",
+  "tests/test_command_aliases.py::test_invoke_via_registered_name",
+  "tests/test_command_aliases.py::test_list_commands_excludes_aliases",
+  "tests/test_command_aliases.py::test_name_conflicts_with_existing_alias",
+  "tests/test_command_aliases.py::test_nested_group_alias",
+  "tests/test_command_aliases.py::test_replacing_same_name_is_allowed",
+  "tests/test_command_aliases.py::test_unknown_name_still_fails",
+]
+pass_to_pass_count = 2434
+manual_edit = false
+
+[verifier]
+timeout_sec = 1800.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

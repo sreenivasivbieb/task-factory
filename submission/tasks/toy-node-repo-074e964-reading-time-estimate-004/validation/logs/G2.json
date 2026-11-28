@@ -1,0 +1,58 @@
+{
+  "command": "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/reading_time.test.js",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/reading_time.test.js"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "duration_s": 0.435,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<testsuites>\n<testcase name=\"readingTime rounds up\" file=\"/repo/test/reading_time.test.js\" time=\"0.001295882\"></testcase>\n<testcase name=\"readingTime empty is zero\" file=\"/repo/test/reading_time.test.js\" time=\"0.000182302\"></testcase>\n<testcase name=\"readingTime custom wpm\" file=\"/repo/test/reading_time.test.js\" time=\"0.00017066300000000002\"></testcase>\n<testcase name=\"readingTime rejects bad wpm\" file=\"/repo/test/reading_time.test.js\" time=\"0.000557993\"></testcase>\n</testsuites>\n"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "test/reading_time.test.js::readingTime rounds up",
+        "status": "passed",
+        "duration_s": 0.0013
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/reading_time.test.js::readingTime empty is zero",
+        "status": "passed",
+        "duration_s": 0.0002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/reading_time.test.js::readingTime custom wpm",
+        "status": "passed",
+        "duration_s": 0.0002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/reading_time.test.js::readingTime rejects bad wpm",
+        "status": "passed",
+        "duration_s": 0.0006
+      }
+    ],
+    "counts": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 0,
+    "timed_out": false,
+    "error": null
+  }
+}

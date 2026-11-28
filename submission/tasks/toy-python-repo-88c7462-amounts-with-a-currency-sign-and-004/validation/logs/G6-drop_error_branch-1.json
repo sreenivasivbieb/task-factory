@@ -1,0 +1,64 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_money_grouping.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_money_grouping.py"
+    ],
+    "exit_code": 1,
+    "stdout": "..F..                                                                    [100%]\n=================================== FAILURES ===================================\n___________________________ test_grouping_is_strict ____________________________\n\n    def test_grouping_is_strict():\n        assert to_cents(\"1,234\") == 123400\n        for bad in MALFORMED:\n>           with pytest.raises(ValueError):\nE           Failed: DID NOT RAISE ValueError\n\ntests/test_money_grouping.py:27: Failed\n=========================== short test summary info ============================\nFAILED tests/test_money_grouping.py::test_grouping_is_strict - Failed: DID NOT RAISE ValueError\n1 failed, 4 passed in 0.03s\n",
+    "stderr": "",
+    "duration_s": 0.815,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"5\" time=\"0.037\" timestamp=\"2026-11-28T09:48:36.015999+00:00\" hostname=\"420e7c23d0ab\"><testcase classname=\"tests.test_money_grouping\" name=\"test_dollar_sign\" file=\"tests/test_money_grouping.py\" line=\"8\" time=\"0.000\" /><testcase classname=\"tests.test_money_grouping\" name=\"test_thousands_separators_and_old_inputs\" file=\"tests/test_money_grouping.py\" line=\"14\" time=\"0.000\" /><testcase classname=\"tests.test_money_grouping\" name=\"test_grouping_is_strict\" file=\"tests/test_money_grouping.py\" line=\"23\" time=\"0.000\"><failure message=\"Failed: DID NOT RAISE ValueError\">def test_grouping_is_strict():\n        assert to_cents(\"1,234\") == 123400\n        for bad in MALFORMED:\n&gt;           with pytest.raises(ValueError):\nE           Failed: DID NOT RAISE ValueError\n\ntests/test_money_grouping.py:27: Failed</failure></testcase><testcase classname=\"tests.test_money_grouping\" name=\"test_format_grouping\" file=\"tests/test_money_grouping.py\" line=\"30\" time=\"0.000\" /><testcase classname=\"tests.test_money_grouping\" name=\"test_grouped_round_trip\" file=\"tests/test_money_grouping.py\" line=\"37\" time=\"0.000\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_dollar_sign",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_thousands_separators_and_old_inputs",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_grouping_is_strict",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_format_grouping",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_grouped_round_trip",
+        "status": "passed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 4,
+      "failed": 1,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

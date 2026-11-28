@@ -1,0 +1,110 @@
+# Innodata AI Hackathon (Track 1): automated reference-guided pipeline (`factory run`) on pallets/click.
+#
+# Prerequisites (WSL):
+#   export TASK_FACTORY_MONGO_URI=mongodb://127.0.0.1:27017/task_factory
+#   export OPENROUTER_API_KEY="sk-or-..."
+#   export FACTORY_MODEL_URL="https://openrouter.ai/api/v1"
+#   export FACTORY_MODEL_KEY="$OPENROUTER_API_KEY"
+#   export TAVILY_API_KEY="tvly-..."
+#   export GH_TOKEN="$(gh auth token)"
+#
+# Run:
+#   uv run factory load    --repo https://github.com/pallets/click --commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 --config configs/click-hackathon.toml
+#   uv run factory inspect --config configs/click-hackathon.toml
+#   uv run factory run     --config configs/click-hackathon.toml --count 5 --once --wait
+
+seed = 0
+workdir = "workdir/click"
+
+[sandbox]
+backend = "docker"
+memory = "4g"
+cpus = 2.0
+pin_base_image = true
+
+[env]
+# click's pager tests run `less`, which python:*-slim lacks.
+setup_commands = [
+  "apt-get update -qq && apt-get install -y -qq --no-install-recommends less && rm -rf /var/lib/apt/lists/*",
+  "pip install -q -e .",
+  "pip install -q pytest",
+]
+
+[gates]
+stability_repeats = 3
+mutations = [
+  "empty",
+  "revert_half",
+  "flip_comparison",
+  "swap_arguments",
+  "drop_error_branch",
+  "hardcode_expected",
+  "off_by_one",
+  "swap_arithmetic",
+  "negate_condition",
+  "swap_boolean",
+]
+min_mutation_score = 1.0
+spec_check = true
+workers = 8
+max_known_failure_ratio = 0.0
+
+[harness]
+k = 1
+workers = 1
+egress = "allowlist"
+allowed_hosts = [
+  "openrouter.ai",
+  "generativelanguage.googleapis.com",
+  "api.anthropic.com",
+  "api.openai.com",
+]
+
+# Custom agent: mini-swe-agent with GEMINI_API_KEY support
+[harness.agents.mini-gemini]
+install = ["pip install -q mini-swe-agent"]
+run = 'mini -t "$(cat {instruction_file})" -y --exit-immediately -l 0 {model_args}'
+model_flag = "-m {model}"
+secrets = ["GEMINI_API_KEY"]
+env = { MSWEA_CONFIGURED = "true", MSWEA_COST_TRACKING = "ignore_errors", MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT = "6", LITELLM_LOCAL_MODEL_COST_MAP = "True" }
+
+[reference]
+target = 5
+continuous = false
+workers = 1                  # 1 = serial calls to avoid OpenRouter :free per-minute rate limits (429)
+overgenerate = 2.5           # overgenerate proposals so >= 5 survive critic + gates + Harbor
+research_rounds = 3
+research_lanes = 3           # peers + starter/upstream + Tavily web lane
+peers_k = 3
+repairs = 3
+auto_approve = true
+harbor = "required"
+harbor_repeats = 2
+similarity_flag = 0.5
+similarity_max = 0.8
+out = "submission/click/harbor"
+
+[reference.models]
+# ModelClient talks directly to OpenRouter's /chat/completions API (NO "openrouter/" prefix here).
+# Using verified working :free models across distinct families (nvidia, baidu).
+# Critic uses a DIFFERENT model family from drafter for cross-family bias control.
+# Multiple models in author/test_writer enable the blind Builder Panel.
+profiler    = ["baidu/ernie-5.5-flash-preview:free"]
+scout       = ["baidu/ernie-5.5-flash-preview:free"]
+miner       = ["baidu/ernie-5.5-flash-preview:free"]
+researcher  = ["nvidia/nemotron-3-ultra-550b-a55b:free"]
+drafter     = ["baidu/ernie-5.5-flash-preview:free"]
+critic      = ["nvidia/nemotron-3-ultra-550b-a55b:free"]
+author      = ["nvidia/nemotron-3-ultra-550b-a55b:free", "baidu/ernie-5.5-flash-preview:free"]
+test_writer = ["nvidia/nemotron-3-ultra-550b-a55b:free", "baidu/ernie-5.5-flash-preview:free"]
+
+[reference.benchmark]
+# Benchmark agents: mini-gemini uses GEMINI_API_KEY + LiteLLM's gemini/ prefix.
+# Note: Free-tier models with low daily caps (e.g. 20 RPD on gemini-3.8-flash) cannot finish multi-turn coding tasks;
+# prefer a higher-RPD model (e.g. gemini/gemini-3.5-flash-lite, gemini/gemini-2.5-flash-lite) or billed Gemini/OpenRouter.
+agents = ["mini-gemini:gemini/gemini-3.5-flash-lite"]
+k = 1
+workers = 1
+max_retries = 3
+cost_cap_usd = 5.0
+background = false

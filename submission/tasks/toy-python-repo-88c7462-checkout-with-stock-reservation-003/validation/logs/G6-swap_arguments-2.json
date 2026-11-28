@@ -1,0 +1,88 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py"
+    ],
+    "exit_code": 1,
+    "stdout": ".FFF...F.                                                                [100%]\n=================================== FAILURES ===================================\n_________________ test_checkout_builds_the_order_in_sku_order __________________\n\ncart = <toyshop.cart.Cart object at 0x7b85176d3750>\n\n    def test_checkout_builds_the_order_in_sku_order(cart):\n        cart.add(\"C3\", 1)\n        cart.add(\"A1\", 2)\n>       order = checkout(cart, stocked(A1=5, C3=1))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:31: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/checkout.py:42: in checkout\n    inventory.take(line.qty, line.sku)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <toyshop.inventory.Inventory object at 0x7b85176d3a50>, sku = 2\nqty = 'A1'\n\n    def take(self, sku: str, qty: int) -> None:\n        \"\"\"Remove ``qty`` units; the caller has checked they are available.\"\"\"\n>       self._stock[sku] = self.available(sku) - qty\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for -: 'int' and 'str'\n\ntoyshop/inventory.py:18: TypeError\n___________________ test_coupon_is_priced_like_pricing_total ___________________\n\ncart = <toyshop.cart.Cart object at 0x7b8517670790>\n\n    def test_coupon_is_priced_like_pricing_total(cart):\n        cart.add(\"C3\", 3)\n        cart.add(\"B2\", 7)\n        expected_sub, expected_total = subtotal(cart), total(cart, \"SAVE25\")\n>       order = checkout(cart, stocked(C3=3, B2=7), coupon=\"SAVE25\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:43: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/checkout.py:42: in checkout\n    inventory.take(line.qty, line.sku)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <toyshop.inventory.Inventory object at 0x7b8517670cd0>, sku = 7\nqty = 'B2'\n\n    def take(self, sku: str, qty: int) -> None:\n        \"\"\"Remove ``qty`` units; the caller has checked they are available.\"\"\"\n>       self._stock[sku] = self.available(sku) - qty\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for -: 'int' and 'str'\n\ntoyshop/inventory.py:18: TypeError\n________________ test_checkout_takes_stock_and_empties_the_cart ________________\n\ncart = <toyshop.cart.Cart object at 0x7b851766f110>\n\n    def test_checkout_takes_stock_and_empties_the_cart(cart):\n        inv = stocked(A1=5, B2=4)\n        cart.add(\"A1\", 5)  # exactly what is left is allowed\n        cart.add(\"B2\", 1)\n>       checkout(cart, inv)\n\ntests/test_checkout.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/checkout.py:42: in checkout\n    inventory.take(line.qty, line.sku)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <toyshop.inventory.Inventory object at 0x7b851766f450>, sku = 5\nqty = 'A1'\n\n    def take(self, sku: str, qty: int) -> None:\n        \"\"\"Remove ``qty`` units; the caller has checked they are available.\"\"\"\n>       self._stock[sku] = self.available(sku) - qty\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for -: 'int' and 'str'\n\ntoyshop/inventory.py:18: TypeError\n_________________ test_order_receipt_matches_the_cart_receipt __________________\n\ncart = <toyshop.cart.Cart object at 0x7b8517671c50>\n\n    def test_order_receipt_matches_the_cart_receipt(cart):\n        for coupon in (None, \"SAVE10\"):\n            cart.add(\"A1\", 3)\n            cart.add(\"C3\", 2)\n            expected = render(cart, coupon)\n>           order = checkout(cart, stocked(A1=3, C3=2), coupon=coupon)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:97: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/checkout.py:42: in checkout\n    inventory.take(line.qty, line.sku)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <toyshop.inventory.Inventory object at 0x7b8517670750>, sku = 3\nqty = 'A1'\n\n    def take(self, sku: str, qty: int) -> None:\n        \"\"\"Remove ``qty`` units; the caller has checked they are available.\"\"\"\n>       self._stock[sku] = self.available(sku) - qty\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for -: 'int' and 'str'\n\ntoyshop/inventory.py:18: TypeError\n=========================== short test summary info ============================\nFAILED tests/test_checkout.py::test_checkout_builds_the_order_in_sku_order - TypeError: unsupported operand type(s) for -: 'int' and 'str'\nFAILED tests/test_checkout.py::test_coupon_is_priced_like_pricing_total - TypeError: unsupported operand type(s) for -: 'int' and 'str'\nFAILED tests/test_checkout.py::test_checkout_takes_stock_and_empties_the_cart - TypeError: unsupported operand type(s) for -: 'int' and 'str'\nFAILED tests/test_checkout.py::test_order_receipt_matches_the_cart_receipt - TypeError: unsupported operand type(s) for -: 'int' and 'str'\n4 failed, 5 passed in 0.06s\n",
+    "stderr": "",
+    "duration_s": 0.728,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"4\" skipped=\"0\" tests=\"9\" time=\"0.070\" timestamp=\"2026-11-28T09:47:57.550896+00:00\" hostname=\"f588ea6b2f94\"><testcase classname=\"tests.test_checkout\" name=\"test_inventory_counts_and_rejects_bad_stock\" file=\"tests/test_checkout.py\" line=\"16\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_checkout_builds_the_order_in_sku_order\" file=\"tests/test_checkout.py\" line=\"27\" time=\"0.001\"><failure message=\"TypeError: unsupported operand type(s) for -: 'int' and 'str'\">cart = &lt;toyshop.cart.Cart object at 0x7b85176d3750&gt;\n\n    def test_checkout_builds_the_order_in_sku_order(cart):\n        cart.add(\"C3\", 1)\n        cart.add(\"A1\", 2)\n&gt;       order = checkout(cart, stocked(A1=5, C3=1))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:31: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/checkout.py:42: in checkout\n    inventory.take(line.qty, line.sku)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;toyshop.inventory.Inventory object at 0x7b85176d3a50&gt;, sku = 2\nqty = 'A1'\n\n    def take(self, sku: str, qty: int) -&gt; None:\n        \"\"\"Remove ``qty`` units; the caller has checked they are available.\"\"\"\n&gt;       self._stock[sku] = self.available(sku) - qty\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for -: 'int' and 'str'\n\ntoyshop/inventory.py:18: TypeError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_coupon_is_priced_like_pricing_total\" file=\"tests/test_checkout.py\" line=\"38\" time=\"0.000\"><failure message=\"TypeError: unsupported operand type(s) for -: 'int' and 'str'\">cart = &lt;toyshop.cart.Cart object at 0x7b8517670790&gt;\n\n    def test_coupon_is_priced_like_pricing_total(cart):\n        cart.add(\"C3\", 3)\n        cart.add(\"B2\", 7)\n        expected_sub, expected_total = subtotal(cart), total(cart, \"SAVE25\")\n&gt;       order = checkout(cart, stocked(C3=3, B2=7), coupon=\"SAVE25\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:43: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/checkout.py:42: in checkout\n    inventory.take(line.qty, line.sku)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;toyshop.inventory.Inventory object at 0x7b8517670cd0&gt;, sku = 7\nqty = 'B2'\n\n    def take(self, sku: str, qty: int) -&gt; None:\n        \"\"\"Remove ``qty`` units; the caller has checked they are available.\"\"\"\n&gt;       self._stock[sku] = self.available(sku) - qty\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for -: 'int' and 'str'\n\ntoyshop/inventory.py:18: TypeError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_checkout_takes_stock_and_empties_the_cart\" file=\"tests/test_checkout.py\" line=\"49\" time=\"0.000\"><failure message=\"TypeError: unsupported operand type(s) for -: 'int' and 'str'\">cart = &lt;toyshop.cart.Cart object at 0x7b851766f110&gt;\n\n    def test_checkout_takes_stock_and_empties_the_cart(cart):\n        inv = stocked(A1=5, B2=4)\n        cart.add(\"A1\", 5)  # exactly what is left is allowed\n        cart.add(\"B2\", 1)\n&gt;       checkout(cart, inv)\n\ntests/test_checkout.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/checkout.py:42: in checkout\n    inventory.take(line.qty, line.sku)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;toyshop.inventory.Inventory object at 0x7b851766f450&gt;, sku = 5\nqty = 'A1'\n\n    def take(self, sku: str, qty: int) -&gt; None:\n        \"\"\"Remove ``qty`` units; the caller has checked they are available.\"\"\"\n&gt;       self._stock[sku] = self.available(sku) - qty\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for -: 'int' and 'str'\n\ntoyshop/inventory.py:18: TypeError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_out_of_stock_names_the_first_short_line_in_sku_order\" file=\"tests/test_checkout.py\" line=\"58\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_a_failed_checkout_changes_nothing\" file=\"tests/test_checkout.py\" line=\"69\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_empty_cart_cannot_be_checked_out\" file=\"tests/test_checkout.py\" line=\"85\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_order_receipt_matches_the_cart_receipt\" file=\"tests/test_checkout.py\" line=\"91\" time=\"0.000\"><failure message=\"TypeError: unsupported operand type(s) for -: 'int' and 'str'\">cart = &lt;toyshop.cart.Cart object at 0x7b8517671c50&gt;\n\n    def test_order_receipt_matches_the_cart_receipt(cart):\n        for coupon in (None, \"SAVE10\"):\n            cart.add(\"A1\", 3)\n            cart.add(\"C3\", 2)\n            expected = render(cart, coupon)\n&gt;           order = checkout(cart, stocked(A1=3, C3=2), coupon=coupon)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:97: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/checkout.py:42: in checkout\n    inventory.take(line.qty, line.sku)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;toyshop.inventory.Inventory object at 0x7b8517670750&gt;, sku = 3\nqty = 'A1'\n\n    def take(self, sku: str, qty: int) -&gt; None:\n        \"\"\"Remove ``qty`` units; the caller has checked they are available.\"\"\"\n&gt;       self._stock[sku] = self.available(sku) - qty\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for -: 'int' and 'str'\n\ntoyshop/inventory.py:18: TypeError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_cart_clear_removes_every_line\" file=\"tests/test_checkout.py\" line=\"100\" time=\"0.000\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_inventory_counts_and_rejects_bad_stock",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_builds_the_order_in_sku_order",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_coupon_is_priced_like_pricing_total",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_takes_stock_and_empties_the_cart",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_out_of_stock_names_the_first_short_line_in_sku_order",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_a_failed_checkout_changes_nothing",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_empty_cart_cannot_be_checked_out",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_order_receipt_matches_the_cart_receipt",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_cart_clear_removes_every_line",
+        "status": "passed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 5,
+      "failed": 4,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

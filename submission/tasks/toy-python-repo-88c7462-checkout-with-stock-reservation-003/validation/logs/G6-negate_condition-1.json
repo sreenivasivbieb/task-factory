@@ -1,0 +1,88 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py"
+    ],
+    "exit_code": 1,
+    "stdout": ".FFFFFFF.                                                                [100%]\n=================================== FAILURES ===================================\n_________________ test_checkout_builds_the_order_in_sku_order __________________\n\ncart = <toyshop.cart.Cart object at 0x718f3c2b3790>\n\n    def test_checkout_builds_the_order_in_sku_order(cart):\n        cart.add(\"C3\", 1)\n        cart.add(\"A1\", 2)\n>       order = checkout(cart, stocked(A1=5, C3=1))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:31: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = <toyshop.cart.Cart object at 0x718f3c2b3790>\ninventory = <toyshop.inventory.Inventory object at 0x718f3c2b3990>\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -> Order:\n        if not (cart.is_empty()):\n>           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError\n___________________ test_coupon_is_priced_like_pricing_total ___________________\n\ncart = <toyshop.cart.Cart object at 0x718f3c25bd90>\n\n    def test_coupon_is_priced_like_pricing_total(cart):\n        cart.add(\"C3\", 3)\n        cart.add(\"B2\", 7)\n        expected_sub, expected_total = subtotal(cart), total(cart, \"SAVE25\")\n>       order = checkout(cart, stocked(C3=3, B2=7), coupon=\"SAVE25\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:43: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = <toyshop.cart.Cart object at 0x718f3c25bd90>\ninventory = <toyshop.inventory.Inventory object at 0x718f3c25a310>\ncoupon = 'SAVE25'\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -> Order:\n        if not (cart.is_empty()):\n>           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError\n________________ test_checkout_takes_stock_and_empties_the_cart ________________\n\ncart = <toyshop.cart.Cart object at 0x718f3c2b2bd0>\n\n    def test_checkout_takes_stock_and_empties_the_cart(cart):\n        inv = stocked(A1=5, B2=4)\n        cart.add(\"A1\", 5)  # exactly what is left is allowed\n        cart.add(\"B2\", 1)\n>       checkout(cart, inv)\n\ntests/test_checkout.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = <toyshop.cart.Cart object at 0x718f3c2b2bd0>\ninventory = <toyshop.inventory.Inventory object at 0x718f3c2b1510>\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -> Order:\n        if not (cart.is_empty()):\n>           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError\n__________ test_out_of_stock_names_the_first_short_line_in_sku_order ___________\n\ncart = <toyshop.cart.Cart object at 0x718f3c257710>\n\n    def test_out_of_stock_names_the_first_short_line_in_sku_order(cart):\n        cart.add(\"B2\", 5)  # added first, but A1 comes first in SKU order\n        cart.add(\"A1\", 3)\n        with pytest.raises(OutOfStock) as info:\n>           checkout(cart, stocked(A1=1))\n\ntests/test_checkout.py:63: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = <toyshop.cart.Cart object at 0x718f3c257710>\ninventory = <toyshop.inventory.Inventory object at 0x718f3c2542d0>\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -> Order:\n        if not (cart.is_empty()):\n>           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError\n____________________ test_a_failed_checkout_changes_nothing ____________________\n\ncart = <toyshop.cart.Cart object at 0x718f3c2b2290>\n\n    def test_a_failed_checkout_changes_nothing(cart):\n        inv = stocked(A1=5, C3=0)\n        cart.add(\"A1\", 2)\n        cart.add(\"C3\", 1)\n        with pytest.raises(OutOfStock):\n>           checkout(cart, inv)  # A1 is fine, C3 is short: A1 must not be taken\n            ^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:75: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = <toyshop.cart.Cart object at 0x718f3c2b2290>\ninventory = <toyshop.inventory.Inventory object at 0x718f3c2b1850>\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -> Order:\n        if not (cart.is_empty()):\n>           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError\n____________________ test_empty_cart_cannot_be_checked_out _____________________\n\ncart = <toyshop.cart.Cart object at 0x718f3c2551d0>\n\n    def test_empty_cart_cannot_be_checked_out(cart):\n>       with pytest.raises(CheckoutError) as info:\nE       Failed: DID NOT RAISE CheckoutError\n\ntests/test_checkout.py:87: Failed\n_________________ test_order_receipt_matches_the_cart_receipt __________________\n\ncart = <toyshop.cart.Cart object at 0x718f3c2b30d0>\n\n    def test_order_receipt_matches_the_cart_receipt(cart):\n        for coupon in (None, \"SAVE10\"):\n            cart.add(\"A1\", 3)\n            cart.add(\"C3\", 2)\n            expected = render(cart, coupon)\n>           order = checkout(cart, stocked(A1=3, C3=2), coupon=coupon)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:97: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = <toyshop.cart.Cart object at 0x718f3c2b30d0>\ninventory = <toyshop.inventory.Inventory object at 0x718f3c2b0710>\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -> Order:\n        if not (cart.is_empty()):\n>           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError\n=========================== short test summary info ============================\nFAILED tests/test_checkout.py::test_checkout_builds_the_order_in_sku_order - toyshop.errors.CheckoutError: cart is empty\nFAILED tests/test_checkout.py::test_coupon_is_priced_like_pricing_total - toyshop.errors.CheckoutError: cart is empty\nFAILED tests/test_checkout.py::test_checkout_takes_stock_and_empties_the_cart - toyshop.errors.CheckoutError: cart is empty\nFAILED tests/test_checkout.py::test_out_of_stock_names_the_first_short_line_in_sku_order - toyshop.errors.CheckoutError: cart is empty\nFAILED tests/test_checkout.py::test_a_failed_checkout_changes_nothing - toyshop.errors.CheckoutError: cart is empty\nFAILED tests/test_checkout.py::test_empty_cart_cannot_be_checked_out - Failed: DID NOT RAISE CheckoutError\nFAILED tests/test_checkout.py::test_order_receipt_matches_the_cart_receipt - toyshop.errors.CheckoutError: cart is empty\n7 failed, 2 passed in 0.05s\n",
+    "stderr": "",
+    "duration_s": 0.598,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"7\" skipped=\"0\" tests=\"9\" time=\"0.051\" timestamp=\"2026-11-28T09:48:02.017254+00:00\" hostname=\"b3bc695f2549\"><testcase classname=\"tests.test_checkout\" name=\"test_inventory_counts_and_rejects_bad_stock\" file=\"tests/test_checkout.py\" line=\"16\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_checkout_builds_the_order_in_sku_order\" file=\"tests/test_checkout.py\" line=\"27\" time=\"0.000\"><failure message=\"toyshop.errors.CheckoutError: cart is empty\">cart = &lt;toyshop.cart.Cart object at 0x718f3c2b3790&gt;\n\n    def test_checkout_builds_the_order_in_sku_order(cart):\n        cart.add(\"C3\", 1)\n        cart.add(\"A1\", 2)\n&gt;       order = checkout(cart, stocked(A1=5, C3=1))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:31: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = &lt;toyshop.cart.Cart object at 0x718f3c2b3790&gt;\ninventory = &lt;toyshop.inventory.Inventory object at 0x718f3c2b3990&gt;\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -&gt; Order:\n        if not (cart.is_empty()):\n&gt;           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_coupon_is_priced_like_pricing_total\" file=\"tests/test_checkout.py\" line=\"38\" time=\"0.000\"><failure message=\"toyshop.errors.CheckoutError: cart is empty\">cart = &lt;toyshop.cart.Cart object at 0x718f3c25bd90&gt;\n\n    def test_coupon_is_priced_like_pricing_total(cart):\n        cart.add(\"C3\", 3)\n        cart.add(\"B2\", 7)\n        expected_sub, expected_total = subtotal(cart), total(cart, \"SAVE25\")\n&gt;       order = checkout(cart, stocked(C3=3, B2=7), coupon=\"SAVE25\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:43: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = &lt;toyshop.cart.Cart object at 0x718f3c25bd90&gt;\ninventory = &lt;toyshop.inventory.Inventory object at 0x718f3c25a310&gt;\ncoupon = 'SAVE25'\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -&gt; Order:\n        if not (cart.is_empty()):\n&gt;           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_checkout_takes_stock_and_empties_the_cart\" file=\"tests/test_checkout.py\" line=\"49\" time=\"0.000\"><failure message=\"toyshop.errors.CheckoutError: cart is empty\">cart = &lt;toyshop.cart.Cart object at 0x718f3c2b2bd0&gt;\n\n    def test_checkout_takes_stock_and_empties_the_cart(cart):\n        inv = stocked(A1=5, B2=4)\n        cart.add(\"A1\", 5)  # exactly what is left is allowed\n        cart.add(\"B2\", 1)\n&gt;       checkout(cart, inv)\n\ntests/test_checkout.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = &lt;toyshop.cart.Cart object at 0x718f3c2b2bd0&gt;\ninventory = &lt;toyshop.inventory.Inventory object at 0x718f3c2b1510&gt;\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -&gt; Order:\n        if not (cart.is_empty()):\n&gt;           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_out_of_stock_names_the_first_short_line_in_sku_order\" file=\"tests/test_checkout.py\" line=\"58\" time=\"0.000\"><failure message=\"toyshop.errors.CheckoutError: cart is empty\">cart = &lt;toyshop.cart.Cart object at 0x718f3c257710&gt;\n\n    def test_out_of_stock_names_the_first_short_line_in_sku_order(cart):\n        cart.add(\"B2\", 5)  # added first, but A1 comes first in SKU order\n        cart.add(\"A1\", 3)\n        with pytest.raises(OutOfStock) as info:\n&gt;           checkout(cart, stocked(A1=1))\n\ntests/test_checkout.py:63: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = &lt;toyshop.cart.Cart object at 0x718f3c257710&gt;\ninventory = &lt;toyshop.inventory.Inventory object at 0x718f3c2542d0&gt;\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -&gt; Order:\n        if not (cart.is_empty()):\n&gt;           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_a_failed_checkout_changes_nothing\" file=\"tests/test_checkout.py\" line=\"69\" time=\"0.001\"><failure message=\"toyshop.errors.CheckoutError: cart is empty\">cart = &lt;toyshop.cart.Cart object at 0x718f3c2b2290&gt;\n\n    def test_a_failed_checkout_changes_nothing(cart):\n        inv = stocked(A1=5, C3=0)\n        cart.add(\"A1\", 2)\n        cart.add(\"C3\", 1)\n        with pytest.raises(OutOfStock):\n&gt;           checkout(cart, inv)  # A1 is fine, C3 is short: A1 must not be taken\n            ^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:75: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = &lt;toyshop.cart.Cart object at 0x718f3c2b2290&gt;\ninventory = &lt;toyshop.inventory.Inventory object at 0x718f3c2b1850&gt;\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -&gt; Order:\n        if not (cart.is_empty()):\n&gt;           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_empty_cart_cannot_be_checked_out\" file=\"tests/test_checkout.py\" line=\"85\" time=\"0.000\"><failure message=\"Failed: DID NOT RAISE CheckoutError\">cart = &lt;toyshop.cart.Cart object at 0x718f3c2551d0&gt;\n\n    def test_empty_cart_cannot_be_checked_out(cart):\n&gt;       with pytest.raises(CheckoutError) as info:\nE       Failed: DID NOT RAISE CheckoutError\n\ntests/test_checkout.py:87: Failed</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_order_receipt_matches_the_cart_receipt\" file=\"tests/test_checkout.py\" line=\"91\" time=\"0.000\"><failure message=\"toyshop.errors.CheckoutError: cart is empty\">cart = &lt;toyshop.cart.Cart object at 0x718f3c2b30d0&gt;\n\n    def test_order_receipt_matches_the_cart_receipt(cart):\n        for coupon in (None, \"SAVE10\"):\n            cart.add(\"A1\", 3)\n            cart.add(\"C3\", 2)\n            expected = render(cart, coupon)\n&gt;           order = checkout(cart, stocked(A1=3, C3=2), coupon=coupon)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:97: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = &lt;toyshop.cart.Cart object at 0x718f3c2b30d0&gt;\ninventory = &lt;toyshop.inventory.Inventory object at 0x718f3c2b0710&gt;\ncoupon = None\n\n    def checkout(cart: Cart, inventory: Inventory, coupon: str | None = None) -&gt; Order:\n        if not (cart.is_empty()):\n&gt;           raise CheckoutError(\"cart is empty\")\nE           toyshop.errors.CheckoutError: cart is empty\n\ntoyshop/checkout.py:31: CheckoutError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_cart_clear_removes_every_line\" file=\"tests/test_checkout.py\" line=\"100\" time=\"0.000\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_inventory_counts_and_rejects_bad_stock",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_builds_the_order_in_sku_order",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_coupon_is_priced_like_pricing_total",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_takes_stock_and_empties_the_cart",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_out_of_stock_names_the_first_short_line_in_sku_order",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_a_failed_checkout_changes_nothing",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_empty_cart_cannot_be_checked_out",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_order_receipt_matches_the_cart_receipt",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_cart_clear_removes_every_line",
+        "status": "passed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 7,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

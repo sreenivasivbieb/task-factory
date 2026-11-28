@@ -1,0 +1,190 @@
+{
+  "command": "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "duration_s": 0.937,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<testsuites>\n<testcase name=\"sometimes flaky\" file=\"/repo/test/flaky.test.js\" time=\"0.0005559849999999999\"></testcase>\n<testcase name=\"readingTime rounds up\" file=\"/repo/test/reading_time.test.js\" time=\"0.000769039\"></testcase>\n<testcase name=\"readingTime empty is zero\" file=\"/repo/test/reading_time.test.js\" time=\"0.000110107\"></testcase>\n<testcase name=\"readingTime custom wpm\" file=\"/repo/test/reading_time.test.js\" time=\"0.000108459\"></testcase>\n<testcase name=\"readingTime rejects bad wpm\" file=\"/repo/test/reading_time.test.js\" time=\"0.000294727\"></testcase>\n<testcase name=\"slow: wrap a large text\" file=\"/repo/test/slow.test.js\" time=\"0.032063902\"></testcase>\n<testcase name=\"slugify basic\" file=\"/repo/test/slug.test.js\" time=\"0.001162404\"></testcase>\n<testcase name=\"slugify strips accents\" file=\"/repo/test/slug.test.js\" time=\"0.000191757\"></testcase>\n<testcase name=\"slugify trims dashes\" file=\"/repo/test/slug.test.js\" time=\"0.000111607\"></testcase>\n<testcase name=\"slugify max length\" file=\"/repo/test/slug.test.js\" time=\"0.000099774\"></testcase>\n<testcase name=\"slugify rejects non-string\" file=\"/repo/test/slug.test.js\" time=\"0.000369283\"></testcase>\n<testcase name=\"wordCount\" file=\"/repo/test/stats.test.js\" time=\"0.000745961\"></testcase>\n<testcase name=\"wordCount empty\" file=\"/repo/test/stats.test.js\" time=\"0.000096475\"></testcase>\n<testcase name=\"wordFrequencies ignores case and punctuation\" file=\"/repo/test/stats.test.js\" time=\"0.000148172\"></testcase>\n<testcase name=\"topWords ties alphabetical\" file=\"/repo/test/stats.test.js\" time=\"0.000494688\"></testcase>\n<testcase name=\"topWords default n\" file=\"/repo/test/stats.test.js\" time=\"0.00012433800000000001\"></testcase>\n<testcase name=\"render replaces values\" file=\"/repo/test/template.test.js\" time=\"0.000748035\"></testcase>\n<testcase name=\"render repeated\" file=\"/repo/test/template.test.js\" time=\"0.000106612\"></testcase>\n<testcase name=\"render missing throws\" file=\"/repo/test/template.test.js\" time=\"0.000293246\"></testcase>\n<testcase name=\"placeholders in order\" file=\"/repo/test/template.test.js\" time=\"0.000465092\"></testcase>\n<testcase name=\"wrap short text\" file=\"/repo/test/wrap.test.js\" time=\"0.0030208360000000003\"></testcase>\n<testcase name=\"wrap splits lines\" file=\"/repo/test/wrap.test.js\" time=\"0.000133322\"></testcase>\n<testcase name=\"wrap long word stays whole\" file=\"/repo/test/wrap.test.js\" time=\"0.00007374999999999999\"></testcase>\n<testcase name=\"wrap rejects bad width\" file=\"/repo/test/wrap.test.js\" time=\"0.000251513\"></testcase>\n<testcase name=\"truncate keeps short text\" file=\"/repo/test/wrap.test.js\" time=\"0.000111667\"></testcase>\n<testcase name=\"truncate adds ellipsis\" file=\"/repo/test/wrap.test.js\" time=\"0.000084245\"></testcase>\n</testsuites>\n"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "test/flaky.test.js::sometimes flaky",
+        "status": "passed",
+        "duration_s": 0.0006
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/reading_time.test.js::readingTime rounds up",
+        "status": "passed",
+        "duration_s": 0.0008
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/reading_time.test.js::readingTime empty is zero",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/reading_time.test.js::readingTime custom wpm",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/reading_time.test.js::readingTime rejects bad wpm",
+        "status": "passed",
+        "duration_s": 0.0003
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/slow.test.js::slow: wrap a large text",
+        "status": "passed",
+        "duration_s": 0.0321
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/slug.test.js::slugify basic",
+        "status": "passed",
+        "duration_s": 0.0012
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/slug.test.js::slugify strips accents",
+        "status": "passed",
+        "duration_s": 0.0002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/slug.test.js::slugify trims dashes",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/slug.test.js::slugify max length",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/slug.test.js::slugify rejects non-string",
+        "status": "passed",
+        "duration_s": 0.0004
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/stats.test.js::wordCount",
+        "status": "passed",
+        "duration_s": 0.0007
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/stats.test.js::wordCount empty",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/stats.test.js::wordFrequencies ignores case and punctuation",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/stats.test.js::topWords ties alphabetical",
+        "status": "passed",
+        "duration_s": 0.0005
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/stats.test.js::topWords default n",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template.test.js::render replaces values",
+        "status": "passed",
+        "duration_s": 0.0007
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template.test.js::render repeated",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template.test.js::render missing throws",
+        "status": "passed",
+        "duration_s": 0.0003
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template.test.js::placeholders in order",
+        "status": "passed",
+        "duration_s": 0.0005
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/wrap.test.js::wrap short text",
+        "status": "passed",
+        "duration_s": 0.003
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/wrap.test.js::wrap splits lines",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/wrap.test.js::wrap long word stays whole",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/wrap.test.js::wrap rejects bad width",
+        "status": "passed",
+        "duration_s": 0.0003
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/wrap.test.js::truncate keeps short text",
+        "status": "passed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/wrap.test.js::truncate adds ellipsis",
+        "status": "passed",
+        "duration_s": 0.0001
+      }
+    ],
+    "counts": {
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 0,
+    "timed_out": false,
+    "error": null
+  }
+}

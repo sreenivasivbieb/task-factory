@@ -1,0 +1,58 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_tag_scaling.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_tag_scaling.py"
+    ],
+    "exit_code": 1,
+    "stdout": "FFFF                                                                     [100%]\n=================================== FAILURES ===================================\n__________________ test_by_tag_does_not_look_at_every_product __________________\n\n    def test_by_tag_does_not_look_at_every_product():\n>       catalog, expected = make_catalog(10_000, 100, CountingTags)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_tag_scaling.py:34: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_tag_scaling.py:27: in make_catalog\n    catalog.add(Product(f\"P{i:06d}\", f\"Product {i}\", 100 + i % 50, tag_type(tags)))\ntoyshop/catalog.py:26: in add\n    self._unindex(old)  # a replacement may have different tags\n    ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <toyshop.catalog.Catalog object at 0x73db567b6690>, product = None\n\n    def _unindex(self, product: Product) -> None:\n>       for tag in product.tags:\n                   ^^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'tags'\n\ntoyshop/catalog.py:37: AttributeError\n_______________ test_remove_and_replace_keep_tag_lookups_correct _______________\n\n    def test_remove_and_replace_keep_tag_lookups_correct():\n        catalog = Catalog()\n>       catalog.add(Product(\"A1\", \"Apple\", 120, frozenset({\"fruit\", \"red\"})))\n\ntests/test_tag_scaling.py:44: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/catalog.py:26: in add\n    self._unindex(old)  # a replacement may have different tags\n    ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <toyshop.catalog.Catalog object at 0x73db5667ae10>, product = None\n\n    def _unindex(self, product: Product) -> None:\n>       for tag in product.tags:\n                   ^^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'tags'\n\ntoyshop/catalog.py:37: AttributeError\n_________________ test_returned_list_cannot_change_the_catalog _________________\n\n    def test_returned_list_cannot_change_the_catalog():\n        catalog = Catalog()\n>       catalog.add(Product(\"A1\", \"Apple\", 120, frozenset({\"fruit\"})))\n\ntests/test_tag_scaling.py:64: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/catalog.py:26: in add\n    self._unindex(old)  # a replacement may have different tags\n    ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <toyshop.catalog.Catalog object at 0x73db56740890>, product = None\n\n    def _unindex(self, product: Product) -> None:\n>       for tag in product.tags:\n                   ^^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'tags'\n\ntoyshop/catalog.py:37: AttributeError\n___________________ test_by_tag_under_load_with_replacements ___________________\n\n    def test_by_tag_under_load_with_replacements():\n>       catalog, expected = make_catalog(N_PRODUCTS, N_TAGS)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_tag_scaling.py:72: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_tag_scaling.py:27: in make_catalog\n    catalog.add(Product(f\"P{i:06d}\", f\"Product {i}\", 100 + i % 50, tag_type(tags)))\ntoyshop/catalog.py:26: in add\n    self._unindex(old)  # a replacement may have different tags\n    ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <toyshop.catalog.Catalog object at 0x73db56678590>, product = None\n\n    def _unindex(self, product: Product) -> None:\n>       for tag in product.tags:\n                   ^^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'tags'\n\ntoyshop/catalog.py:37: AttributeError\n=========================== short test summary info ============================\nFAILED tests/test_tag_scaling.py::test_by_tag_does_not_look_at_every_product - AttributeError: 'NoneType' object has no attribute 'tags'\nFAILED tests/test_tag_scaling.py::test_remove_and_replace_keep_tag_lookups_correct - AttributeError: 'NoneType' object has no attribute 'tags'\nFAILED tests/test_tag_scaling.py::test_returned_list_cannot_change_the_catalog - AttributeError: 'NoneType' object has no attribute 'tags'\nFAILED tests/test_tag_scaling.py::test_by_tag_under_load_with_replacements - AttributeError: 'NoneType' object has no attribute 'tags'\n4 failed in 0.04s\n",
+    "stderr": "",
+    "duration_s": 0.609,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"4\" skipped=\"0\" tests=\"4\" time=\"0.044\" timestamp=\"2026-11-28T09:49:42.562727+00:00\" hostname=\"530e0f33b704\"><testcase classname=\"tests.test_tag_scaling\" name=\"test_by_tag_does_not_look_at_every_product\" file=\"tests/test_tag_scaling.py\" line=\"32\" time=\"0.000\"><failure message=\"AttributeError: 'NoneType' object has no attribute 'tags'\">def test_by_tag_does_not_look_at_every_product():\n&gt;       catalog, expected = make_catalog(10_000, 100, CountingTags)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_tag_scaling.py:34: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_tag_scaling.py:27: in make_catalog\n    catalog.add(Product(f\"P{i:06d}\", f\"Product {i}\", 100 + i % 50, tag_type(tags)))\ntoyshop/catalog.py:26: in add\n    self._unindex(old)  # a replacement may have different tags\n    ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;toyshop.catalog.Catalog object at 0x73db567b6690&gt;, product = None\n\n    def _unindex(self, product: Product) -&gt; None:\n&gt;       for tag in product.tags:\n                   ^^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'tags'\n\ntoyshop/catalog.py:37: AttributeError</failure></testcase><testcase classname=\"tests.test_tag_scaling\" name=\"test_remove_and_replace_keep_tag_lookups_correct\" file=\"tests/test_tag_scaling.py\" line=\"41\" time=\"0.000\"><failure message=\"AttributeError: 'NoneType' object has no attribute 'tags'\">def test_remove_and_replace_keep_tag_lookups_correct():\n        catalog = Catalog()\n&gt;       catalog.add(Product(\"A1\", \"Apple\", 120, frozenset({\"fruit\", \"red\"})))\n\ntests/test_tag_scaling.py:44: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/catalog.py:26: in add\n    self._unindex(old)  # a replacement may have different tags\n    ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;toyshop.catalog.Catalog object at 0x73db5667ae10&gt;, product = None\n\n    def _unindex(self, product: Product) -&gt; None:\n&gt;       for tag in product.tags:\n                   ^^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'tags'\n\ntoyshop/catalog.py:37: AttributeError</failure></testcase><testcase classname=\"tests.test_tag_scaling\" name=\"test_returned_list_cannot_change_the_catalog\" file=\"tests/test_tag_scaling.py\" line=\"61\" time=\"0.000\"><failure message=\"AttributeError: 'NoneType' object has no attribute 'tags'\">def test_returned_list_cannot_change_the_catalog():\n        catalog = Catalog()\n&gt;       catalog.add(Product(\"A1\", \"Apple\", 120, frozenset({\"fruit\"})))\n\ntests/test_tag_scaling.py:64: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/catalog.py:26: in add\n    self._unindex(old)  # a replacement may have different tags\n    ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;toyshop.catalog.Catalog object at 0x73db56740890&gt;, product = None\n\n    def _unindex(self, product: Product) -&gt; None:\n&gt;       for tag in product.tags:\n                   ^^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'tags'\n\ntoyshop/catalog.py:37: AttributeError</failure></testcase><testcase classname=\"tests.test_tag_scaling\" name=\"test_by_tag_under_load_with_replacements\" file=\"tests/test_tag_scaling.py\" line=\"70\" time=\"0.000\"><failure message=\"AttributeError: 'NoneType' object has no attribute 'tags'\">def test_by_tag_under_load_with_replacements():\n&gt;       catalog, expected = make_catalog(N_PRODUCTS, N_TAGS)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_tag_scaling.py:72: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_tag_scaling.py:27: in make_catalog\n    catalog.add(Product(f\"P{i:06d}\", f\"Product {i}\", 100 + i % 50, tag_type(tags)))\ntoyshop/catalog.py:26: in add\n    self._unindex(old)  # a replacement may have different tags\n    ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;toyshop.catalog.Catalog object at 0x73db56678590&gt;, product = None\n\n    def _unindex(self, product: Product) -&gt; None:\n&gt;       for tag in product.tags:\n                   ^^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'tags'\n\ntoyshop/catalog.py:37: AttributeError</failure></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_tag_scaling.py::test_by_tag_does_not_look_at_every_product",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_tag_scaling.py::test_remove_and_replace_keep_tag_lookups_correct",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_tag_scaling.py::test_returned_list_cannot_change_the_catalog",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_tag_scaling.py::test_by_tag_under_load_with_replacements",
+        "status": "failed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

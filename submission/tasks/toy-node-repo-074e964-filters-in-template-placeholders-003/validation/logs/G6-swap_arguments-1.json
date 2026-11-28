@@ -1,0 +1,64 @@
+{
+  "command": "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/template_filters.test.js",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/template_filters.test.js"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "",
+    "duration_s": 0.479,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<testsuites>\n<testcase name=\"single filters\" file=\"/repo/test/template_filters.test.js\" time=\"0.0006768690000000001\"><failure message=\"unknown filter &quot;upper&quot;\"/></testcase>\n<testcase name=\"filters chain left to right and stringify values\" file=\"/repo/test/template_filters.test.js\" time=\"0.00010472099999999999\"><failure message=\"unknown filter &quot;trim&quot;\"/></testcase>\n<testcase name=\"unknown filters throw, including object properties\" file=\"/repo/test/template_filters.test.js\" time=\"0.000833271\"><failure message=\"The input did not match the regular expression /unknown filter &quot;tostring&quot;/. Input:\n\n'Error: unknown filter &quot;upper&quot;'\n\"/></testcase>\n<testcase name=\"missing values still throw with filters\" file=\"/repo/test/template_filters.test.js\" time=\"0.000210067\"></testcase>\n<testcase name=\"placeholders ignore filters\" file=\"/repo/test/template_filters.test.js\" time=\"0.000395009\"></testcase>\n</testsuites>\n"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::single filters",
+        "status": "failed",
+        "duration_s": 0.0007
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::filters chain left to right and stringify values",
+        "status": "failed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::unknown filters throw, including object properties",
+        "status": "failed",
+        "duration_s": 0.0008
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::missing values still throw with filters",
+        "status": "passed",
+        "duration_s": 0.0002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::placeholders ignore filters",
+        "status": "passed",
+        "duration_s": 0.0004
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 3,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

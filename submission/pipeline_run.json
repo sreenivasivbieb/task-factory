@@ -1,0 +1,54 @@
+{
+  "pipeline": "configs/hackathon.toml",
+  "steps": [
+    "tasks",
+    "selftest",
+    "publish",
+    "sanity",
+    "benchmark",
+    "evidence"
+  ],
+  "repos": {
+    "toyshop": {
+      "added": [],
+      "rejected": [],
+      "skipped": [
+        "bogo",
+        "cart-snapshot",
+        "checkout",
+        "money-grouping",
+        "sales-tax",
+        "scalability",
+        "security",
+        "good_bulk_discount"
+      ]
+    },
+    "textkit": {
+      "added": [],
+      "rejected": [],
+      "skipped": [
+        "readability",
+        "slug-options",
+        "template-filters",
+        "good_reading_time"
+      ]
+    }
+  },
+  "summary": {
+    "tasks": 12,
+    "repos": 2,
+    "languages": 2,
+    "all_gates_passed": 12,
+    "mean_mutation_score": 1.0,
+    "mutants_total": 115,
+    "oracle_resolved": 1.0,
+    "noop_resolved": 0.0,
+    "selftest_pass": 16,
+    "selftest_total": 16,
+    "selftest_bad": 14,
+    "rejected_drafts": 0,
+    "models_benchmarked": 0,
+    "isolated_backend": true
+  },
+  "seconds": 29.4
+}

@@ -124,13 +124,15 @@ BUILTIN: dict[str, AgentSpec] = {
         experimental=True),
     "mini-swe-agent": AgentSpec(
         description="mini-swe-agent from the SWE-agent team (mini -y --exit-immediately); LiteLLM models such as "
-                    "bedrock/qwen.qwen3-coder-480b-a35b-v1:0 or nvidia_nim/...",
+                    "bedrock/qwen.qwen3-coder-480b-a35b-v1:0 or gemini/...",
         install=[_ENSURE_PIP, _pip("mini-swe-agent")],
         run='mini -t "$(cat {instruction_file})" -y --exit-immediately -l 0 {model_args}',
         model_flag="-m {model}",
         secrets=["ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GROQ_API_KEY", "NVIDIA_NIM_API_KEY", "OPENROUTER_API_KEY",
-                 *_BEDROCK],
-        env={"MSWEA_CONFIGURED": "true", "MSWEA_COST_TRACKING": "ignore_errors"}, experimental=True),
+                 "GEMINI_API_KEY", *_BEDROCK],
+        env={"MSWEA_CONFIGURED": "true", "MSWEA_COST_TRACKING": "ignore_errors",
+             "MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT": "6", "LITELLM_LOCAL_MODEL_COST_MAP": "True"},
+        experimental=True),
 }
 
 

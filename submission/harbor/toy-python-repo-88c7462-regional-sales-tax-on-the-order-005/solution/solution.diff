@@ -1,0 +1,100 @@
+diff --git a/toyshop/errors.py b/toyshop/errors.py
+index 75e7757..79a1995 100755
+--- a/toyshop/errors.py
++++ b/toyshop/errors.py
+@@ -12,3 +12,7 @@ class InvalidQuantity(ShopError):
+ 
+ class CouponError(ShopError):
+     """Raised when a coupon code cannot be applied."""
++
++
++class UnknownRegion(ShopError):
++    """Raised when a tax region is not known."""
+diff --git a/toyshop/pricing.py b/toyshop/pricing.py
+index 0719e08..cef5c8f 100755
+--- a/toyshop/pricing.py
++++ b/toyshop/pricing.py
+@@ -3,6 +3,7 @@
+ from .cart import Cart
+ from .errors import CouponError
+ from .money import percent_of
++from .tax import tax_cents
+ 
+ COUPONS = {"SAVE10": 10, "SAVE25": 25}
+ 
+@@ -25,6 +26,9 @@ def coupon_discount(amount_cents: int, code: str | None) -> int:
+     return percent_of(amount_cents, COUPONS[code])
+ 
+ 
+-def total(cart: Cart, coupon: str | None = None) -> int:
++def total(cart: Cart, coupon: str | None = None, region: str | None = None) -> int:
+     sub = subtotal(cart)
+-    return sub - coupon_discount(sub, coupon)
++    due = sub - coupon_discount(sub, coupon)
++    if region is not None:
++        due += tax_cents(due, region)
++    return due
+diff --git a/toyshop/receipt.py b/toyshop/receipt.py
+index aab0bad..4398797 100755
+--- a/toyshop/receipt.py
++++ b/toyshop/receipt.py
+@@ -3,9 +3,10 @@
+ from .cart import Cart
+ from .money import format_cents
+ from .pricing import coupon_discount, line_total, subtotal
++from .tax import rate_label, tax_cents
+ 
+ 
+-def render(cart: Cart, coupon: str | None = None) -> str:
++def render(cart: Cart, coupon: str | None = None, region: str | None = None) -> str:
+     lines = []
+     for sku, qty in cart.lines():
+         product = cart.catalog.get(sku)
+@@ -15,5 +16,11 @@ def render(cart: Cart, coupon: str | None = None) -> str:
+     discount = coupon_discount(sub, coupon)
+     if discount:
+         lines.append(f"Discount ({coupon}) -{format_cents(discount)}")
+-    lines.append(f"TOTAL {format_cents(sub - discount)}")
++    due = sub - discount
++    if region is not None:
++        tax = tax_cents(due, region)
++        if tax:
++            lines.append(f"Tax ({rate_label(region)}) {format_cents(tax)}")
++        due += tax
++    lines.append(f"TOTAL {format_cents(due)}")
+     return "\n".join(lines)
+diff --git a/toyshop/tax.py b/toyshop/tax.py
+new file mode 100644
+index 0000000..1840470
+--- /dev/null
++++ b/toyshop/tax.py
+@@ -0,0 +1,29 @@
++"""Sales tax by region. Rates are basis points (1 bp = 0.01 %)."""
++
++from .errors import UnknownRegion
++
++BASIS_POINTS = 10000
++TAX_RATES = {"CA": 725, "NY": 400, "TX": 625, "OR": 0}
++
++
++def _lookup(region: str) -> tuple[str, int]:
++    code = region.upper()
++    if code not in TAX_RATES:
++        raise UnknownRegion(f"unknown tax region {region!r}")
++    return code, TAX_RATES[code]
++
++
++def _div_half_up(numerator: int, denominator: int) -> int:
++    return (2 * numerator + denominator) // (2 * denominator)
++
++
++def tax_cents(amount_cents: int, region: str) -> int:
++    """Tax on ``amount_cents`` in ``region``, rounded half up to a whole cent."""
++    _, rate = _lookup(region)
++    return _div_half_up(amount_cents * rate, BASIS_POINTS)
++
++
++def rate_label(region: str) -> str:
++    """The region and its rate for receipts, e.g. ``CA 7.25%``."""
++    code, rate = _lookup(region)
++    return f"{code} {rate // 100}.{rate % 100:02d}%"

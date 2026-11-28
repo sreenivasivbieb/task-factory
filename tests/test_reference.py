@@ -1349,3 +1349,21 @@ def test_a_model_that_repeats_the_same_failure_hands_the_repair_to_the_next(tmp_
     assert res.verdict == "validated"
     assert [a["code"] for a in res.attempts] == ["REGRESSION", "DRAFT_ERROR", "DRAFT_ERROR", "VALID"]
     assert res.attempts[-1]["models"]["author"] == "next"
+
+
+def test_harbor_command_falls_back_to_local_bin(tmp_path, monkeypatch):
+    import os
+    from pathlib import Path
+    from factory.reference.harbor import harbor_command
+
+    monkeypatch.delenv("HARBOR_BIN", raising=False)
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.setattr("factory.reference.harbor.shutil.which", lambda _: None)
+    name = "harbor.exe" if os.name == "nt" else "harbor"
+    bin_path = tmp_path / ".local" / "bin" / name
+    bin_path.parent.mkdir(parents=True)
+    bin_path.write_text("#!/bin/sh\n", encoding="utf-8")
+    bin_path.chmod(0o755)
+    assert harbor_command() == [str(bin_path)]
+    monkeypatch.setenv("HARBOR_BIN", "/custom/harbor")
+    assert harbor_command() == ["/custom/harbor"]

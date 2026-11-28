@@ -1,0 +1,70 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_cart_snapshot.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_cart_snapshot.py"
+    ],
+    "exit_code": 1,
+    "stdout": ".F.FFF                                                                   [100%]\n=================================== FAILURES ===================================\n_________________________ test_round_trip_through_json _________________________\n\ncart = <toyshop.cart.Cart object at 0x79b8046c2350>\ncatalog = <toyshop.catalog.Catalog object at 0x79b8046c1990>\n\n    def test_round_trip_through_json(cart, catalog):\n        cart.add(\"B2\", 5)\n        cart.add(\"A1\")\n>       restored = Cart.from_dict(catalog, json.loads(json.dumps(cart.to_dict())))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_cart_snapshot.py:19: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncls = <class 'toyshop.cart.Cart'>\ncatalog = <toyshop.catalog.Catalog object at 0x79b8046c1990>\ndata = {'version': 1, 'lines': [{'sku': 'A1', 'qty': 1}, {'sku': 'B2', 'qty': 5}]}\n\n    @classmethod\n    def from_dict(cls, catalog: Catalog, data: dict) -> \"Cart\":\n        \"\"\"A new cart from :meth:`to_dict` output; every line is checked like :meth:`add`.\"\"\"\n        version = data.get(\"version\")\n        if version != SNAPSHOT_VERSION:\n            raise ValueError(f\"unsupported cart snapshot version {version!r}\")\n        cart = cls(catalog)\n        for line in data.get(\"lines\", []):\n            qty = line.get(\"qty\")\n            if not (type(qty) is not int):\n>               raise InvalidQuantity(f\"quantity must be an integer, got {qty!r}\")\nE               toyshop.errors.InvalidQuantity: quantity must be an integer, got 1\n\ntoyshop/cart.py:57: InvalidQuantity\n_________________________ test_lines_follow_add_rules __________________________\n\ncatalog = <toyshop.catalog.Catalog object at 0x79b8047cc910>\n\n    def test_lines_follow_add_rules(catalog):\n        with pytest.raises(UnknownProduct):\n>           Cart.from_dict(catalog, {\"version\": 1, \"lines\": [{\"sku\": \"ZZ\", \"qty\": 1}]})\n\ntests/test_cart_snapshot.py:33: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncls = <class 'toyshop.cart.Cart'>\ncatalog = <toyshop.catalog.Catalog object at 0x79b8047cc910>\ndata = {'version': 1, 'lines': [{'sku': 'ZZ', 'qty': 1}]}\n\n    @classmethod\n    def from_dict(cls, catalog: Catalog, data: dict) -> \"Cart\":\n        \"\"\"A new cart from :meth:`to_dict` output; every line is checked like :meth:`add`.\"\"\"\n        version = data.get(\"version\")\n        if version != SNAPSHOT_VERSION:\n            raise ValueError(f\"unsupported cart snapshot version {version!r}\")\n        cart = cls(catalog)\n        for line in data.get(\"lines\", []):\n            qty = line.get(\"qty\")\n            if not (type(qty) is not int):\n>               raise InvalidQuantity(f\"quantity must be an integer, got {qty!r}\")\nE               toyshop.errors.InvalidQuantity: quantity must be an integer, got 1\n\ntoyshop/cart.py:57: InvalidQuantity\n_______________________ test_quantity_must_be_a_real_int _______________________\n\ncatalog = <toyshop.catalog.Catalog object at 0x79b80481dad0>\n\n    def test_quantity_must_be_a_real_int(catalog):\n        for qty in (True, 2.0, \"2\", None):\n>           with pytest.raises(InvalidQuantity):\nE           Failed: DID NOT RAISE InvalidQuantity\n\ntests/test_cart_snapshot.py:42: Failed\n__________________ test_repeated_skus_add_up_within_the_limit __________________\n\ncatalog = <toyshop.catalog.Catalog object at 0x79b804729550>\n\n    def test_repeated_skus_add_up_within_the_limit(catalog):\n        data = {\"version\": 1, \"lines\": [{\"sku\": \"A1\", \"qty\": 2}, {\"sku\": \"B2\", \"qty\": 1}, {\"sku\": \"A1\", \"qty\": 3}]}\n>       assert Cart.from_dict(catalog, data).lines() == [(\"A1\", 5), (\"B2\", 1)]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_cart_snapshot.py:48: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncls = <class 'toyshop.cart.Cart'>\ncatalog = <toyshop.catalog.Catalog object at 0x79b804729550>\ndata = {'version': 1, 'lines': [{'sku': 'A1', 'qty': 2}, {'sku': 'B2', 'qty': 1}, {'sku': 'A1', 'qty': 3}]}\n\n    @classmethod\n    def from_dict(cls, catalog: Catalog, data: dict) -> \"Cart\":\n        \"\"\"A new cart from :meth:`to_dict` output; every line is checked like :meth:`add`.\"\"\"\n        version = data.get(\"version\")\n        if version != SNAPSHOT_VERSION:\n            raise ValueError(f\"unsupported cart snapshot version {version!r}\")\n        cart = cls(catalog)\n        for line in data.get(\"lines\", []):\n            qty = line.get(\"qty\")\n            if not (type(qty) is not int):\n>               raise InvalidQuantity(f\"quantity must be an integer, got {qty!r}\")\nE               toyshop.errors.InvalidQuantity: quantity must be an integer, got 2\n\ntoyshop/cart.py:57: InvalidQuantity\n=========================== short test summary info ============================\nFAILED tests/test_cart_snapshot.py::test_round_trip_through_json - toyshop.errors.InvalidQuantity: quantity must be an integer, got 1\nFAILED tests/test_cart_snapshot.py::test_lines_follow_add_rules - toyshop.errors.InvalidQuantity: quantity must be an integer, got 1\nFAILED tests/test_cart_snapshot.py::test_quantity_must_be_a_real_int - Failed: DID NOT RAISE InvalidQuantity\nFAILED tests/test_cart_snapshot.py::test_repeated_skus_add_up_within_the_limit - toyshop.errors.InvalidQuantity: quantity must be an integer, got 2\n4 failed, 2 passed in 0.04s\n",
+    "stderr": "",
+    "duration_s": 0.565,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"4\" skipped=\"0\" tests=\"6\" time=\"0.049\" timestamp=\"2026-11-28T09:47:32.280254+00:00\" hostname=\"fb9beb57b524\"><testcase classname=\"tests.test_cart_snapshot\" name=\"test_to_dict_sorted_and_versioned\" file=\"tests/test_cart_snapshot.py\" line=\"8\" time=\"0.000\" /><testcase classname=\"tests.test_cart_snapshot\" name=\"test_round_trip_through_json\" file=\"tests/test_cart_snapshot.py\" line=\"15\" time=\"0.001\"><failure message=\"toyshop.errors.InvalidQuantity: quantity must be an integer, got 1\">cart = &lt;toyshop.cart.Cart object at 0x79b8046c2350&gt;\ncatalog = &lt;toyshop.catalog.Catalog object at 0x79b8046c1990&gt;\n\n    def test_round_trip_through_json(cart, catalog):\n        cart.add(\"B2\", 5)\n        cart.add(\"A1\")\n&gt;       restored = Cart.from_dict(catalog, json.loads(json.dumps(cart.to_dict())))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_cart_snapshot.py:19: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncls = &lt;class 'toyshop.cart.Cart'&gt;\ncatalog = &lt;toyshop.catalog.Catalog object at 0x79b8046c1990&gt;\ndata = {'version': 1, 'lines': [{'sku': 'A1', 'qty': 1}, {'sku': 'B2', 'qty': 5}]}\n\n    @classmethod\n    def from_dict(cls, catalog: Catalog, data: dict) -&gt; \"Cart\":\n        \"\"\"A new cart from :meth:`to_dict` output; every line is checked like :meth:`add`.\"\"\"\n        version = data.get(\"version\")\n        if version != SNAPSHOT_VERSION:\n            raise ValueError(f\"unsupported cart snapshot version {version!r}\")\n        cart = cls(catalog)\n        for line in data.get(\"lines\", []):\n            qty = line.get(\"qty\")\n            if not (type(qty) is not int):\n&gt;               raise InvalidQuantity(f\"quantity must be an integer, got {qty!r}\")\nE               toyshop.errors.InvalidQuantity: quantity must be an integer, got 1\n\ntoyshop/cart.py:57: InvalidQuantity</failure></testcase><testcase classname=\"tests.test_cart_snapshot\" name=\"test_version_is_checked\" file=\"tests/test_cart_snapshot.py\" line=\"24\" time=\"0.000\" /><testcase classname=\"tests.test_cart_snapshot\" name=\"test_lines_follow_add_rules\" file=\"tests/test_cart_snapshot.py\" line=\"30\" time=\"0.000\"><failure message=\"toyshop.errors.InvalidQuantity: quantity must be an integer, got 1\">catalog = &lt;toyshop.catalog.Catalog object at 0x79b8047cc910&gt;\n\n    def test_lines_follow_add_rules(catalog):\n        with pytest.raises(UnknownProduct):\n&gt;           Cart.from_dict(catalog, {\"version\": 1, \"lines\": [{\"sku\": \"ZZ\", \"qty\": 1}]})\n\ntests/test_cart_snapshot.py:33: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncls = &lt;class 'toyshop.cart.Cart'&gt;\ncatalog = &lt;toyshop.catalog.Catalog object at 0x79b8047cc910&gt;\ndata = {'version': 1, 'lines': [{'sku': 'ZZ', 'qty': 1}]}\n\n    @classmethod\n    def from_dict(cls, catalog: Catalog, data: dict) -&gt; \"Cart\":\n        \"\"\"A new cart from :meth:`to_dict` output; every line is checked like :meth:`add`.\"\"\"\n        version = data.get(\"version\")\n        if version != SNAPSHOT_VERSION:\n            raise ValueError(f\"unsupported cart snapshot version {version!r}\")\n        cart = cls(catalog)\n        for line in data.get(\"lines\", []):\n            qty = line.get(\"qty\")\n            if not (type(qty) is not int):\n&gt;               raise InvalidQuantity(f\"quantity must be an integer, got {qty!r}\")\nE               toyshop.errors.InvalidQuantity: quantity must be an integer, got 1\n\ntoyshop/cart.py:57: InvalidQuantity</failure></testcase><testcase classname=\"tests.test_cart_snapshot\" name=\"test_quantity_must_be_a_real_int\" file=\"tests/test_cart_snapshot.py\" line=\"39\" time=\"0.000\"><failure message=\"Failed: DID NOT RAISE InvalidQuantity\">catalog = &lt;toyshop.catalog.Catalog object at 0x79b80481dad0&gt;\n\n    def test_quantity_must_be_a_real_int(catalog):\n        for qty in (True, 2.0, \"2\", None):\n&gt;           with pytest.raises(InvalidQuantity):\nE           Failed: DID NOT RAISE InvalidQuantity\n\ntests/test_cart_snapshot.py:42: Failed</failure></testcase><testcase classname=\"tests.test_cart_snapshot\" name=\"test_repeated_skus_add_up_within_the_limit\" file=\"tests/test_cart_snapshot.py\" line=\"45\" time=\"0.000\"><failure message=\"toyshop.errors.InvalidQuantity: quantity must be an integer, got 2\">catalog = &lt;toyshop.catalog.Catalog object at 0x79b804729550&gt;\n\n    def test_repeated_skus_add_up_within_the_limit(catalog):\n        data = {\"version\": 1, \"lines\": [{\"sku\": \"A1\", \"qty\": 2}, {\"sku\": \"B2\", \"qty\": 1}, {\"sku\": \"A1\", \"qty\": 3}]}\n&gt;       assert Cart.from_dict(catalog, data).lines() == [(\"A1\", 5), (\"B2\", 1)]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_cart_snapshot.py:48: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncls = &lt;class 'toyshop.cart.Cart'&gt;\ncatalog = &lt;toyshop.catalog.Catalog object at 0x79b804729550&gt;\ndata = {'version': 1, 'lines': [{'sku': 'A1', 'qty': 2}, {'sku': 'B2', 'qty': 1}, {'sku': 'A1', 'qty': 3}]}\n\n    @classmethod\n    def from_dict(cls, catalog: Catalog, data: dict) -&gt; \"Cart\":\n        \"\"\"A new cart from :meth:`to_dict` output; every line is checked like :meth:`add`.\"\"\"\n        version = data.get(\"version\")\n        if version != SNAPSHOT_VERSION:\n            raise ValueError(f\"unsupported cart snapshot version {version!r}\")\n        cart = cls(catalog)\n        for line in data.get(\"lines\", []):\n            qty = line.get(\"qty\")\n            if not (type(qty) is not int):\n&gt;               raise InvalidQuantity(f\"quantity must be an integer, got {qty!r}\")\nE               toyshop.errors.InvalidQuantity: quantity must be an integer, got 2\n\ntoyshop/cart.py:57: InvalidQuantity</failure></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart_snapshot.py::test_to_dict_sorted_and_versioned",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart_snapshot.py::test_round_trip_through_json",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart_snapshot.py::test_version_is_checked",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart_snapshot.py::test_lines_follow_add_rules",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart_snapshot.py::test_quantity_must_be_a_real_int",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart_snapshot.py::test_repeated_skus_add_up_within_the_limit",
+        "status": "failed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 4,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

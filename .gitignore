@@ -1,7 +1,34 @@
 workdir/
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyd
 .venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
 dist/
 *.egg-info/
+
+# Node / TypeScript
+node_modules/
+.pnpm-store/
+
+# Secrets & local tool configs
+.env
+.env.*
+*.env
+.mcp.json
+.claude/
+
+# Logs & ephemeral Harbor trial artifacts (keep summary.md / summary.json)
+*.log
+submission/*/harbor-check/nop/
+submission/*/harbor-check/oracle/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -639,6 +639,7 @@ def cmd_harness_run(args, cfg) -> int:
         raise ConfigError("no task packages to run on")
     console = _console()
     console.print(f"running [bold]{agent.name}[/] on {len(packages)} task(s), k={args.k or cfg.harness.k}")
+    console.file.flush()
 
     on_result = _printer(console)
 
@@ -670,6 +671,7 @@ def _printer(console):
         if r.branch and r.commit:
             line += f"\n      [green]new branch[/] {r.branch} @ {r.commit[:12]}"
         console.print(line)
+        console.file.flush()
     return on_result
 
 

@@ -40,12 +40,17 @@ Task Factory turns repositories into validated coding tasks (instruction + hidde
 solution + pinned environment) and benchmarks AI coding agents on them.
 
 Typical flows:
-- Everything end to end: run_pipeline() -> job_status(job_id) until done -> read_report().
-- Write a new task yourself: scaffold_task() -> write requirements.md, after/<changed files>,
-  tests/<hidden tests> with your file tools -> validate_draft() -> job_status() -> if rejected, read
-  the gate details, fix the draft, validate again. Only executed gates decide validity.
-- Review: list_tasks() -> show_task() -> review_task(approve | delete with a reason).
-- Benchmark: run_benchmark(agent, model) -> job_status() -> read_report().
+- Automated reference pipeline: run_reference_pipeline(config) -> job_status(job_id) -> list_proposals()
+  -> harbor_check() -> read_report(report_path=...).
+- End-to-end static pipeline: run_pipeline() -> job_status(job_id) until done -> read_report().
+- Write a new task yourself: prepare_repo() -> repo_context() -> scaffold_task() -> write
+  requirements.md, after/<changed files>, tests/<hidden tests> with your file tools -> validate_draft()
+  -> job_status() -> if rejected, read gate_report(), fix the draft, validate again.
+  Only executed gates decide validity.
+- Review & export: list_tasks() -> show_task() -> review_task(approve | delete with a reason) ->
+  publish_tasks(out, workdir, config, format="harbor") -> harbor_check(tasks, out).
+- Benchmark & evidence: run_benchmark(agent, model, tasks, k, workdir, config=...) -> job_status()
+  -> build_evidence(workdir=..., out=..., config=...) -> read_report(report_path=...).
 
 Good tasks are realistic feature work, not puzzles: requirements name every new public API (G7
 rejects tests that call unnamed names), the hidden tests fail without the change (G3) and catch
@@ -60,12 +65,27 @@ _procs: dict[str, subprocess.Popen] = {}
 
 
 _RUNNER = """
-import json, subprocess, sys
-for argv in json.loads(sys.argv[1]):
+import json, os, subprocess, sys, time
+steps, done_path = json.loads(sys.argv[1]), sys.argv[2]
+t0 = time.monotonic()
+code = 0
+for i, argv in enumerate(steps, 1):
+    step_t0 = time.monotonic()
     print("$ factory " + " ".join(argv), flush=True)
     code = subprocess.call([sys.executable, "-m", "factory", *argv])
+    print(f"[timing] step {i}/{len(steps)} exited {code} in {time.monotonic() - step_t0:.2f}s", flush=True)
     if code:
-        sys.exit(code)
+        break
+total_s = round(time.monotonic() - t0, 2)
+try:
+    tmp = done_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"exit_code": code, "finished": time.strftime("%Y-%m-%dT%H:%M:%S"), "duration_s": total_s}, fh)
+    os.replace(tmp, done_path)
+except OSError:
+    pass
+print(f"[timing] job finished (exit {code}) in {total_s:.2f}s", flush=True)
+sys.exit(code)
 """
 
 
@@ -75,14 +95,17 @@ def _start(argv: list[str] | list[list[str]], title: str) -> dict:
     JOBS_DIR.mkdir(parents=True, exist_ok=True)
     job_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
     log = JOBS_DIR / f"{job_id}.log"
+    done_path = JOBS_DIR / f"{job_id}.done"
     fh = log.open("w", encoding="utf-8")
-    proc = subprocess.Popen([sys.executable, "-c", _RUNNER, json.dumps(steps)], cwd=ROOT, stdout=fh,
+    now_ts = time.time()
+    proc = subprocess.Popen([sys.executable, "-c", _RUNNER, json.dumps(steps), str(done_path)], cwd=ROOT, stdout=fh,
                             stderr=subprocess.STDOUT, env={**os.environ, "PYTHONUNBUFFERED": "1"})
     _procs[job_id] = proc
     meta = {"job_id": job_id, "title": title, "command": " && ".join("factory " + shlex.join(a) for a in steps),
-            "pid": proc.pid, "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "log": str(log)}
+            "pid": proc.pid, "started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(now_ts)),
+            "started_ts": now_ts, "log": str(log)}
     (JOBS_DIR / f"{job_id}.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    return {**meta, "status": "running", "next": f"job_status('{job_id}')"}
+    return {**meta, "status": "running", "elapsed_s": 0.0, "next": f"job_status('{job_id}')"}
 
 
 def _job(job_id: str) -> dict:
@@ -90,19 +113,31 @@ def _job(job_id: str) -> dict:
     if not meta_path.exists():
         raise ValueError(f"unknown job {job_id}; see list_jobs()")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    done_path = JOBS_DIR / f"{job_id}.done"
+    if done_path.exists():
+        meta.update(json.loads(done_path.read_text(encoding="utf-8")))
     proc = _procs.get(job_id)
-    if proc is not None:
+    if proc is not None and "exit_code" not in meta:
         code = proc.poll()
-        if code is not None and "exit_code" not in meta:
-            meta["exit_code"] = code
-            meta["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-            meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        if code is not None:
+            if done_path.exists():
+                meta.update(json.loads(done_path.read_text(encoding="utf-8")))
+            else:
+                meta["exit_code"] = code
+                meta["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+                if "started_ts" in meta:
+                    meta["duration_s"] = round(max(0.0, time.time() - meta["started_ts"]), 2)
+                meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
     if "exit_code" in meta:
         meta["status"] = "succeeded" if meta["exit_code"] == 0 else f"failed (exit {meta['exit_code']})"
+        if "duration_s" in meta:
+            meta["elapsed_s"] = meta["duration_s"]
     elif proc is None:
         meta["status"] = "unknown (started by another server process)"
     else:
         meta["status"] = "running"
+        if "started_ts" in meta:
+            meta["elapsed_s"] = round(max(0.0, time.time() - meta["started_ts"]), 2)
     return meta
 
 
@@ -186,11 +221,12 @@ def build_server():
 
     @mcp.tool()
     def list_jobs(limit: int = 20) -> list[dict]:
-        """Recent background jobs, newest first."""
+        """Recent background jobs, newest first, including wall-clock elapsed/duration seconds."""
         if not JOBS_DIR.exists():
             return []
         ids = sorted((p.stem for p in JOBS_DIR.glob("*.json")), reverse=True)[:limit]
-        return [{k: v for k, v in _job(i).items() if k in ("job_id", "title", "status", "started")} for i in ids]
+        keys = ("job_id", "title", "status", "started", "finished", "duration_s", "elapsed_s")
+        return [{k: v for k, v in _job(i).items() if k in keys} for i in ids]
 
     @mcp.tool()
     def cancel_job(job_id: str) -> dict:
@@ -316,33 +352,125 @@ def build_server():
         return {"task_id": e.task_id, "status": e.status}
 
     @mcp.tool()
+    def run_reference_pipeline(config: str = "configs/click-hackathon.toml", count: int | None = 5,
+                               once: bool = True, model: list[str] | None = None, review: bool = False,
+                               stop_after: str | None = None, harbor: str | None = None,
+                               out: str | None = None, wait: bool = True, refresh: bool = False) -> dict:
+        """Start the reference-guided pipeline (factory run) as a background job: profile, GitHub peers,
+        research, critic, builder panel, gates G0-G7, Harbor nop/oracle, benchmark, report.
+        Returns a job id: poll job_status(job_id)."""
+        argv = ["run", "--config", config]
+        if count is not None:
+            argv += ["--count", str(count)]
+        argv += ["--once"] if once else []
+        for m in model or []:
+            argv += ["--model", m]
+        argv += ["--review"] if review else []
+        argv += ["--stop-after", stop_after] if stop_after else []
+        argv += ["--harbor", harbor] if harbor else []
+        argv += ["--out", out] if out else []
+        argv += ["--wait"] if wait else []
+        argv += ["--refresh"] if refresh else []
+        return _start(argv, f"reference run {config}")
+
+    @mcp.tool()
+    def list_proposals(config: str = "configs/click-hackathon.toml", state: str | None = None,
+                       run_id: str | None = None) -> list[dict]:
+        """List proposals saved in MongoDB for the reference pipeline run (optional state/run_id filter)."""
+        from .config import FactoryConfig
+        from .reference.commands import _run_id, _store
+
+        cfg = FactoryConfig.load(ROOT / config)
+        store = _store(cfg)
+        rid = run_id or _run_id(store, type("A", (), {"run": None})())
+        props = store.list_proposals(rid, [state] if state else None)
+        return [
+            {
+                "proposal_id": p.proposal_id,
+                "run_id": p.run_id,
+                "state": p.state.value,
+                "title": p.title,
+                "kind": p.kind,
+                "summary": p.summary,
+                "behaviour_spec": p.behaviour_spec,
+                "expected_files": p.expected_files,
+                "test_plan": p.test_plan,
+                "task_id": p.task_id,
+                "peers": [r.peer_repo for r in p.provenance if r.peer_repo],
+            }
+            for p in props
+        ]
+
+    @mcp.tool()
+    def publish_tasks(out: str, workdir: str = DEFAULT_WORKDIR, config: str | None = None,
+                      format: str = "harbor", include_pending: bool = False) -> dict:
+        """Export approved (and optionally pending) tasks from workdir to native or Harbor format.
+        Background job: poll job_status(job_id)."""
+        argv = ["tasks", "publish", "--out", out, "--format", format, *_wd_args(workdir, config)]
+        argv += ["--include-pending"] if include_pending else []
+        return _start(argv, f"publish {format} -> {out}")
+
+    @mcp.tool()
+    def harbor_check(tasks: str, out: str | None = None, config: str | None = None) -> dict:
+        """Run Harbor nop (expect 0.0) and oracle (expect 1.0) on exported Harbor task folders.
+        Background job: poll job_status(job_id); writes summary.json and summary.md."""
+        argv = ["harbor-check", tasks]
+        argv += ["--out", out] if out else []
+        argv += ["--config", config] if config else []
+        return _start(argv, f"harbor-check {tasks}")
+
+    @mcp.tool()
     def run_benchmark(agent: str, model: str | None = None, tasks: str = "submission/tasks", k: int = 1,
-                      workdir: str = "workdir/pipeline/_bench", timeout_s: int | None = None) -> dict:
+                      workdir: str = "workdir/pipeline/_bench", timeout_s: int | None = None,
+                      config: str | None = None) -> dict:
         """Run an AI coding agent on published tasks in isolated sandboxes, graded by hidden tests.
-        agent: oracle | noop | task-factory | claude-code | codex | aider | mini-swe-agent.
+        agent: oracle | noop | task-factory | claude-code | codex | aider | mini-swe-agent | custom in config.
         Background job; then build_evidence() / read_report()."""
         argv = ["harness", "run", "--agent", agent, "--tasks", tasks, "--k", str(k), "--workdir", workdir]
+        argv += ["--config", config] if config else []
         argv += ["--model", model] if model else []
         argv += ["--timeout", str(timeout_s)] if timeout_s else []
         return _start(argv, f"benchmark {agent}{':' + model if model else ''}")
 
     @mcp.tool()
-    def build_evidence(pipeline_file: str = DEFAULT_PIPELINE) -> dict:
-        """Recompute REPORT.md and the evidence files (validation matrix, diversity, leaderboard) from logs."""
+    def build_evidence(pipeline_file: str = DEFAULT_PIPELINE, workdir: str | None = None,
+                       out: str | None = None, tasks_dir: str | None = None,
+                       config: str | None = None) -> dict:
+        """Recompute REPORT.md and evidence files (validation matrix, diversity, leaderboard) from logs.
+        Pass workdir (+ optional out/tasks_dir/config) for standalone repos like workdir/click, or
+        pipeline_file for pipeline configs."""
         from . import evidence
         from .pipeline import PipelineConfig
 
+        if workdir is not None or tasks_dir is not None:
+            wd = ROOT / (workdir or ".")
+            tasks = [ROOT / (tasks_dir or f"{workdir}/tasks")]
+            harness = [wd / "harness"] if workdir else []
+            dest = ROOT / (out or f"{workdir}/evidence")
+            reproduce = f"uv run factory run --config {config}" if config else None
+            return evidence.build(tasks=tasks, harness=harness, out=dest,
+                                  rejections=[wd / "rejections.jsonl"] if workdir else [],
+                                  selftests=[wd / "selftest.json"] if workdir else [],
+                                  reproduce=reproduce)
+
         pc = PipelineConfig.load(ROOT / pipeline_file)
-        root, out = ROOT / pc.root, ROOT / pc.out
-        return evidence.build(tasks=[out / "tasks"], harness=[root / "_bench" / "harness"], out=out,
+        root, out_dir = ROOT / pc.root, ROOT / (out or pc.out)
+        return evidence.build(tasks=[out_dir / "tasks"], harness=[root / "_bench" / "harness"], out=out_dir,
                               rejections=[root / j.name / "rejections.jsonl" for j in pc.repos],
                               selftests=[root / j.name / "selftest.json" for j in pc.repos],
                               reproduce=f"uv run factory pipeline {pipeline_file}")
 
     @mcp.tool()
-    def read_report(pipeline_file: str = DEFAULT_PIPELINE) -> str:
-        """The current REPORT.md (headline numbers, validity matrix, variation, leaderboard, failure modes)."""
+    def read_report(pipeline_file: str = DEFAULT_PIPELINE, report_path: str | None = None) -> str:
+        """Read REPORT.md (or an explicit report_path under the repo root such as submission/click/harbor/report.md)."""
         from .pipeline import PipelineConfig
+
+        if report_path is not None:
+            root_resolved = ROOT.resolve()
+            p = (ROOT / report_path).resolve()
+            if p != root_resolved and root_resolved not in p.parents:
+                raise ValueError("report_path must stay inside the task-factory workspace")
+            return p.read_text(encoding="utf-8") if p.exists() else f"no report yet at {report_path}"
 
         pc = PipelineConfig.load(ROOT / pipeline_file)
         p = ROOT / pc.out / "REPORT.md"

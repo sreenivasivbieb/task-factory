@@ -1,0 +1,64 @@
+{
+  "command": "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/readability.test.js",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/readability.test.js"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "",
+    "duration_s": 0.527,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<testsuites>\n<testcase name=\"sentence ends\" file=\"/repo/test/readability.test.js\" time=\"0.002585954\"><failure message=\"Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'W',\n+   'ait... wh',\n+   'at?! Fin',\n+   'e.'\n-   'Wait...',\n-   'what?!',\n-   'Fine.'\n  ]\n\"/></testcase>\n<testcase name=\"numbers and domains stay whole\" file=\"/repo/test/readability.test.js\" time=\"0.000492336\"><failure message=\"Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'Pi is 3.14 toda',\n+   'y. See example.com now'\n-   'Pi is 3.14 today.',\n-   'See example.com now'\n  ]\n\"/></testcase>\n<testcase name=\"pieces without letters or digits are not sentences\" file=\"/repo/test/readability.test.js\" time=\"0.000213338\"><failure message=\"Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   '.. !!! H',\n+   'i.'\n-   'Hi.'\n  ]\n\"/></testcase>\n<testcase name=\"average sentence length\" file=\"/repo/test/readability.test.js\" time=\"0.000290663\"><failure message=\"Expected values to be strictly equal:\n\n1.7 !== 2.5\n\"/></testcase>\n<testcase name=\"exported from the package entry point\" file=\"/repo/test/readability.test.js\" time=\"0.001193455\"></testcase>\n</testsuites>\n"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::sentence ends",
+        "status": "failed",
+        "duration_s": 0.0026
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::numbers and domains stay whole",
+        "status": "failed",
+        "duration_s": 0.0005
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::pieces without letters or digits are not sentences",
+        "status": "failed",
+        "duration_s": 0.0002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::average sentence length",
+        "status": "failed",
+        "duration_s": 0.0003
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::exported from the package entry point",
+        "status": "passed",
+        "duration_s": 0.0012
+      }
+    ],
+    "counts": {
+      "passed": 1,
+      "failed": 4,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

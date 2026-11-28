@@ -1,0 +1,46 @@
+schema_version = "1.4"
+base_commit = "88c74620314b017b193fc4c969252aade9dc302e"
+
+[metadata]
+task_id = "toy-python-repo-88c7462-amounts-with-a-currency-sign-and-004"
+display_title = "Amounts with a currency sign and thousands separators"
+category = "behavior_change"
+tags = [
+  "parsing",
+  "input validation",
+  "backward compatibility",
+  "string formatting",
+]
+language = "python"
+repository = "toy-python-repo"
+repository_url = "https://github.com/sreenivasivbieb/task-factory.git"
+base_commit = "88c74620314b017b193fc4c969252aade9dc302e"
+base_commit_hash = "88c74620314b017b193fc4c969252aade9dc302e"
+license = "unknown"
+license_file = ""
+generated_by = "task-factory"
+author = "Gireesh"
+model = "human"
+test_framework = "pytest"
+fail_to_pass = [
+  "tests/test_money_grouping.py::test_dollar_sign",
+  "tests/test_money_grouping.py::test_format_grouping",
+  "tests/test_money_grouping.py::test_grouped_round_trip",
+  "tests/test_money_grouping.py::test_grouping_is_strict",
+  "tests/test_money_grouping.py::test_thousands_separators_and_old_inputs",
+]
+pass_to_pass_count = 28
+manual_edit = false
+
+[verifier]
+timeout_sec = 1800.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

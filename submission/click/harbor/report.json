@@ -1,0 +1,533 @@
+{
+  "run_id": "ae8a6d181757",
+  "repo": "click",
+  "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "source": "https://github.com/pallets/click",
+  "snapshot": "click-cf19179",
+  "snapshot_mode": "live",
+  "policy": {
+    "auto_approve": true,
+    "target": 5,
+    "overgenerate": 2.5,
+    "harbor": "required"
+  },
+  "status": "running",
+  "seconds": null,
+  "generated": 1795876455.7824655,
+  "yield": {
+    "proposals": 14,
+    "valid": 0,
+    "distinct_valid": 0,
+    "states": {
+      "DRAFTED": 13,
+      "REJECTED": 1
+    }
+  },
+  "novelty": {
+    "features_mined": 6,
+    "rejected": 1,
+    "rejections": [
+      {
+        "feature": "Argument help text in help output",
+        "pr": "https://github.com/pallets/click/issues/587",
+        "evidence": [
+          "works today: @click.command()\n@click.argument('filename', help='Input file to process')\ndef cli(filename):\n    pass\n\ncli(['--help'])",
+          "example ran in the sandbox: Usage: factory_example.py [OPTIONS] FILENAME\n\nPositional arguments:\n  FILENAME  Input file to process\n\nOptions:\n  --help  Show this message and exit.",
+          "src/click/core.py:3705-3708: Argument class docstring documents 'help' parameter added in 8.5.0",
+          "src/click/core.py:3717: Argument.__init__ accepts help parameter",
+          "src/click/core.py:1308-1319: format_arguments creates 'Positional arguments:' section when any argument has help",
+          "src/click/core.py:3782-3793: Argument.get_help_record returns (metavar, help or '')",
+          "tests/test_arguments.py:295-311: test_argument_help verifies the feature works end-to-end"
+        ]
+      }
+    ]
+  },
+  "critics": {
+    "reviews": 1,
+    "passed": 0,
+    "revisions": 0,
+    "deterministic_rejections": 0
+  },
+  "peers": [
+    {
+      "repo": "fastapi/typer",
+      "status": "selected",
+      "licence": "MIT",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.205,
+        "design_fit": 0.264,
+        "maturity": 0.983,
+        "ecosystem_fit": 0.911,
+        "total": 0.365
+      },
+      "gap": 22,
+      "reasons": [
+        "8 of the starter's 38 capabilities have a counterpart",
+        "shared: Datetime parsing ~ DateTime parsing with formats",
+        "shared: Launch URLs and files ~ Open URLs and files",
+        "shared: Define a command ~ Run the app on module execution",
+        "shared: In-process CLI testing ~ In-process CLI testing",
+        "22 peer capabilities the starter lacks (gap list)"
+      ]
+    },
+    {
+      "repo": "simonw/click-app",
+      "status": "selected",
+      "licence": "Apache-2.0",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.029,
+        "design_fit": 0.241,
+        "maturity": 0.833,
+        "ecosystem_fit": 0.9,
+        "total": 0.239
+      },
+      "gap": 28,
+      "reasons": [
+        "1 of the starter's 38 capabilities have a counterpart",
+        "shared: In-process CLI testing ~ In-process CLI smoke test",
+        "28 peer capabilities the starter lacks (gap list)"
+      ]
+    },
+    {
+      "repo": "Textualize/textual",
+      "status": "selected",
+      "licence": "MIT",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.224,
+        "maturity": 1.0,
+        "ecosystem_fit": 0.938,
+        "total": 0.239
+      },
+      "gap": 40,
+      "reasons": [
+        "0 of the starter's 38 capabilities have a counterpart",
+        "40 peer capabilities the starter lacks (gap list)"
+      ]
+    },
+    {
+      "repo": "google/python-fire",
+      "status": "cut",
+      "licence": "NOASSERTION",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: licence NOASSERTION is not on the permissive allow-list"
+      ]
+    },
+    {
+      "repo": "ewels/rich-click",
+      "status": "cut",
+      "licence": "MIT",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.859,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: built on click (it depends on it): a derivative, not a similar project"
+      ]
+    },
+    {
+      "repo": "tqdm/shtab",
+      "status": "cut",
+      "licence": "NOASSERTION",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: licence NOASSERTION is not on the permissive allow-list"
+      ]
+    },
+    {
+      "repo": "tiangolo/typer-cli",
+      "status": "cut",
+      "licence": "MIT",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: archived"
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "status": "cut",
+      "licence": "BSD-3-Clause",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: same organisation as the starter repo (a sibling, not a similar project)"
+      ]
+    },
+    {
+      "repo": "tqdm/tqdm",
+      "status": "cut",
+      "licence": "NOASSERTION",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: licence NOASSERTION is not on the permissive allow-list"
+      ]
+    },
+    {
+      "repo": "pallets/pallets-sphinx-themes",
+      "status": "cut",
+      "licence": "BSD-3-Clause",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: same organisation as the starter repo (a sibling, not a similar project)"
+      ]
+    },
+    {
+      "repo": "httpie/cli",
+      "status": "cut",
+      "licence": "BSD-3-Clause",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.82,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (Popular CLI HTTP client that internally uses click, but is an app not a framework), relevance 0.04"
+      ]
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "status": "cut",
+      "licence": "Apache-2.0",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.898,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (SQLite CLI utility/library built with click; a consumer), relevance 0.036"
+      ]
+    },
+    {
+      "repo": "pallets/werkzeug",
+      "status": "cut",
+      "licence": "BSD-3-Clause",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: same organisation as the starter repo (a sibling, not a similar project)"
+      ]
+    },
+    {
+      "repo": "sloria/doitlive",
+      "status": "cut",
+      "licence": "MIT",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.916,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (Terminal presentation tool that uses click; an application), relevance 0.03"
+      ]
+    },
+    {
+      "repo": "simonw/csvs-to-sqlite",
+      "status": "cut",
+      "licence": "Apache-2.0",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.864,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (CSV-to-SQLite CLI tool built with click), relevance 0.03"
+      ]
+    },
+    {
+      "repo": "Kohei-Wada/taskdog",
+      "status": "cut",
+      "licence": "MIT",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.828,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (Terminal task-manager app that uses click; a consumer), relevance 0.03"
+      ]
+    },
+    {
+      "repo": "simonw/csv-diff",
+      "status": "cut",
+      "licence": "Apache-2.0",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: no push for 813 days"
+      ]
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "status": "cut",
+      "licence": "Unlicense",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 1.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (Media downloader application that happens to expose a CLI, not a CLI framework), relevance 0.024"
+      ]
+    },
+    {
+      "repo": "Aider-AI/aider",
+      "status": "cut",
+      "licence": "Apache-2.0",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.91,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (AI pair-programming terminal application, not a CLI-building library), relevance 0.024"
+      ]
+    },
+    {
+      "repo": "pallets/jinja",
+      "status": "cut",
+      "licence": "BSD-3-Clause",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: same organisation as the starter repo (a sibling, not a similar project)"
+      ]
+    },
+    {
+      "repo": "NotJoeMartinez/yt-fts",
+      "status": "cut",
+      "licence": "Unlicense",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.8,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (YouTube full-text-search CLI built on click and yt-dlp), relevance 0.024"
+      ]
+    },
+    {
+      "repo": "sherlock-project/sherlock",
+      "status": "cut",
+      "licence": "MIT",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 1.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (OSINT username-hunting application with a command line, unrelated to building CLIs), relevance 0.02"
+      ]
+    },
+    {
+      "repo": "Panniantong/Agent-Reach",
+      "status": "cut",
+      "licence": "MIT",
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 1.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: a dependent of the starter (CLI tool that reads/searches social platforms for AI agents; just a CLI app), relevance 0.02"
+      ]
+    },
+    {
+      "repo": "Raogurucharan/Click-Python-Package",
+      "status": "cut",
+      "licence": null,
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: licence unknown is not on the permissive allow-list"
+      ]
+    },
+    {
+      "repo": "RenatoSouzaAN/flask-project",
+      "status": "cut",
+      "licence": null,
+      "language": "Python",
+      "score": {
+        "schema_version": 1,
+        "capability_overlap": 0.0,
+        "design_fit": 0.0,
+        "maturity": 0.0,
+        "ecosystem_fit": 0.0,
+        "total": 0.0
+      },
+      "gap": 0,
+      "reasons": [
+        "cut: licence unknown is not on the permissive allow-list"
+      ]
+    }
+  ],
+  "tasks": [],
+  "benchmark": {
+    "agents": {},
+    "pending_jobs": 0,
+    "nobody_solved": [],
+    "everybody_solved": []
+  },
+  "manual_edits": [],
+  "latency": {
+    "stages": {},
+    "total_s": null,
+    "llm": {},
+    "slowest_calls": []
+  },
+  "declarations": {
+    "models": [],
+    "agents_under_test": [],
+    "tools": {
+      "git": "git version 2.53.0",
+      "docker": "Docker version 29.1.3, build 29.1.3-0ubuntu4.1"
+    }
+  }
+}

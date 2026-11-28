@@ -1,0 +1,5 @@
+[
+  "tests/test_bulk_discount.py::test_bulk_discount_boundary",
+  "tests/test_bulk_discount.py::test_bulk_discount_in_subtotal",
+  "tests/test_bulk_discount.py::test_bulk_discount_rounds_half_up"
+]

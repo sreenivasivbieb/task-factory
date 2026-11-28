@@ -1,0 +1,88 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py"
+    ],
+    "exit_code": 1,
+    "stdout": "......F..                                                                [100%]\n=================================== FAILURES ===================================\n____________________ test_empty_cart_cannot_be_checked_out _____________________\n\ncart = <toyshop.cart.Cart object at 0x7b078e1107d0>\n\n    def test_empty_cart_cannot_be_checked_out(cart):\n>       with pytest.raises(CheckoutError) as info:\nE       Failed: DID NOT RAISE CheckoutError\n\ntests/test_checkout.py:87: Failed\n=========================== short test summary info ============================\nFAILED tests/test_checkout.py::test_empty_cart_cannot_be_checked_out - Failed: DID NOT RAISE CheckoutError\n1 failed, 8 passed in 0.05s\n",
+    "stderr": "",
+    "duration_s": 0.688,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"9\" time=\"0.057\" timestamp=\"2026-11-28T09:47:57.532398+00:00\" hostname=\"622e71f919c9\"><testcase classname=\"tests.test_checkout\" name=\"test_inventory_counts_and_rejects_bad_stock\" file=\"tests/test_checkout.py\" line=\"16\" time=\"0.001\" /><testcase classname=\"tests.test_checkout\" name=\"test_checkout_builds_the_order_in_sku_order\" file=\"tests/test_checkout.py\" line=\"27\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_coupon_is_priced_like_pricing_total\" file=\"tests/test_checkout.py\" line=\"38\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_checkout_takes_stock_and_empties_the_cart\" file=\"tests/test_checkout.py\" line=\"49\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_out_of_stock_names_the_first_short_line_in_sku_order\" file=\"tests/test_checkout.py\" line=\"58\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_a_failed_checkout_changes_nothing\" file=\"tests/test_checkout.py\" line=\"69\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_empty_cart_cannot_be_checked_out\" file=\"tests/test_checkout.py\" line=\"85\" time=\"0.000\"><failure message=\"Failed: DID NOT RAISE CheckoutError\">cart = &lt;toyshop.cart.Cart object at 0x7b078e1107d0&gt;\n\n    def test_empty_cart_cannot_be_checked_out(cart):\n&gt;       with pytest.raises(CheckoutError) as info:\nE       Failed: DID NOT RAISE CheckoutError\n\ntests/test_checkout.py:87: Failed</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_order_receipt_matches_the_cart_receipt\" file=\"tests/test_checkout.py\" line=\"91\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_cart_clear_removes_every_line\" file=\"tests/test_checkout.py\" line=\"100\" time=\"0.000\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_inventory_counts_and_rejects_bad_stock",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_builds_the_order_in_sku_order",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_coupon_is_priced_like_pricing_total",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_takes_stock_and_empties_the_cart",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_out_of_stock_names_the_first_short_line_in_sku_order",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_a_failed_checkout_changes_nothing",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_empty_cart_cannot_be_checked_out",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_order_receipt_matches_the_cart_receipt",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_cart_clear_removes_every_line",
+        "status": "passed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 8,
+      "failed": 1,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

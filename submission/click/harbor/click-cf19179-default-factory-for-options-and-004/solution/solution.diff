@@ -1,0 +1,89 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ca1d40f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2255,6 +2255,12 @@ class Parameter(ABC):
+                         cannot be required, a ValueError will be raised otherwise.
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
++    :param default_factory: a zero-argument callable that produces the default
++        value each time a default is needed. Its return value is used as-is,
++        even if it is itself callable. Cannot be combined with ``default``.
++
++    .. versionchanged:: 8.6
++        Added the ``default_factory`` parameter.
+ 
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+@@ -2324,6 +2330,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    default_factory: t.Callable[[], t.Any] | None
+ 
+     def __init__(
+         self,
+@@ -2352,7 +2359,19 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        default_factory: t.Callable[[], t.Any] | None = None,
+     ) -> None:
++        if default_factory is not None:
++            if not callable(default_factory):
++                raise TypeError("'default_factory' must be callable.")
++
++            if default is not UNSET:
++                raise TypeError(
++                    "'default' and 'default_factory' cannot be used together."
++                )
++
++        #: Zero-argument callable producing the default value, if any.
++        self.default_factory = default_factory
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )
+@@ -2376,7 +2395,7 @@ class Parameter(ABC):
+         # before any auto-derived default (like ``0`` for a ``count`` :class:`Option`)
+         # replaces the :data:`UNSET` sentinel, so it remains ``False`` when the default
+         # was inferred rather than chosen.
+-        self._default_explicit = default is not UNSET
++        self._default_explicit = default is not UNSET or default_factory is not None
+         self.is_eager = is_eager
+         self.metavar = metavar
+         self.envvar = envvar
+@@ -2505,6 +2524,10 @@ class Parameter(ABC):
+         value = ctx.lookup_default(self.name, call=False)
+ 
+         if value is None and not ctx._default_map_has(self.name):
++            if self.default_factory is not None:
++                # The factory's result is the value; it is never called again.
++                return self.default_factory() if call else self.default_factory
++
+             value = self.default
+ 
+         if call and callable(value):
+@@ -3466,6 +3489,11 @@ class Option(Parameter):
+         ):
+             if show_default_is_str:
+                 default_string = f"({self.show_default})"
++            elif (
++                self.default_factory is not None
++                and default_value is self.default_factory
++            ):
++                default_string = _("(dynamic)")
+             elif isinstance(default_value, (list, tuple)):
+                 default_string = ", ".join(str(d) for d in default_value)
+             elif isinstance(default_value, enum.Enum):
+@@ -3721,7 +3749,10 @@ class Argument(Parameter):
+         if required is None:
+             # The argument gets automatically required if it has no explicit default
+             # value set and is setup to match at least one value.
+-            if attrs.get("default", UNSET) is UNSET:
++            if (
++                attrs.get("default", UNSET) is UNSET
++                and attrs.get("default_factory") is None
++            ):
+                 required = attrs.get("nargs", 1) > 0
+             # If the argument has a default value, it is not required.
+             else:

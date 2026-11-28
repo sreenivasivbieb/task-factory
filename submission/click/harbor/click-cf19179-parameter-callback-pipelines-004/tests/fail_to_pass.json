@@ -1,0 +1,23 @@
+[
+  "tests/test_callback_pipeline.py::test_argument_pipeline",
+  "tests/test_callback_pipeline.py::test_bool_flag_not_given",
+  "tests/test_callback_pipeline.py::test_callbacks_attribute_variants",
+  "tests/test_callback_pipeline.py::test_default_and_envvar_sources",
+  "tests/test_callback_pipeline.py::test_each_receives_previous_and_ctx_param",
+  "tests/test_callback_pipeline.py::test_error_stops_pipeline",
+  "tests/test_callback_pipeline.py::test_missing_value_first_gets_none",
+  "tests/test_callback_pipeline.py::test_non_callable_callback[5]",
+  "tests/test_callback_pipeline.py::test_non_callable_callback[bad2]",
+  "tests/test_callback_pipeline.py::test_non_callable_callback[upper]",
+  "tests/test_callback_pipeline.py::test_non_callable_item[bad0]",
+  "tests/test_callback_pipeline.py::test_non_callable_item[bad1]",
+  "tests/test_callback_pipeline.py::test_non_callable_item[bad2]",
+  "tests/test_callback_pipeline.py::test_pipeline_callable_directly",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks0-30]",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks1-21]",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks2-15]",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks3-7]",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks4-2]",
+  "tests/test_callback_pipeline.py::test_sequence_copied",
+  "tests/test_callback_pipeline.py::test_single_callback_unchanged"
+]

@@ -1,0 +1,70 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_bogo.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_bogo.py"
+    ],
+    "exit_code": 1,
+    "stdout": ".....F                                                                   [100%]\n=================================== FAILURES ===================================\n_____________________________ test_bogo_in_receipt _____________________________\n\ncart = <toyshop.cart.Cart object at 0x7e1f3b7a23d0>\n\n    def test_bogo_in_receipt(cart):\n        cart.add(\"B2\", 2)\n        text = render(cart)\n>       assert \"2 x Banana $0.45\" in text\nE       AssertionError: assert '2 x Banana $0.45' in '2 x Banana $0.90\\nTOTAL $0.45'\n\ntests/test_bogo.py:36: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_bogo.py::test_bogo_in_receipt - AssertionError: assert '2 x Banana $0.45' in '2 x Banana $0.90\\nTOTAL $0.45'\n1 failed, 5 passed in 0.05s\n",
+    "stderr": "",
+    "duration_s": 0.602,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"6\" time=\"0.063\" timestamp=\"2026-11-28T09:47:06.810343+00:00\" hostname=\"a25892053df2\"><testcase classname=\"tests.test_bogo\" name=\"test_bogo_line_total_even_quantity\" file=\"tests/test_bogo.py\" line=\"4\" time=\"0.001\" /><testcase classname=\"tests.test_bogo\" name=\"test_bogo_line_total_odd_quantity\" file=\"tests/test_bogo.py\" line=\"9\" time=\"0.001\" /><testcase classname=\"tests.test_bogo\" name=\"test_bogo_only_applies_to_listed_skus\" file=\"tests/test_bogo.py\" line=\"15\" time=\"0.000\" /><testcase classname=\"tests.test_bogo\" name=\"test_line_total_without_sku_is_unchanged\" file=\"tests/test_bogo.py\" line=\"20\" time=\"0.000\" /><testcase classname=\"tests.test_bogo\" name=\"test_bogo_in_subtotal_and_total\" file=\"tests/test_bogo.py\" line=\"25\" time=\"0.000\" /><testcase classname=\"tests.test_bogo\" name=\"test_bogo_in_receipt\" file=\"tests/test_bogo.py\" line=\"32\" time=\"0.001\"><failure message=\"AssertionError: assert '2 x Banana $0.45' in '2 x Banana $0.90\\nTOTAL $0.45'\">cart = &lt;toyshop.cart.Cart object at 0x7e1f3b7a23d0&gt;\n\n    def test_bogo_in_receipt(cart):\n        cart.add(\"B2\", 2)\n        text = render(cart)\n&gt;       assert \"2 x Banana $0.45\" in text\nE       AssertionError: assert '2 x Banana $0.45' in '2 x Banana $0.90\\nTOTAL $0.45'\n\ntests/test_bogo.py:36: AssertionError</failure></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_bogo.py::test_bogo_line_total_even_quantity",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_bogo.py::test_bogo_line_total_odd_quantity",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_bogo.py::test_bogo_only_applies_to_listed_skus",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_bogo.py::test_line_total_without_sku_is_unchanged",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_bogo.py::test_bogo_in_subtotal_and_total",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_bogo.py::test_bogo_in_receipt",
+        "status": "failed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 5,
+      "failed": 1,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

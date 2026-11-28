@@ -1,0 +1,88 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py"
+    ],
+    "exit_code": 1,
+    "stdout": "...F.....                                                                [100%]\n=================================== FAILURES ===================================\n________________ test_checkout_takes_stock_and_empties_the_cart ________________\n\ncart = <toyshop.cart.Cart object at 0x7a07c14a3bd0>\n\n    def test_checkout_takes_stock_and_empties_the_cart(cart):\n        inv = stocked(A1=5, B2=4)\n        cart.add(\"A1\", 5)  # exactly what is left is allowed\n        cart.add(\"B2\", 1)\n        checkout(cart, inv)\n>       assert (inv.available(\"A1\"), inv.available(\"B2\")) == (0, 3)\nE       assert (10, 5) == (0, 3)\nE         \nE         At index 0 diff: 10 != 0\nE         \nE         Full diff: (-: missing in left side, +: extra in left side)\nE           (\nE         -     0,\nE         +     10,\nE         ?     +\nE         -     3,\nE         ?     ^\nE         +     5,\nE         ?     ^\nE           )\n\ntests/test_checkout.py:55: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_checkout.py::test_checkout_takes_stock_and_empties_the_cart - assert (10, 5) == (0, 3)\n  \n  At index 0 diff: 10 != 0\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n  -     0,\n  +     10,\n  ?     +\n  -     3,\n  ?     ^\n  +     5,\n  ?     ^\n    )\n1 failed, 8 passed in 0.03s\n",
+    "stderr": "",
+    "duration_s": 0.583,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"9\" time=\"0.034\" timestamp=\"2026-11-28T09:48:02.013166+00:00\" hostname=\"6d4cf095b124\"><testcase classname=\"tests.test_checkout\" name=\"test_inventory_counts_and_rejects_bad_stock\" file=\"tests/test_checkout.py\" line=\"16\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_checkout_builds_the_order_in_sku_order\" file=\"tests/test_checkout.py\" line=\"27\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_coupon_is_priced_like_pricing_total\" file=\"tests/test_checkout.py\" line=\"38\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_checkout_takes_stock_and_empties_the_cart\" file=\"tests/test_checkout.py\" line=\"49\" time=\"0.001\"><failure message=\"assert (10, 5) == (0, 3)&#10;  &#10;  At index 0 diff: 10 != 0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    (&#10;  -     0,&#10;  +     10,&#10;  ?     +&#10;  -     3,&#10;  ?     ^&#10;  +     5,&#10;  ?     ^&#10;    )\">cart = &lt;toyshop.cart.Cart object at 0x7a07c14a3bd0&gt;\n\n    def test_checkout_takes_stock_and_empties_the_cart(cart):\n        inv = stocked(A1=5, B2=4)\n        cart.add(\"A1\", 5)  # exactly what is left is allowed\n        cart.add(\"B2\", 1)\n        checkout(cart, inv)\n&gt;       assert (inv.available(\"A1\"), inv.available(\"B2\")) == (0, 3)\nE       assert (10, 5) == (0, 3)\nE         \nE         At index 0 diff: 10 != 0\nE         \nE         Full diff: (-: missing in left side, +: extra in left side)\nE           (\nE         -     0,\nE         +     10,\nE         ?     +\nE         -     3,\nE         ?     ^\nE         +     5,\nE         ?     ^\nE           )\n\ntests/test_checkout.py:55: AssertionError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_out_of_stock_names_the_first_short_line_in_sku_order\" file=\"tests/test_checkout.py\" line=\"58\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_a_failed_checkout_changes_nothing\" file=\"tests/test_checkout.py\" line=\"69\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_empty_cart_cannot_be_checked_out\" file=\"tests/test_checkout.py\" line=\"85\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_order_receipt_matches_the_cart_receipt\" file=\"tests/test_checkout.py\" line=\"91\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_cart_clear_removes_every_line\" file=\"tests/test_checkout.py\" line=\"100\" time=\"0.000\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_inventory_counts_and_rejects_bad_stock",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_builds_the_order_in_sku_order",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_coupon_is_priced_like_pricing_total",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_takes_stock_and_empties_the_cart",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_out_of_stock_names_the_first_short_line_in_sku_order",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_a_failed_checkout_changes_nothing",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_empty_cart_cannot_be_checked_out",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_order_receipt_matches_the_cart_receipt",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_cart_clear_removes_every_line",
+        "status": "passed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 8,
+      "failed": 1,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

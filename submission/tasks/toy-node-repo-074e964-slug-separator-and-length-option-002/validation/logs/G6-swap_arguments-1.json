@@ -1,0 +1,58 @@
+{
+  "command": "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/slug_options.test.js",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/slug_options.test.js"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "",
+    "duration_s": 0.607,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<testsuites>\n<testcase name=\"separator option\" file=\"/repo/test/slug_options.test.js\" time=\"0.0023529149999999997\"><failure message=\"Expected values to be strictly equal:\n+ actual - expected\n\n+ '/^\\\\_+|\\\\_+$/ghello_world'\n- 'hello_world'\n\"/></testcase>\n<testcase name=\"maxLength option and the number shorthand\" file=\"/repo/test/slug_options.test.js\" time=\"0.000411442\"><failure message=\"Expected values to be strictly equal:\n\n'/^\\\\-+' !== 'a-b-c'\n\"/></testcase>\n<testcase name=\"bad separators are rejected\" file=\"/repo/test/slug_options.test.js\" time=\"0.000544084\"></testcase>\n<testcase name=\"maxLength must be a positive integer\" file=\"/repo/test/slug_options.test.js\" time=\"0.000299959\"></testcase>\n</testsuites>\n"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "test/slug_options.test.js::separator option",
+        "status": "failed",
+        "duration_s": 0.0024
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/slug_options.test.js::maxLength option and the number shorthand",
+        "status": "failed",
+        "duration_s": 0.0004
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/slug_options.test.js::bad separators are rejected",
+        "status": "passed",
+        "duration_s": 0.0005
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/slug_options.test.js::maxLength must be a positive integer",
+        "status": "passed",
+        "duration_s": 0.0003
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 2,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

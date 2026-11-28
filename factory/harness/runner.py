@@ -163,7 +163,7 @@ class Harness:
         if isinstance(self.factory, LocalSandboxFactory) and agent.kind == "command" and agent.name in BUILTIN:
             raise ConfigError(f"agent '{agent.name}' must run in Docker (the local backend has no isolation)")
         auth = host_auth_payload(agent, model) if (self.use_host_auth and agent.host_auth_file) else None
-        missing = [s for s in agent.secrets if not os.environ.get(s)]
+        missing = [s for s in agent.secrets if not os.environ.get(s, "").strip()]
         if auth is None and agent.secrets and not agent.secrets_optional and len(missing) == len(agent.secrets):
             raise ConfigError(f"agent '{agent.name}' needs one of these environment variables: "
                               f"{', '.join(agent.secrets)}")
@@ -271,7 +271,7 @@ class Harness:
                     sb.write_file(agent.sandbox_auth_file, auth)
                     sb.exec(["chmod", "600", agent.sandbox_auth_file], timeout_s=10)
                 sb.write_file(INSTRUCTION_PATH, draft.requirements_md)
-                secrets = {s: os.environ[s] for s in agent.secrets if os.environ.get(s)}
+                secrets = {s: val for s in agent.secrets if (val := os.environ.get(s, "").strip())}
                 out = sb.exec(["sh", "-c", agent.command(INSTRUCTION_PATH, model)], timeout_s=agent.timeout_s,
                               env={**env.env_vars, **agent.env} or None, secret_env=secrets or None)
             res.agent_duration_s = round(time.monotonic() - start, 2)
