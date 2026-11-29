@@ -1,0 +1,72 @@
+schema_version = "1.4"
+base_commit = "d40c329910436e528d3c26cb1b9179e05abebf05"
+
+[metadata]
+task_id = "zod-d40c329-zodobject-renamekeys-typed-outpu-005"
+display_title = "`ZodObject.renameKeys()`: typed output key renaming"
+category = "feature"
+tags = ["data transformation", "api design", "config or flag"]
+language = "node"
+repository = "zod"
+repository_url = "https://github.com/colinhacks/zod"
+base_commit = "d40c329910436e528d3c26cb1b9179e05abebf05"
+base_commit_hash = "d40c329910436e528d3c26cb1b9179e05abebf05"
+license = "MIT"
+license_file = "LICENSE"
+generated_by = "task-factory"
+author = "claude-code (mcp)"
+model = "human"
+test_framework = "vitest"
+fail_to_pass = [
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::absent optional keys stay absent",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::absent optional keys stay absent[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::absent optional keys stay absent[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::extra keys of loose objects keep their names",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::extra keys of loose objects keep their names[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::extra keys of loose objects keep their names[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::invalid maps throw eagerly",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::invalid maps throw eagerly[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::invalid maps throw eagerly[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::output and input types",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::output and input types[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::output and input types[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::parse errors use the original key names",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::parse errors use the original key names[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::parse errors use the original key names[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::renames listed keys and keeps the rest in order",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::renames listed keys and keeps the rest in order[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::renames listed keys and keeps the rest in order[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::renaming to __proto__ creates an own key",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::renaming to __proto__ creates an own key[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::renaming to __proto__ creates an own key[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::result is a new object",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::result is a new object[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::result is a new object[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::returns a pipe over the original schema",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::returns a pipe over the original schema[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::returns a pipe over the original schema[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::swap and identity renames are allowed",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::swap and identity renames are allowed[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::swap and identity renames are allowed[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::undefined entries in the map are ignored",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::undefined entries in the map are ignored[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::undefined entries in the map are ignored[3]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::works when detached and inside other schemas",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::works when detached and inside other schemas[2]",
+  "packages/zod/src/v4/classic/tests/object-rename-keys.test.ts::works when detached and inside other schemas[3]",
+]
+pass_to_pass_count = 8472
+manual_edit = false
+
+[verifier]
+timeout_sec = 2700.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

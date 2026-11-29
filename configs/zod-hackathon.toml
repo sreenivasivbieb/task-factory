@@ -30,11 +30,15 @@ allowed_hosts = [
 ]
 
 [harness.agents.mini-gemini]
-install = ["pip install -q mini-swe-agent"]
+# the zod image is node:24-slim (no python/pip): install them first, then mini-swe-agent system-wide
+install = [
+  "command -v python3 >/dev/null 2>&1 && python3 -m pip --version >/dev/null 2>&1 || (apt-get update -qq && apt-get install -y -qq --no-install-recommends python3 python3-pip && rm -rf /var/lib/apt/lists/*)",
+  "python3 -m pip install -q --break-system-packages mini-swe-agent",
+]
 run = 'mini -t "$(cat {instruction_file})" -y --exit-immediately -l 0 {model_args}'
 model_flag = "-m {model}"
 secrets = ["GEMINI_API_KEY"]
-env = { MSWEA_CONFIGURED = "true", MSWEA_COST_TRACKING = "ignore_errors", MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT = "6", LITELLM_LOCAL_MODEL_COST_MAP = "True" }
+env = { MSWEA_CONFIGURED = "true", MSWEA_COST_TRACKING = "ignore_errors", MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT = "20", LITELLM_LOCAL_MODEL_COST_MAP = "True" }
 
 [reference]
 target = 5
