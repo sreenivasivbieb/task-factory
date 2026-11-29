@@ -1,0 +1,64 @@
+{
+  "command": "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/template_filters.test.js",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/template_filters.test.js"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "",
+    "duration_s": 0.244,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<testsuites>\n<testcase name=\"single filters\" file=\"/repo/test/template_filters.test.js\" time=\"0.00110184\"><failure message=\"Expected values to be strictly equal:\n+ actual - expected\n\n+ '{{ name | upper }}'\n- 'ANA'\n\"/></testcase>\n<testcase name=\"filters chain left to right and stringify values\" file=\"/repo/test/template_filters.test.js\" time=\"0.000233645\"><failure message=\"Expected values to be strictly equal:\n+ actual - expected\n\n+ '{{ n | trim | upper }}!'\n- 'BOB!'\n\"/></testcase>\n<testcase name=\"unknown filters throw, including object properties\" file=\"/repo/test/template_filters.test.js\" time=\"0.000203771\"><failure message=\"Missing expected exception.\"/></testcase>\n<testcase name=\"missing values still throw with filters\" file=\"/repo/test/template_filters.test.js\" time=\"0.000100717\"><failure message=\"Missing expected exception.\"/></testcase>\n<testcase name=\"placeholders ignore filters\" file=\"/repo/test/template_filters.test.js\" time=\"0.000595681\"><failure message=\"Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n\"/></testcase>\n</testsuites>\n"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::single filters",
+        "status": "failed",
+        "duration_s": 0.0011
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::filters chain left to right and stringify values",
+        "status": "failed",
+        "duration_s": 0.0002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::unknown filters throw, including object properties",
+        "status": "failed",
+        "duration_s": 0.0002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::missing values still throw with filters",
+        "status": "failed",
+        "duration_s": 0.0001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/template_filters.test.js::placeholders ignore filters",
+        "status": "failed",
+        "duration_s": 0.0006
+      }
+    ],
+    "counts": {
+      "passed": 0,
+      "failed": 5,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_bulk_discount.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_bulk_discount.py"
+    ],
+    "exit_code": 1,
+    "stdout": "FFF                                                                      [100%]\n=================================== FAILURES ===================================\n_________________________ test_bulk_discount_boundary __________________________\n\n    def test_bulk_discount_boundary():\n>       assert line_total(100, 9) == 900\nE       assert None == 900\nE        +  where None = line_total(100, 9)\n\ntests/test_bulk_discount.py:5: AssertionError\n______________________ test_bulk_discount_rounds_half_up _______________________\n\n    def test_bulk_discount_rounds_half_up():\n>       assert line_total(45, 11) == 445\nE       assert None == 445\nE        +  where None = line_total(45, 11)\n\ntests/test_bulk_discount.py:10: AssertionError\n________________________ test_bulk_discount_in_subtotal ________________________\n\ncart = <toyshop.cart.Cart object at 0x7972b6492050>\n\n    def test_bulk_discount_in_subtotal(cart):\n        cart.add(\"B2\", 10)\n        cart.add(\"A1\", 1)\n>       assert subtotal(cart) == 405 + 120\n               ^^^^^^^^^^^^^^\n\ntests/test_bulk_discount.py:16: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = <toyshop.cart.Cart object at 0x7972b6492050>\n\n    def subtotal(cart: Cart) -> int:\n>       return sum(line_total(cart.catalog.get(sku).price_cents, qty) for sku, qty in cart.lines())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'\n\ntoyshop/pricing.py:18: TypeError\n=========================== short test summary info ============================\nFAILED tests/test_bulk_discount.py::test_bulk_discount_boundary - assert None == 900\n +  where None = line_total(100, 9)\nFAILED tests/test_bulk_discount.py::test_bulk_discount_rounds_half_up - assert None == 445\n +  where None = line_total(45, 11)\nFAILED tests/test_bulk_discount.py::test_bulk_discount_in_subtotal - TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'\n3 failed in 0.03s\n",
+    "stderr": "",
+    "duration_s": 0.598,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"3\" skipped=\"0\" tests=\"3\" time=\"0.041\" timestamp=\"2026-11-28T09:50:51.565072+00:00\" hostname=\"da8e40687b80\"><testcase classname=\"tests.test_bulk_discount\" name=\"test_bulk_discount_boundary\" file=\"tests/test_bulk_discount.py\" line=\"3\" time=\"0.001\"><failure message=\"assert None == 900&#10; +  where None = line_total(100, 9)\">def test_bulk_discount_boundary():\n&gt;       assert line_total(100, 9) == 900\nE       assert None == 900\nE        +  where None = line_total(100, 9)\n\ntests/test_bulk_discount.py:5: AssertionError</failure></testcase><testcase classname=\"tests.test_bulk_discount\" name=\"test_bulk_discount_rounds_half_up\" file=\"tests/test_bulk_discount.py\" line=\"8\" time=\"0.000\"><failure message=\"assert None == 445&#10; +  where None = line_total(45, 11)\">def test_bulk_discount_rounds_half_up():\n&gt;       assert line_total(45, 11) == 445\nE       assert None == 445\nE        +  where None = line_total(45, 11)\n\ntests/test_bulk_discount.py:10: AssertionError</failure></testcase><testcase classname=\"tests.test_bulk_discount\" name=\"test_bulk_discount_in_subtotal\" file=\"tests/test_bulk_discount.py\" line=\"12\" time=\"0.000\"><failure message=\"TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'\">cart = &lt;toyshop.cart.Cart object at 0x7972b6492050&gt;\n\n    def test_bulk_discount_in_subtotal(cart):\n        cart.add(\"B2\", 10)\n        cart.add(\"A1\", 1)\n&gt;       assert subtotal(cart) == 405 + 120\n               ^^^^^^^^^^^^^^\n\ntests/test_bulk_discount.py:16: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncart = &lt;toyshop.cart.Cart object at 0x7972b6492050&gt;\n\n    def subtotal(cart: Cart) -&gt; int:\n&gt;       return sum(line_total(cart.catalog.get(sku).price_cents, qty) for sku, qty in cart.lines())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'\n\ntoyshop/pricing.py:18: TypeError</failure></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_bulk_discount.py::test_bulk_discount_boundary",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_bulk_discount.py::test_bulk_discount_rounds_half_up",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_bulk_discount.py::test_bulk_discount_in_subtotal",
+        "status": "failed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 0,
+      "failed": 3,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

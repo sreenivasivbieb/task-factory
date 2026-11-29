@@ -1,0 +1,7 @@
+[
+  "tests/test_money_grouping.py::test_dollar_sign",
+  "tests/test_money_grouping.py::test_format_grouping",
+  "tests/test_money_grouping.py::test_grouped_round_trip",
+  "tests/test_money_grouping.py::test_grouping_is_strict",
+  "tests/test_money_grouping.py::test_thousands_separators_and_old_inputs"
+]

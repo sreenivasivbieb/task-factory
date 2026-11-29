@@ -472,7 +472,8 @@ def cmd_tasks_add(args, cfg) -> int:
     spec, env = load_state(cfg)
     store = _store_of(args, cfg)
     result = add_task(args.draft, spec, env, make_factory(cfg), cfg, store, author=args.author,
-                      approve=not args.pending, log_dir=Workdir(cfg.workdir).runs)
+                      approve=not args.pending, log_dir=Workdir(cfg.workdir).runs,
+                      cache_dir=Workdir(cfg.workdir).cache)  # G0 baseline: run once per environment
     _print_report(result.report)
     if result.package is None:
         print(f"NOT added: {result.report.reject_code.value}: {result.report.reject_reason}")
@@ -638,6 +639,7 @@ def cmd_harness_run(args, cfg) -> int:
         raise ConfigError("no task packages to run on")
     console = _console()
     console.print(f"running [bold]{agent.name}[/] on {len(packages)} task(s), k={args.k or cfg.harness.k}")
+    console.file.flush()
 
     on_result = _printer(console)
 
@@ -669,6 +671,7 @@ def _printer(console):
         if r.branch and r.commit:
             line += f"\n      [green]new branch[/] {r.branch} @ {r.commit[:12]}"
         console.print(line)
+        console.file.flush()
     return on_result
 
 
@@ -854,3 +857,42 @@ from .reference.commands import (  # noqa: E402,F401
     cmd_benchmark_enqueue, cmd_benchmark_kill, cmd_benchmark_status, cmd_benchmark_worker, cmd_proposals_approve,
     cmd_proposals_edit, cmd_proposals_list, cmd_proposals_reject, cmd_proposals_review, cmd_proposals_show, cmd_report,
     cmd_run)
+
+
+# =========================================================================== pipeline, evidence, self-test
+
+
+def cmd_pipeline(args, cfg) -> int:
+    from .pipeline import run
+
+    report = run(args.pipeline_file, only=args.only, skip=args.skip, force=args.force, backend=args.backend)
+    s = report.get("summary") or {}
+    if s and (s.get("selftest_pass") != s.get("selftest_total") or s.get("oracle_resolved") not in (None, 1.0)
+              or s.get("noop_resolved") not in (None, 0.0)):
+        print("WARNING: a sanity check failed (self-test, oracle or noop); see REPORT.md", file=sys.stderr)
+        return 1
+    return 0
+
+
+def cmd_evidence(args, cfg) -> int:
+    import json
+
+    from .evidence import build
+
+    wd = Workdir(cfg.workdir)
+    summary = build(args.tasks, args.harness or [wd.harness], args.out,
+                    rejections=args.rejections or [wd.rejections],
+                    selftests=args.selftest or [wd.root / "selftest.json"])
+    print(json.dumps(summary, indent=2))
+    print(f"report: {Path(args.out) / 'REPORT.md'}")
+    return 0 if summary["tasks"] else 4
+
+
+def cmd_selftest(args, cfg) -> int:
+    from .pipeline import run_selftest
+
+    out = args.out or Workdir(cfg.workdir).root / "selftest.json"
+    results = run_selftest(cfg, args.fixtures, out)
+    bad = [r for r in results if not r["ok"]]
+    print(f"{len(results) - len(bad)}/{len(results)} fixtures got the expected verdict -> {out}")
+    return 1 if bad or not results else 0

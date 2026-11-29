@@ -1,0 +1,81 @@
+seed = 0
+workdir = "workdir/zod"
+
+[sandbox]
+backend = "docker"
+memory = "2g"
+cpus = 2.0
+pin_base_image = true
+
+[gates]
+stability_repeats = 3
+mutations = [
+  "empty", "revert_half", "flip_comparison", "swap_arguments", "drop_error_branch",
+  "hardcode_expected", "off_by_one", "swap_arithmetic", "negate_condition", "swap_boolean",
+]
+min_mutation_score = 1.0
+spec_check = true
+workers = 1
+max_known_failure_ratio = 0.0
+
+[harness]
+k = 1
+workers = 1
+egress = "allowlist"
+allowed_hosts = [
+  "openrouter.ai",
+  "generativelanguage.googleapis.com",
+  "api.anthropic.com",
+  "api.openai.com",
+]
+
+[harness.agents.mini-gemini]
+# the zod image is node:24-slim (no python/pip): install them first, then mini-swe-agent system-wide
+install = [
+  "command -v python3 >/dev/null 2>&1 && python3 -m pip --version >/dev/null 2>&1 || (apt-get update -qq && apt-get install -y -qq --no-install-recommends python3 python3-pip && rm -rf /var/lib/apt/lists/*)",
+  "python3 -m pip install -q --break-system-packages mini-swe-agent",
+]
+run = 'mini -t "$(cat {instruction_file})" -y --exit-immediately -l 0 {model_args}'
+model_flag = "-m {model}"
+secrets = ["GEMINI_API_KEY"]
+env = { MSWEA_CONFIGURED = "true", MSWEA_COST_TRACKING = "ignore_errors", MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT = "20", LITELLM_LOCAL_MODEL_COST_MAP = "True" }
+
+[reference]
+target = 5
+continuous = false
+workers = 1
+repairs = 3
+auto_approve = false
+harbor = "required"
+harbor_repeats = 2
+similarity_flag = 0.5
+similarity_max = 0.8
+out = "submission/zod/harbor"
+
+[reference.benchmark]
+agents = ["mini-gemini:gemini/gemini-3.5-flash-lite"]
+k = 1
+workers = 1
+max_retries = 3
+cost_cap_usd = 5.0
+background = false
+
+[env]
+base_image = "node:24-slim"
+# Nub is not on npm (the npm package "nub" is unrelated); install the v0.8.3
+# GitHub release binary pinned by SHA-256, as CONTRIBUTING.md's installer does.
+setup_commands = [
+  "apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*",
+  "curl -fsSL -o /tmp/nub.tgz https://github.com/nubjs/nub/releases/download/v0.8.3/nub-linux-x64.tar.gz && echo '249b064916db290c53de5bc1721a1dd78cf82e0f951f320782598b477cad7af9  /tmp/nub.tgz' | sha256sum -c - && mkdir -p /opt/nub && tar -xzf /tmp/nub.tgz -C /opt/nub && rm /tmp/nub.tgz && ln -sf /opt/nub/bin/nub /usr/local/bin/nub && nub --version",
+  "nub install --frozen-lockfile",
+]
+# @zod/treeshaking asserts on a prebuilt dist that must be newer than src; every task patches src,
+# so that project can never pass under the gates — exclude it (bundle-size checks, not behaviour).
+test_command = "nub exec --node vitest run --project '!@zod/treeshaking' --reporter=junit --outputFile={report} {select}"
+# vitest's typecheck runs tsc over the whole repo; under the 2g sandbox limit V8's default heap aborts it
+# (exit 134) and vitest then reports "no type errors", so type-level assertions pass vacuously. 1792 MB lets
+# tsc finish inside 2g (measured peak ~1.85 GB) without raising the container memory.
+env_vars = { NODE_OPTIONS = "--max-old-space-size=1792" }
+framework = "vitest"
+report_format = "junit"
+test_timeout_s = 900

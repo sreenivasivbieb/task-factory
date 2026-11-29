@@ -1,0 +1,162 @@
+[
+  {
+    "fixture": "bad_fails_with_patch",
+    "expected": "FEATURE_TESTS_FAIL_WITH_PATCH",
+    "got": "FEATURE_TESTS_FAIL_WITH_PATCH",
+    "ok": true,
+    "gate": "G2",
+    "reason": "feature tests fail with the reference patch: tests/test_bulk_discount.py::test_bulk_discount_boundary, tests/test_bulk_discount.py::test_bulk_discount_in_subtotal, tests/test_bulk_discount.py::test_bulk_discount_rounds_half_up",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_flaky",
+    "expected": "FLAKY",
+    "got": "FLAKY",
+    "ok": true,
+    "gate": "G5",
+    "reason": "results differ between repeated runs: tests/test_bulk_discount.py::test_bulk_discount_stateful",
+    "mutation_score": 1.0,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_passes_without_patch",
+    "expected": "FEATURE_TESTS_PASS_WITHOUT_PATCH",
+    "got": "FEATURE_TESTS_PASS_WITHOUT_PATCH",
+    "ok": true,
+    "gate": "G3",
+    "reason": "not valid feature tests (they pass without the feature): tests/test_bulk_discount.py::test_small_line_unchanged",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_patch_apply",
+    "expected": "PATCH_APPLY_FAIL",
+    "got": "PATCH_APPLY_FAIL",
+    "ok": true,
+    "gate": "G1",
+    "reason": "git apply --check failed: error: corrupt patch at line 13",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_regression",
+    "expected": "REGRESSION",
+    "got": "REGRESSION",
+    "ok": true,
+    "gate": "G4",
+    "reason": "existing tests broken by the patch: tests/test_money.py::test_format_cents, tests/test_receipt.py::test_render_plain, tests/test_receipt.py::test_render_with_coupon",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_touches_protected",
+    "expected": "SOLUTION_TOUCHES_PROTECTED",
+    "got": "SOLUTION_TOUCHES_PROTECTED",
+    "ok": true,
+    "gate": "G1",
+    "reason": "reference patch changes test or test-config files: tests/conftest.py; put test changes in the hidden tests instead",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_underspecified",
+    "expected": "UNDERSPECIFIED",
+    "got": "UNDERSPECIFIED",
+    "ok": true,
+    "gate": "G7",
+    "reason": "the hidden tests use names the requirements never give, so a correct solver could not know them: tests/test_bulk_discount.py: BULK_MIN_QTY from toyshop.pricing (not in the repository and never named in the requirements); tests/test_bulk_discount.py: BULK_PERCENT from toyshop.pricing (not in the repository and never named in the requirements)",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_weak_tests",
+    "expected": "NEG_CONTROL_PASSED",
+    "got": "NEG_CONTROL_PASSED",
+    "ok": true,
+    "gate": "G6",
+    "reason": "mutant flip_comparison#1 passes every feature test; the tests are too weak (caught 2/3; survivors: flip_comparison#1)",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "good_bulk_discount",
+    "expected": "valid",
+    "got": "valid",
+    "ok": true,
+    "gate": null,
+    "reason": null,
+    "mutation_score": 1.0,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_fails_with_patch",
+    "expected": "FEATURE_TESTS_FAIL_WITH_PATCH",
+    "got": "FEATURE_TESTS_FAIL_WITH_PATCH",
+    "ok": true,
+    "gate": "G2",
+    "reason": "feature tests fail with the reference patch: test/reading_time.test.js::readingTime custom wpm, test/reading_time.test.js::readingTime rounds up",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_flaky",
+    "expected": "FLAKY",
+    "got": "FLAKY",
+    "ok": true,
+    "gate": "G5",
+    "reason": "results differ between repeated runs: test/reading_time.test.js::readingTime stateful",
+    "mutation_score": 1.0,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_passes_without_patch",
+    "expected": "FEATURE_TESTS_PASS_WITHOUT_PATCH",
+    "got": "FEATURE_TESTS_PASS_WITHOUT_PATCH",
+    "ok": true,
+    "gate": "G3",
+    "reason": "not valid feature tests (they pass without the feature): test/reading_time.test.js::word count still works",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_patch_apply",
+    "expected": "PATCH_APPLY_FAIL",
+    "got": "PATCH_APPLY_FAIL",
+    "ok": true,
+    "gate": "G1",
+    "reason": "git apply --check failed: error: corrupt patch at line 11",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_regression",
+    "expected": "REGRESSION",
+    "got": "REGRESSION",
+    "ok": true,
+    "gate": "G4",
+    "reason": "existing tests broken by the patch: test/slug.test.js::slugify basic, test/slug.test.js::slugify strips accents",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_weak_tests",
+    "expected": "NEG_CONTROL_PASSED",
+    "got": "NEG_CONTROL_PASSED",
+    "ok": true,
+    "gate": "G6",
+    "reason": "mutant flip_comparison#1 passes every feature test; the tests are too weak (caught 2/3; survivors: flip_comparison#1)",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "good_reading_time",
+    "expected": "valid",
+    "got": "valid",
+    "ok": true,
+    "gate": null,
+    "reason": null,
+    "mutation_score": 1.0,
+    "backend": "docker"
+  }
+]

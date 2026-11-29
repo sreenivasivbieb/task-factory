@@ -1,0 +1,64 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_money_grouping.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_money_grouping.py"
+    ],
+    "exit_code": 1,
+    "stdout": "FF..F                                                                    [100%]\n=================================== FAILURES ===================================\n_______________________________ test_dollar_sign _______________________________\n\n    def test_dollar_sign():\n>       assert to_cents(\"$12.50\") == 1250\n               ^^^^^^^^^^^^^^^^^^\n\ntests/test_money_grouping.py:10: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\namount = '$12.50'\n\n    def to_cents(amount: str) -> int:\n        \"\"\"Parse a decimal string such as \"12.50\", \"$1,234.50\" or \"-$0.05\" into cents.\"\"\"\n        text = amount.strip()\n        if not text:\n            raise ValueError(\"empty amount\")\n        negative = text.startswith(\"-\")\n        if negative:\n            text = text[1:]\n        if text.startswith(\"$\"):\n            text = text[1:]\n        if \".\" in text:\n            whole, frac = text.split(\".\", 1)\n            if len(frac) > 2:\n                raise ValueError(f\"too many decimals: {amount!r}\")\n            frac = frac.ljust(2, \"0\")\n        else:\n            whole, frac = text, \"00\"\n        whole = _ungroup(amount, whole)\n        if not whole.isdigit() or not frac.isdigit():\n>           raise ValueError(f\"not a number: {amount!r}\")\nE           ValueError: not a number: '$12.50'\n\ntoyshop/money.py:35: ValueError\n___________________ test_thousands_separators_and_old_inputs ___________________\n\n    def test_thousands_separators_and_old_inputs():\n>       assert to_cents(\"1,234.50\") == 123450\n               ^^^^^^^^^^^^^^^^^^^^\n\ntests/test_money_grouping.py:16: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/money.py:33: in to_cents\n    whole = _ungroup(amount, whole)\n            ^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nwhole = '1,234.50', amount = '1,234'\n\n    def _ungroup(whole: str, amount: str) -> str:\n        \"\"\"``\"12,345\"`` -> ``\"12345\"``; commas must separate groups of exactly three digits.\"\"\"\n        if \",\" not in whole:\n            return whole\n        groups = whole.split(\",\")\n        if not 1 <= len(groups[0]) <= GROUP or any(len(g) != GROUP for g in groups[1:]):\n>           raise ValueError(f\"bad thousands separators: {amount!r}\")\nE           ValueError: bad thousands separators: '1,234'\n\ntoyshop/money.py:12: ValueError\n___________________________ test_grouped_round_trip ____________________________\n\n    def test_grouped_round_trip():\n        for n in [0, 5, -5, 99999, 100000, 123456789, -987654321]:\n>           assert to_cents(format_cents(n, grouping=True)) == n\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_money_grouping.py:40: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\namount = '$0.00'\n\n    def to_cents(amount: str) -> int:\n        \"\"\"Parse a decimal string such as \"12.50\", \"$1,234.50\" or \"-$0.05\" into cents.\"\"\"\n        text = amount.strip()\n        if not text:\n            raise ValueError(\"empty amount\")\n        negative = text.startswith(\"-\")\n        if negative:\n            text = text[1:]\n        if text.startswith(\"$\"):\n            text = text[1:]\n        if \".\" in text:\n            whole, frac = text.split(\".\", 1)\n            if len(frac) > 2:\n                raise ValueError(f\"too many decimals: {amount!r}\")\n            frac = frac.ljust(2, \"0\")\n        else:\n            whole, frac = text, \"00\"\n        whole = _ungroup(amount, whole)\n        if not whole.isdigit() or not frac.isdigit():\n>           raise ValueError(f\"not a number: {amount!r}\")\nE           ValueError: not a number: '$0.00'\n\ntoyshop/money.py:35: ValueError\n=========================== short test summary info ============================\nFAILED tests/test_money_grouping.py::test_dollar_sign - ValueError: not a number: '$12.50'\nFAILED tests/test_money_grouping.py::test_thousands_separators_and_old_inputs - ValueError: bad thousands separators: '1,234'\nFAILED tests/test_money_grouping.py::test_grouped_round_trip - ValueError: not a number: '$0.00'\n3 failed, 2 passed in 0.06s\n",
+    "stderr": "",
+    "duration_s": 0.897,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"3\" skipped=\"0\" tests=\"5\" time=\"0.070\" timestamp=\"2026-11-28T09:48:35.758802+00:00\" hostname=\"ad8aae1bdc66\"><testcase classname=\"tests.test_money_grouping\" name=\"test_dollar_sign\" file=\"tests/test_money_grouping.py\" line=\"8\" time=\"0.001\"><failure message=\"ValueError: not a number: '$12.50'\">def test_dollar_sign():\n&gt;       assert to_cents(\"$12.50\") == 1250\n               ^^^^^^^^^^^^^^^^^^\n\ntests/test_money_grouping.py:10: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\namount = '$12.50'\n\n    def to_cents(amount: str) -&gt; int:\n        \"\"\"Parse a decimal string such as \"12.50\", \"$1,234.50\" or \"-$0.05\" into cents.\"\"\"\n        text = amount.strip()\n        if not text:\n            raise ValueError(\"empty amount\")\n        negative = text.startswith(\"-\")\n        if negative:\n            text = text[1:]\n        if text.startswith(\"$\"):\n            text = text[1:]\n        if \".\" in text:\n            whole, frac = text.split(\".\", 1)\n            if len(frac) &gt; 2:\n                raise ValueError(f\"too many decimals: {amount!r}\")\n            frac = frac.ljust(2, \"0\")\n        else:\n            whole, frac = text, \"00\"\n        whole = _ungroup(amount, whole)\n        if not whole.isdigit() or not frac.isdigit():\n&gt;           raise ValueError(f\"not a number: {amount!r}\")\nE           ValueError: not a number: '$12.50'\n\ntoyshop/money.py:35: ValueError</failure></testcase><testcase classname=\"tests.test_money_grouping\" name=\"test_thousands_separators_and_old_inputs\" file=\"tests/test_money_grouping.py\" line=\"14\" time=\"0.000\"><failure message=\"ValueError: bad thousands separators: '1,234'\">def test_thousands_separators_and_old_inputs():\n&gt;       assert to_cents(\"1,234.50\") == 123450\n               ^^^^^^^^^^^^^^^^^^^^\n\ntests/test_money_grouping.py:16: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntoyshop/money.py:33: in to_cents\n    whole = _ungroup(amount, whole)\n            ^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nwhole = '1,234.50', amount = '1,234'\n\n    def _ungroup(whole: str, amount: str) -&gt; str:\n        \"\"\"``\"12,345\"`` -&gt; ``\"12345\"``; commas must separate groups of exactly three digits.\"\"\"\n        if \",\" not in whole:\n            return whole\n        groups = whole.split(\",\")\n        if not 1 &lt;= len(groups[0]) &lt;= GROUP or any(len(g) != GROUP for g in groups[1:]):\n&gt;           raise ValueError(f\"bad thousands separators: {amount!r}\")\nE           ValueError: bad thousands separators: '1,234'\n\ntoyshop/money.py:12: ValueError</failure></testcase><testcase classname=\"tests.test_money_grouping\" name=\"test_grouping_is_strict\" file=\"tests/test_money_grouping.py\" line=\"23\" time=\"0.000\" /><testcase classname=\"tests.test_money_grouping\" name=\"test_format_grouping\" file=\"tests/test_money_grouping.py\" line=\"30\" time=\"0.000\" /><testcase classname=\"tests.test_money_grouping\" name=\"test_grouped_round_trip\" file=\"tests/test_money_grouping.py\" line=\"37\" time=\"0.000\"><failure message=\"ValueError: not a number: '$0.00'\">def test_grouped_round_trip():\n        for n in [0, 5, -5, 99999, 100000, 123456789, -987654321]:\n&gt;           assert to_cents(format_cents(n, grouping=True)) == n\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_money_grouping.py:40: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\namount = '$0.00'\n\n    def to_cents(amount: str) -&gt; int:\n        \"\"\"Parse a decimal string such as \"12.50\", \"$1,234.50\" or \"-$0.05\" into cents.\"\"\"\n        text = amount.strip()\n        if not text:\n            raise ValueError(\"empty amount\")\n        negative = text.startswith(\"-\")\n        if negative:\n            text = text[1:]\n        if text.startswith(\"$\"):\n            text = text[1:]\n        if \".\" in text:\n            whole, frac = text.split(\".\", 1)\n            if len(frac) &gt; 2:\n                raise ValueError(f\"too many decimals: {amount!r}\")\n            frac = frac.ljust(2, \"0\")\n        else:\n            whole, frac = text, \"00\"\n        whole = _ungroup(amount, whole)\n        if not whole.isdigit() or not frac.isdigit():\n&gt;           raise ValueError(f\"not a number: {amount!r}\")\nE           ValueError: not a number: '$0.00'\n\ntoyshop/money.py:35: ValueError</failure></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_dollar_sign",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_thousands_separators_and_old_inputs",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_grouping_is_strict",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_format_grouping",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money_grouping.py::test_grouped_round_trip",
+        "status": "failed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 3,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

@@ -1,0 +1,42 @@
+schema_version = "1.4"
+base_commit = "88c74620314b017b193fc4c969252aade9dc302e"
+
+[metadata]
+task_id = "toy-python-repo-88c7462-buy-one-get-one-free-on-sku-b2-001"
+display_title = "Buy one get one free on SKU B2"
+category = "feature"
+tags = ["validation rule", "data transformation", "cross-feature interaction"]
+language = "python"
+repository = "toy-python-repo"
+repository_url = "https://github.com/sreenivasivbieb/task-factory.git"
+base_commit = "88c74620314b017b193fc4c969252aade9dc302e"
+base_commit_hash = "88c74620314b017b193fc4c969252aade9dc302e"
+license = "unknown"
+license_file = ""
+generated_by = "task-factory"
+author = "Gireesh"
+model = "openrouter/baidu/ernie-5.5-flash-preview:free"
+test_framework = "pytest"
+fail_to_pass = [
+  "tests/test_bogo.py::test_bogo_in_receipt",
+  "tests/test_bogo.py::test_bogo_in_subtotal_and_total",
+  "tests/test_bogo.py::test_bogo_line_total_even_quantity",
+  "tests/test_bogo.py::test_bogo_line_total_odd_quantity",
+  "tests/test_bogo.py::test_bogo_only_applies_to_listed_skus",
+  "tests/test_bogo.py::test_line_total_without_sku_is_unchanged",
+]
+pass_to_pass_count = 28
+manual_edit = false
+
+[verifier]
+timeout_sec = 1800.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

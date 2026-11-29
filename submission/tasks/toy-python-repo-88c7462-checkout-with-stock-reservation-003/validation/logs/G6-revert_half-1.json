@@ -1,0 +1,40 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py"
+    ],
+    "exit_code": 2,
+    "stdout": "\n==================================== ERRORS ====================================\n___________________ ERROR collecting tests/test_checkout.py ____________________\nImportError while importing test module '/repo/tests/test_checkout.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_checkout.py:3: in <module>\n    from toyshop.checkout import checkout\nE   ModuleNotFoundError: No module named 'toyshop.checkout'\n=========================== short test summary info ============================\nERROR tests/test_checkout.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s\n",
+    "stderr": "",
+    "duration_s": 0.741,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"1\" failures=\"0\" skipped=\"0\" tests=\"1\" time=\"0.107\" timestamp=\"2026-11-28T09:47:57.582947+00:00\" hostname=\"c8dd52765995\"><testcase classname=\"\" name=\"tests.test_checkout\" file=\"tests/test_checkout.py\" time=\"0.000\"><error message=\"collection failure\">ImportError while importing test module '/repo/tests/test_checkout.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_checkout.py:3: in &lt;module&gt;\n    from toyshop.checkout import checkout\nE   ModuleNotFoundError: No module named 'toyshop.checkout'</error></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::tests.test_checkout",
+        "status": "error",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "error": 1
+    },
+    "raw_exit_code": 2,
+    "timed_out": false,
+    "error": null
+  }
+}

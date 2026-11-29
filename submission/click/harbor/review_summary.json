@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "pending": 0,
+    "approved": 5,
+    "deleted": 0
+  },
+  "deleted": [],
+  "human_authored": [
+    "click-cf19179-default-factory-for-options-and-004",
+    "click-cf19179-group-options-into-named-section-003",
+    "click-cf19179-mutually-exclusive-option-groups-002",
+    "click-cf19179-parameter-callback-pipelines-004",
+    "click-cf19179-subcommand-aliases-for-click-com-001"
+  ],
+  "manual_edits": []
+}

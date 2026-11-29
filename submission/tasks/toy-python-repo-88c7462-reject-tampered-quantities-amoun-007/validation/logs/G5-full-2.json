@@ -1,0 +1,364 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml"
+    ],
+    "exit_code": 0,
+    "stdout": ".......................................................                  [100%]\n55 passed in 0.06s\n",
+    "stderr": "",
+    "duration_s": 0.471,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"55\" time=\"0.063\" timestamp=\"2026-11-28T09:50:33.363690+00:00\" hostname=\"5748f7b5aa4a\"><testcase classname=\"tests.test_cart\" name=\"test_add_and_quantity\" file=\"tests/test_cart.py\" line=\"6\" time=\"0.000\" /><testcase classname=\"tests.test_cart\" name=\"test_add_unknown_sku\" file=\"tests/test_cart.py\" line=\"12\" time=\"0.000\" /><testcase classname=\"tests.test_cart\" name=\"test_add_non_positive\" file=\"tests/test_cart.py\" line=\"17\" time=\"0.000\" /><testcase classname=\"tests.test_cart\" name=\"test_add_over_max\" file=\"tests/test_cart.py\" line=\"22\" time=\"0.000\" /><testcase classname=\"tests.test_cart\" name=\"test_remove_partial_and_full\" file=\"tests/test_cart.py\" line=\"28\" time=\"0.000\" /><testcase classname=\"tests.test_cart\" name=\"test_remove_too_many\" file=\"tests/test_cart.py\" line=\"36\" time=\"0.000\" /><testcase classname=\"tests.test_cart\" name=\"test_lines_sorted\" file=\"tests/test_cart.py\" line=\"42\" time=\"0.000\" /><testcase classname=\"tests.test_catalog\" name=\"test_get\" file=\"tests/test_catalog.py\" line=\"6\" time=\"0.000\" /><testcase classname=\"tests.test_catalog\" name=\"test_get_unknown\" file=\"tests/test_catalog.py\" line=\"10\" time=\"0.000\" /><testcase classname=\"tests.test_catalog\" name=\"test_len\" file=\"tests/test_catalog.py\" line=\"15\" time=\"0.000\" /><testcase classname=\"tests.test_catalog\" name=\"test_negative_price_rejected\" file=\"tests/test_catalog.py\" line=\"19\" time=\"0.000\" /><testcase classname=\"tests.test_catalog\" name=\"test_search_case_insensitive\" file=\"tests/test_catalog.py\" line=\"24\" time=\"0.000\" /><testcase classname=\"tests.test_catalog\" name=\"test_by_tag\" file=\"tests/test_catalog.py\" line=\"28\" time=\"0.000\" /><testcase classname=\"tests.test_flaky\" name=\"test_sometimes_flaky\" file=\"tests/test_flaky.py\" line=\"11\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_add_accepts_only_whole_int_quantities[1.5]\" file=\"tests/test_input_tampering.py\" line=\"9\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_add_accepts_only_whole_int_quantities[2.0]\" file=\"tests/test_input_tampering.py\" line=\"9\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_add_accepts_only_whole_int_quantities[True]\" file=\"tests/test_input_tampering.py\" line=\"9\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_add_accepts_only_whole_int_quantities[2]\" file=\"tests/test_input_tampering.py\" line=\"9\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_add_accepts_only_whole_int_quantities[None]\" file=\"tests/test_input_tampering.py\" line=\"9\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_remove_accepts_only_whole_int_quantities[0.5]\" file=\"tests/test_input_tampering.py\" line=\"16\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_remove_accepts_only_whole_int_quantities[1.0]\" file=\"tests/test_input_tampering.py\" line=\"16\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_remove_accepts_only_whole_int_quantities[True]\" file=\"tests/test_input_tampering.py\" line=\"16\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_amounts_accept_only_ascii_digits[\\u0661\\u0662.\\u0665\\u0660]\" file=\"tests/test_input_tampering.py\" line=\"26\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_amounts_accept_only_ascii_digits[\\uff11\\uff12]\" file=\"tests/test_input_tampering.py\" line=\"26\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_amounts_accept_only_ascii_digits[12.\\u0665]\" file=\"tests/test_input_tampering.py\" line=\"26\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_amounts_accept_only_ascii_digits[\\u06f3]\" file=\"tests/test_input_tampering.py\" line=\"26\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_product_names_that_could_forge_receipts_are_rejected[Apple\\nTOTAL $0.00]\" file=\"tests/test_input_tampering.py\" line=\"33\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_product_names_that_could_forge_receipts_are_rejected[Apple\\rTOTAL $0.00]\" file=\"tests/test_input_tampering.py\" line=\"33\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_product_names_that_could_forge_receipts_are_rejected[Apple\\tx]\" file=\"tests/test_input_tampering.py\" line=\"33\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_product_names_that_could_forge_receipts_are_rejected[\\x1b[2JApple]\" file=\"tests/test_input_tampering.py\" line=\"33\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_product_names_that_could_forge_receipts_are_rejected[Apple\\u2028TOTAL]\" file=\"tests/test_input_tampering.py\" line=\"33\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_product_names_that_could_forge_receipts_are_rejected[Apple\\u2029TOTAL]\" file=\"tests/test_input_tampering.py\" line=\"33\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_product_names_that_could_forge_receipts_are_rejected[Apple\\u202eelppA]\" file=\"tests/test_input_tampering.py\" line=\"33\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_product_names_that_could_forge_receipts_are_rejected[\\u2066Apple\\u2069]\" file=\"tests/test_input_tampering.py\" line=\"33\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_skus_with_control_characters_are_rejected[A\\n1]\" file=\"tests/test_input_tampering.py\" line=\"52\" time=\"0.001\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_skus_with_control_characters_are_rejected[A\\x001]\" file=\"tests/test_input_tampering.py\" line=\"52\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_skus_with_control_characters_are_rejected[A\\u202e1]\" file=\"tests/test_input_tampering.py\" line=\"52\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_prices_must_be_whole_cents[1.5]\" file=\"tests/test_input_tampering.py\" line=\"60\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_prices_must_be_whole_cents[100.0]\" file=\"tests/test_input_tampering.py\" line=\"60\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_prices_must_be_whole_cents[True]\" file=\"tests/test_input_tampering.py\" line=\"60\" time=\"0.000\" /><testcase classname=\"tests.test_input_tampering\" name=\"test_a_receipt_cannot_be_forged_end_to_end\" file=\"tests/test_input_tampering.py\" line=\"72\" time=\"0.000\" /><testcase classname=\"tests.test_money\" name=\"test_to_cents_whole\" file=\"tests/test_money.py\" line=\"5\" time=\"0.000\" /><testcase classname=\"tests.test_money\" name=\"test_to_cents_decimal\" file=\"tests/test_money.py\" line=\"9\" time=\"0.000\" /><testcase classname=\"tests.test_money\" name=\"test_to_cents_negative\" file=\"tests/test_money.py\" line=\"14\" time=\"0.000\" /><testcase classname=\"tests.test_money\" name=\"test_to_cents_rejects_bad_input\" file=\"tests/test_money.py\" line=\"18\" time=\"0.000\" /><testcase classname=\"tests.test_money\" name=\"test_format_cents\" file=\"tests/test_money.py\" line=\"24\" time=\"0.000\" /><testcase classname=\"tests.test_money\" name=\"test_percent_of_rounds_half_up\" file=\"tests/test_money.py\" line=\"30\" time=\"0.000\" /><testcase classname=\"tests.test_pricing\" name=\"test_line_total\" file=\"tests/test_pricing.py\" line=\"6\" time=\"0.000\" /><testcase classname=\"tests.test_pricing\" name=\"test_subtotal\" file=\"tests/test_pricing.py\" line=\"10\" time=\"0.000\" /><testcase classname=\"tests.test_pricing\" name=\"test_total_with_coupon\" file=\"tests/test_pricing.py\" line=\"16\" time=\"0.000\" /><testcase classname=\"tests.test_pricing\" name=\"test_unknown_coupon\" file=\"tests/test_pricing.py\" line=\"21\" time=\"0.000\" /><testcase classname=\"tests.test_pricing\" name=\"test_no_coupon_no_discount\" file=\"tests/test_pricing.py\" line=\"27\" time=\"0.000\" /><testcase classname=\"tests.test_receipt\" name=\"test_render_plain\" file=\"tests/test_receipt.py\" line=\"3\" time=\"0.000\" /><testcase classname=\"tests.test_receipt\" name=\"test_render_with_coupon\" file=\"tests/test_receipt.py\" line=\"8\" time=\"0.000\" /><testcase classname=\"tests.test_slow\" name=\"test_many_carts\" file=\"tests/test_slow.py\" line=\"6\" time=\"0.003\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart.py::test_add_and_quantity",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart.py::test_add_unknown_sku",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart.py::test_add_non_positive",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart.py::test_add_over_max",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart.py::test_remove_partial_and_full",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart.py::test_remove_too_many",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_cart.py::test_lines_sorted",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_catalog.py::test_get",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_catalog.py::test_get_unknown",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_catalog.py::test_len",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_catalog.py::test_negative_price_rejected",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_catalog.py::test_search_case_insensitive",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_catalog.py::test_by_tag",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_flaky.py::test_sometimes_flaky",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_add_accepts_only_whole_int_quantities[1.5]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_add_accepts_only_whole_int_quantities[2.0]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_add_accepts_only_whole_int_quantities[True]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_add_accepts_only_whole_int_quantities[2]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_add_accepts_only_whole_int_quantities[None]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_remove_accepts_only_whole_int_quantities[0.5]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_remove_accepts_only_whole_int_quantities[1.0]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_remove_accepts_only_whole_int_quantities[True]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_amounts_accept_only_ascii_digits[\\u0661\\u0662.\\u0665\\u0660]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_amounts_accept_only_ascii_digits[\\uff11\\uff12]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_amounts_accept_only_ascii_digits[12.\\u0665]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_amounts_accept_only_ascii_digits[\\u06f3]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_product_names_that_could_forge_receipts_are_rejected[Apple\\nTOTAL $0.00]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_product_names_that_could_forge_receipts_are_rejected[Apple\\rTOTAL $0.00]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_product_names_that_could_forge_receipts_are_rejected[Apple\\tx]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_product_names_that_could_forge_receipts_are_rejected[\\x1b[2JApple]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_product_names_that_could_forge_receipts_are_rejected[Apple\\u2028TOTAL]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_product_names_that_could_forge_receipts_are_rejected[Apple\\u2029TOTAL]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_product_names_that_could_forge_receipts_are_rejected[Apple\\u202eelppA]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_product_names_that_could_forge_receipts_are_rejected[\\u2066Apple\\u2069]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_skus_with_control_characters_are_rejected[A\\n1]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_skus_with_control_characters_are_rejected[A\\x001]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_skus_with_control_characters_are_rejected[A\\u202e1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_prices_must_be_whole_cents[1.5]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_prices_must_be_whole_cents[100.0]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_prices_must_be_whole_cents[True]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_input_tampering.py::test_a_receipt_cannot_be_forged_end_to_end",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money.py::test_to_cents_whole",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money.py::test_to_cents_decimal",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money.py::test_to_cents_negative",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money.py::test_to_cents_rejects_bad_input",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money.py::test_format_cents",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_money.py::test_percent_of_rounds_half_up",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_pricing.py::test_line_total",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_pricing.py::test_subtotal",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_pricing.py::test_total_with_coupon",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_pricing.py::test_unknown_coupon",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_pricing.py::test_no_coupon_no_discount",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_receipt.py::test_render_plain",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_receipt.py::test_render_with_coupon",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_slow.py::test_many_carts",
+        "status": "passed",
+        "duration_s": 0.003
+      }
+    ],
+    "counts": {
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 0,
+    "timed_out": false,
+    "error": null
+  }
+}

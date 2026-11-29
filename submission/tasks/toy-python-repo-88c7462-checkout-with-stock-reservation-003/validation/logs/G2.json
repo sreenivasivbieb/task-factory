@@ -1,0 +1,88 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py"
+    ],
+    "exit_code": 0,
+    "stdout": ".........                                                                [100%]\n9 passed in 0.02s\n",
+    "stderr": "",
+    "duration_s": 0.411,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"9\" time=\"0.026\" timestamp=\"2026-11-28T09:47:48.486238+00:00\" hostname=\"2c305bdb869d\"><testcase classname=\"tests.test_checkout\" name=\"test_inventory_counts_and_rejects_bad_stock\" file=\"tests/test_checkout.py\" line=\"16\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_checkout_builds_the_order_in_sku_order\" file=\"tests/test_checkout.py\" line=\"27\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_coupon_is_priced_like_pricing_total\" file=\"tests/test_checkout.py\" line=\"38\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_checkout_takes_stock_and_empties_the_cart\" file=\"tests/test_checkout.py\" line=\"49\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_out_of_stock_names_the_first_short_line_in_sku_order\" file=\"tests/test_checkout.py\" line=\"58\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_a_failed_checkout_changes_nothing\" file=\"tests/test_checkout.py\" line=\"69\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_empty_cart_cannot_be_checked_out\" file=\"tests/test_checkout.py\" line=\"85\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_order_receipt_matches_the_cart_receipt\" file=\"tests/test_checkout.py\" line=\"91\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_cart_clear_removes_every_line\" file=\"tests/test_checkout.py\" line=\"100\" time=\"0.000\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_inventory_counts_and_rejects_bad_stock",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_builds_the_order_in_sku_order",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_coupon_is_priced_like_pricing_total",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_takes_stock_and_empties_the_cart",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_out_of_stock_names_the_first_short_line_in_sku_order",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_a_failed_checkout_changes_nothing",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_empty_cart_cannot_be_checked_out",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_order_receipt_matches_the_cart_receipt",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_cart_clear_removes_every_line",
+        "status": "passed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 0,
+    "timed_out": false,
+    "error": null
+  }
+}

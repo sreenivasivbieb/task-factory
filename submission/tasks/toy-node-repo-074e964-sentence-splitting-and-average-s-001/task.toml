@@ -1,0 +1,99 @@
+schema_version = 1
+task_id = "toy-node-repo-074e964-sentence-splitting-and-average-s-001"
+repo = "tests/fixtures/toy_node_repo"
+repo_name = "toy-node-repo"
+commit_sha = "074e964b27f6c04a7c5054e0ba1cfdacc45cba9f"
+language = "node"
+test_command = "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination={report} {select}"
+kind = "feature"
+tags = [
+  "new module",
+  "text parsing",
+  "edge cases",
+  "public API export",
+]
+idea_id = "readability"
+touched_files = ["index.js", "lib/readability.js"]
+test_files = ["test/readability.test.js"]
+fail_to_pass = [
+  "test/readability.test.js::average sentence length",
+  "test/readability.test.js::exported from the package entry point",
+  "test/readability.test.js::numbers and domains stay whole",
+  "test/readability.test.js::pieces without letters or digits are not sentences",
+  "test/readability.test.js::sentence ends",
+]
+pass_to_pass = [
+  "test/flaky.test.js::sometimes flaky",
+  "test/slow.test.js::slow: wrap a large text",
+  "test/slug.test.js::slugify basic",
+  "test/slug.test.js::slugify max length",
+  "test/slug.test.js::slugify rejects non-string",
+  "test/slug.test.js::slugify strips accents",
+  "test/slug.test.js::slugify trims dashes",
+  "test/stats.test.js::topWords default n",
+  "test/stats.test.js::topWords ties alphabetical",
+  "test/stats.test.js::wordCount",
+  "test/stats.test.js::wordCount empty",
+  "test/stats.test.js::wordFrequencies ignores case and punctuation",
+  "test/template.test.js::placeholders in order",
+  "test/template.test.js::render missing throws",
+  "test/template.test.js::render repeated",
+  "test/template.test.js::render replaces values",
+  "test/wrap.test.js::truncate adds ellipsis",
+  "test/wrap.test.js::truncate keeps short text",
+  "test/wrap.test.js::wrap long word stays whole",
+  "test/wrap.test.js::wrap rejects bad width",
+  "test/wrap.test.js::wrap short text",
+  "test/wrap.test.js::wrap splits lines",
+]
+known_failures = []
+manual_edit = false
+
+[environment]
+schema_version = 1
+base_image = "node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+setup_commands = ["npm ci --no-audit --no-fund"]
+test_command = "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination={report} {select}"
+test_timeout_s = 600
+workdir = "/repo"
+framework = "node"
+report_format = "junit"
+report_path = ".factory/report.xml"
+select = "files"
+select_all = ""
+artifacts = [
+  ".factory/",
+  "node_modules/",
+  "dist/",
+  "coverage/",
+]
+protected_paths = "(^|/)(tests?|__tests__|specs?|testing)/|(^|/)test_[^/]*\\.py$|_test\\.py$|(^|/)conftest\\.py$|\\.(test|spec)\\.[cm]?[jt]sx?$|(^|/)src/test/|Tests?\\.(java|kt)$|_test\\.go$|(^|/)test_[a-z_]+/|(^|/)test_[^/]*\\.(c|cc|cpp|cxx)$|_test\\.(c|cc|cpp|cxx)$|\\.pth$|(^|/)\\.mocharc[^/]*$|(^|/)(jest|vitest|playwright)\\.config\\.[cm]?[jt]s$|\\.cmake$|(^|/)CMakeLists\\.txt$|(^|/)(CMakeLists\\.txt|Cargo\\.lock|Cargo\\.toml|build\\.gradle|build\\.gradle\\.kts|go\\.mod|go\\.sum|meson\\.build|meson_options\\.txt|package\\.json|pom\\.xml|pyproject\\.toml|pytest\\.ini|settings\\.gradle|settings\\.gradle\\.kts|setup\\.cfg|sitecustomize\\.py|tox\\.ini|usercustomize\\.py)$"
+
+[environment.env_vars]
+
+[environment.helper_files]
+".factory/node-junit.mjs" = "// JUnit reporter for node:test, written into the sandbox by the factory.\n// Unlike Node's built-in junit reporter (before v23) it always records the\n// test file, so test IDs are stable: <file>::<name>.\nfunction esc(s) {\n  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\n}\n\nexport default async function* reporter(source) {\n  const cases = [];\n  for await (const ev of source) {\n    if (ev.type !== 'test:pass' && ev.type !== 'test:fail') continue;\n    const d = ev.data;\n    if (d.details && d.details.type === 'suite') continue;\n    let status = ev.type === 'test:pass' ? 'passed' : 'failed';\n    if (d.skip || d.todo) status = 'skipped';\n    const err = d.details && d.details.error ? String(d.details.error.message || d.details.error) : '';\n    cases.push({ name: d.name, file: d.file || '', status, time: ((d.details && d.details.duration_ms) || 0) / 1000, err });\n  }\n  let out = '<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<testsuites>\\n';\n  for (const c of cases) {\n    out += `<testcase name=\"${esc(c.name)}\" file=\"${esc(c.file)}\" time=\"${c.time}\">`;\n    if (c.status === 'failed') out += `<failure message=\"${esc(c.err.slice(0, 500))}\"/>`;\n    if (c.status === 'skipped') out += '<skipped/>';\n    out += '</testcase>\\n';\n  }\n  yield out + '</testsuites>\\n';\n}\n"
+
+[generated_by]
+schema_version = 1
+model = "human"
+author = "Gireesh"
+repair_attempts = []
+
+[validation]
+schema_version = 1
+verdict = "valid"
+backend = "docker"
+gates = [
+  "G0",
+  "G1",
+  "G7",
+  "G2",
+  "G3",
+  "G4",
+  "G6",
+  "G5",
+]
+mutation_score = 1.0
+mutants_run = 9
+mutants_caught = 9

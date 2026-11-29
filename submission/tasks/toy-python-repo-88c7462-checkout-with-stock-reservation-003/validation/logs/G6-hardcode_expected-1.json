@@ -1,0 +1,88 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_checkout.py"
+    ],
+    "exit_code": 1,
+    "stdout": ".FF....F.                                                                [100%]\n=================================== FAILURES ===================================\n_________________ test_checkout_builds_the_order_in_sku_order __________________\n\ncart = <toyshop.cart.Cart object at 0x773e24957750>\n\n    def test_checkout_builds_the_order_in_sku_order(cart):\n        cart.add(\"C3\", 1)\n        cart.add(\"A1\", 2)\n        order = checkout(cart, stocked(A1=5, C3=1))\n>       assert [(l.sku, l.name, l.qty, l.unit_cents, l.total_cents) for l in order.lines] == [\n                                                                             ^^^^^^^^^^^\n            (\"A1\", \"Apple\", 2, 120, 240),\n            (\"C3\", \"Coffee beans\", 1, 1599, 1599),\n        ]\nE       AttributeError: 'int' object has no attribute 'lines'\n\ntests/test_checkout.py:32: AttributeError\n___________________ test_coupon_is_priced_like_pricing_total ___________________\n\ncart = <toyshop.cart.Cart object at 0x773e24949bd0>\n\n    def test_coupon_is_priced_like_pricing_total(cart):\n        cart.add(\"C3\", 3)\n        cart.add(\"B2\", 7)\n        expected_sub, expected_total = subtotal(cart), total(cart, \"SAVE25\")\n        order = checkout(cart, stocked(C3=3, B2=7), coupon=\"SAVE25\")\n>       assert order.subtotal_cents == expected_sub\n               ^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'int' object has no attribute 'subtotal_cents'\n\ntests/test_checkout.py:44: AttributeError\n_________________ test_order_receipt_matches_the_cart_receipt __________________\n\ncart = <toyshop.cart.Cart object at 0x773e24a3af50>\n\n    def test_order_receipt_matches_the_cart_receipt(cart):\n        for coupon in (None, \"SAVE10\"):\n            cart.add(\"A1\", 3)\n            cart.add(\"C3\", 2)\n            expected = render(cart, coupon)\n            order = checkout(cart, stocked(A1=3, C3=2), coupon=coupon)\n>           assert render_order(order) == expected\n                   ^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:98: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\norder = 5\n\n    def render_order(order) -> str:\n        \"\"\"The receipt of a checked-out order; same text as ``render`` for the same cart and coupon.\"\"\"\n>       lines = [f\"{line.qty} x {line.name} {format_cents(line.total_cents)}\" for line in order.lines]\n                                                                                          ^^^^^^^^^^^\nE       AttributeError: 'int' object has no attribute 'lines'\n\ntoyshop/receipt.py:24: AttributeError\n=========================== short test summary info ============================\nFAILED tests/test_checkout.py::test_checkout_builds_the_order_in_sku_order - AttributeError: 'int' object has no attribute 'lines'\nFAILED tests/test_checkout.py::test_coupon_is_priced_like_pricing_total - AttributeError: 'int' object has no attribute 'subtotal_cents'\nFAILED tests/test_checkout.py::test_order_receipt_matches_the_cart_receipt - AttributeError: 'int' object has no attribute 'lines'\n3 failed, 6 passed in 0.06s\n",
+    "stderr": "",
+    "duration_s": 0.726,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"3\" skipped=\"0\" tests=\"9\" time=\"0.065\" timestamp=\"2026-11-28T09:47:57.607786+00:00\" hostname=\"de04fa56d264\"><testcase classname=\"tests.test_checkout\" name=\"test_inventory_counts_and_rejects_bad_stock\" file=\"tests/test_checkout.py\" line=\"16\" time=\"0.001\" /><testcase classname=\"tests.test_checkout\" name=\"test_checkout_builds_the_order_in_sku_order\" file=\"tests/test_checkout.py\" line=\"27\" time=\"0.001\"><failure message=\"AttributeError: 'int' object has no attribute 'lines'\">cart = &lt;toyshop.cart.Cart object at 0x773e24957750&gt;\n\n    def test_checkout_builds_the_order_in_sku_order(cart):\n        cart.add(\"C3\", 1)\n        cart.add(\"A1\", 2)\n        order = checkout(cart, stocked(A1=5, C3=1))\n&gt;       assert [(l.sku, l.name, l.qty, l.unit_cents, l.total_cents) for l in order.lines] == [\n                                                                             ^^^^^^^^^^^\n            (\"A1\", \"Apple\", 2, 120, 240),\n            (\"C3\", \"Coffee beans\", 1, 1599, 1599),\n        ]\nE       AttributeError: 'int' object has no attribute 'lines'\n\ntests/test_checkout.py:32: AttributeError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_coupon_is_priced_like_pricing_total\" file=\"tests/test_checkout.py\" line=\"38\" time=\"0.000\"><failure message=\"AttributeError: 'int' object has no attribute 'subtotal_cents'\">cart = &lt;toyshop.cart.Cart object at 0x773e24949bd0&gt;\n\n    def test_coupon_is_priced_like_pricing_total(cart):\n        cart.add(\"C3\", 3)\n        cart.add(\"B2\", 7)\n        expected_sub, expected_total = subtotal(cart), total(cart, \"SAVE25\")\n        order = checkout(cart, stocked(C3=3, B2=7), coupon=\"SAVE25\")\n&gt;       assert order.subtotal_cents == expected_sub\n               ^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'int' object has no attribute 'subtotal_cents'\n\ntests/test_checkout.py:44: AttributeError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_checkout_takes_stock_and_empties_the_cart\" file=\"tests/test_checkout.py\" line=\"49\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_out_of_stock_names_the_first_short_line_in_sku_order\" file=\"tests/test_checkout.py\" line=\"58\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_a_failed_checkout_changes_nothing\" file=\"tests/test_checkout.py\" line=\"69\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_empty_cart_cannot_be_checked_out\" file=\"tests/test_checkout.py\" line=\"85\" time=\"0.000\" /><testcase classname=\"tests.test_checkout\" name=\"test_order_receipt_matches_the_cart_receipt\" file=\"tests/test_checkout.py\" line=\"91\" time=\"0.000\"><failure message=\"AttributeError: 'int' object has no attribute 'lines'\">cart = &lt;toyshop.cart.Cart object at 0x773e24a3af50&gt;\n\n    def test_order_receipt_matches_the_cart_receipt(cart):\n        for coupon in (None, \"SAVE10\"):\n            cart.add(\"A1\", 3)\n            cart.add(\"C3\", 2)\n            expected = render(cart, coupon)\n            order = checkout(cart, stocked(A1=3, C3=2), coupon=coupon)\n&gt;           assert render_order(order) == expected\n                   ^^^^^^^^^^^^^^^^^^^\n\ntests/test_checkout.py:98: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\norder = 5\n\n    def render_order(order) -&gt; str:\n        \"\"\"The receipt of a checked-out order; same text as ``render`` for the same cart and coupon.\"\"\"\n&gt;       lines = [f\"{line.qty} x {line.name} {format_cents(line.total_cents)}\" for line in order.lines]\n                                                                                          ^^^^^^^^^^^\nE       AttributeError: 'int' object has no attribute 'lines'\n\ntoyshop/receipt.py:24: AttributeError</failure></testcase><testcase classname=\"tests.test_checkout\" name=\"test_cart_clear_removes_every_line\" file=\"tests/test_checkout.py\" line=\"100\" time=\"0.000\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_inventory_counts_and_rejects_bad_stock",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_builds_the_order_in_sku_order",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_coupon_is_priced_like_pricing_total",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_checkout_takes_stock_and_empties_the_cart",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_out_of_stock_names_the_first_short_line_in_sku_order",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_a_failed_checkout_changes_nothing",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_empty_cart_cannot_be_checked_out",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_order_receipt_matches_the_cart_receipt",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_checkout.py::test_cart_clear_removes_every_line",
+        "status": "passed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 6,
+      "failed": 3,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

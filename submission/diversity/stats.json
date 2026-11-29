@@ -1,0 +1,76 @@
+{
+  "tasks": 12,
+  "repos": {
+    "toy-node-repo": 4,
+    "toy-python-repo": 8
+  },
+  "languages": {
+    "node": 4,
+    "python": 8
+  },
+  "kinds": {
+    "behavior_change": 2,
+    "feature": 10
+  },
+  "tiers": {
+    "L": 3,
+    "M": 5,
+    "S": 4
+  },
+  "authors": {
+    "human": 11,
+    "model": 1
+  },
+  "tags": {
+    "API design": 3,
+    "backward compatibility": 3,
+    "data transformation": 3,
+    "input validation": 3,
+    "validation rule": 3,
+    "edge-case handling": 3,
+    "parsing": 2,
+    "string formatting": 2,
+    "cross-feature interaction": 2,
+    "error handling": 2,
+    "security-sensitive input": 1,
+    "new module": 1,
+    "text parsing": 1,
+    "edge cases": 1,
+    "public API export": 1,
+    "new endpoint or command": 1,
+    "cross-module feature": 1,
+    "money and rounding": 1,
+    "receipt output": 1,
+    "security": 1,
+    "serialization": 1,
+    "scalability": 1,
+    "performance or caching": 1
+  },
+  "files_touched": {
+    "min": 1,
+    "median": 1.0,
+    "max": 5
+  },
+  "multi_file_tasks": 5,
+  "lines_changed": {
+    "min": 10,
+    "median": 23.5,
+    "max": 89
+  },
+  "fail_to_pass_tests": {
+    "min": 3,
+    "median": 5.0,
+    "max": 27
+  },
+  "instruction_words": {
+    "min": 68,
+    "median": 180.0,
+    "max": 299
+  },
+  "instruction_similarity": {
+    "mean": 0.088,
+    "max": 0.19,
+    "near_duplicates": [],
+    "threshold": 0.6
+  }
+}

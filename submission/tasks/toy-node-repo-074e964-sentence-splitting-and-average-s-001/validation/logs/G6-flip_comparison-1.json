@@ -1,0 +1,64 @@
+{
+  "command": "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/readability.test.js",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "node --test --test-reporter=./.factory/node-junit.mjs --test-reporter-destination=.factory/report.xml test/readability.test.js"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "",
+    "duration_s": 0.571,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<testsuites>\n<testcase name=\"sentence ends\" file=\"/repo/test/readability.test.js\" time=\"0.005223879\"></testcase>\n<testcase name=\"numbers and domains stay whole\" file=\"/repo/test/readability.test.js\" time=\"0.000672743\"></testcase>\n<testcase name=\"pieces without letters or digits are not sentences\" file=\"/repo/test/readability.test.js\" time=\"0.0006384849999999999\"></testcase>\n<testcase name=\"average sentence length\" file=\"/repo/test/readability.test.js\" time=\"0.002588259\"><failure message=\"Expected values to be strictly equal:\n\n0 !== 2.5\n\"/></testcase>\n<testcase name=\"exported from the package entry point\" file=\"/repo/test/readability.test.js\" time=\"0.0055050509999999995\"></testcase>\n</testsuites>\n"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::sentence ends",
+        "status": "passed",
+        "duration_s": 0.0052
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::numbers and domains stay whole",
+        "status": "passed",
+        "duration_s": 0.0007
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::pieces without letters or digits are not sentences",
+        "status": "passed",
+        "duration_s": 0.0006
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::average sentence length",
+        "status": "failed",
+        "duration_s": 0.0026
+      },
+      {
+        "schema_version": 1,
+        "test_id": "test/readability.test.js::exported from the package entry point",
+        "status": "passed",
+        "duration_s": 0.0055
+      }
+    ],
+    "counts": {
+      "passed": 4,
+      "failed": 1,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

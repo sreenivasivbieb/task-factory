@@ -1,0 +1,60 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 9e989a6..971b0a1 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1669,8 +1669,21 @@ export interface ZodObject<
+     },
+     Config
+   >;
++
++  /** renames keys of the parsed output; unlisted keys keep their names */
++  renameKeys<const M extends ZodObjectRenameMap<Shape>>(
++    map: M
++  ): ZodPipe<this, ZodTransform<util.Flatten<RenameKeys<core.output<this>, M>>, core.output<this>>>;
+ }
+ 
++export type ZodObjectRenameMap<Shape extends core.$ZodShape = core.$ZodShape> = {
++  readonly [K in keyof Shape & string]?: string | undefined;
++};
++
++export type RenameKeys<T, M> = {
++  [K in keyof T as K extends keyof M ? (M[K] extends string ? M[K] : K) : K]: T[K];
++};
++
+ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$constructor<ZodObject>(
+   "ZodObject",
+   (inst, def) => {
+@@ -1725,6 +1738,33 @@ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$const
+     required(...args) {
+       return util.required(ZodNonOptional, this, args[0]);
+     },
++    renameKeys(map) {
++      const shape = this._zod.def.shape;
++      const renames = new Map<string, string>();
++      for (const [from, to] of Object.entries(map as Record<string, string | undefined>)) {
++        if (to === undefined) continue;
++        if (!Object.prototype.hasOwnProperty.call(shape, from)) throw new Error(`renameKeys(): unknown key "${from}"`);
++        if (typeof to !== "string" || to === "") {
++          throw new TypeError(`renameKeys(): new name for "${from}" must be a non-empty string`);
++        }
++        renames.set(from, to);
++      }
++      const names = new Set<string>();
++      for (const key of Object.keys(shape)) {
++        const name = renames.get(key) ?? key;
++        if (names.has(name)) throw new Error(`renameKeys(): duplicate output key "${name}"`);
++        names.add(name);
++      }
++      return this.transform((value) => {
++        const out: Record<string, unknown> = {};
++        for (const key of Object.keys(value)) {
++          const name = renames.get(key) ?? key;
++          // own data property even for "__proto__"
++          Object.defineProperty(out, name, { value: (value as any)[key], writable: true, enumerable: true, configurable: true });
++        }
++        return out;
++      }) as any;
++    },
+   }
+ );
+ 

@@ -1,0 +1,18 @@
+diff --git a/lib/stats.js b/lib/stats.js
+index ea05305..9ccbc03 100755
+--- a/lib/stats.js
++++ b/lib/stats.js
+@@ -27,4 +27,12 @@ function topWords(text, n = 3) {
+     .slice(0, n);
+ }
+ 
+-module.exports = { words, wordCount, wordFrequencies, topWords };
++/** Whole minutes needed to read text at wpm words per minute (rounded up). */
++function readingTime(text, wpm = 200) {
++  if (!Number.isFinite(wpm) || wpm <= 0) throw new RangeError('wpm must be a positive number');
++  const count = wordCount(text);
++  if (count === 0) return 0;
++  return Math.ceil(count / wpm);
++}
++
++module.exports = { words, wordCount, wordFrequencies, topWords, readingTime };

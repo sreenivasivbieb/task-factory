@@ -1,0 +1,57 @@
+schema_version = "1.4"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[metadata]
+task_id = "click-cf19179-parameter-callback-pipelines-004"
+display_title = "Parameter callback pipelines"
+category = "feature"
+tags = ["data transformation", "validation rule", "api design"]
+language = "python"
+repository = "click"
+repository_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_commit_hash = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+license_file = "LICENSE.txt"
+generated_by = "task-factory"
+author = "claude-code (mcp)"
+model = "human"
+test_framework = "pytest"
+fail_to_pass = [
+  "tests/test_callback_pipeline.py::test_argument_pipeline",
+  "tests/test_callback_pipeline.py::test_bool_flag_not_given",
+  "tests/test_callback_pipeline.py::test_callbacks_attribute_variants",
+  "tests/test_callback_pipeline.py::test_default_and_envvar_sources",
+  "tests/test_callback_pipeline.py::test_each_receives_previous_and_ctx_param",
+  "tests/test_callback_pipeline.py::test_error_stops_pipeline",
+  "tests/test_callback_pipeline.py::test_missing_value_first_gets_none",
+  "tests/test_callback_pipeline.py::test_non_callable_callback[5]",
+  "tests/test_callback_pipeline.py::test_non_callable_callback[bad2]",
+  "tests/test_callback_pipeline.py::test_non_callable_callback[upper]",
+  "tests/test_callback_pipeline.py::test_non_callable_item[bad0]",
+  "tests/test_callback_pipeline.py::test_non_callable_item[bad1]",
+  "tests/test_callback_pipeline.py::test_non_callable_item[bad2]",
+  "tests/test_callback_pipeline.py::test_pipeline_callable_directly",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks0-30]",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks1-21]",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks2-15]",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks3-7]",
+  "tests/test_callback_pipeline.py::test_pipeline_order[callbacks4-2]",
+  "tests/test_callback_pipeline.py::test_sequence_copied",
+  "tests/test_callback_pipeline.py::test_single_callback_unchanged",
+]
+pass_to_pass_count = 2434
+manual_edit = false
+
+[verifier]
+timeout_sec = 1800.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

@@ -1,0 +1,4 @@
+model,sanity,tasks,attempts,resolved_at_k,pass_at_1,mean_hidden_tests_passed,tampered_with_tests,mean_agent_time_s,cost_usd,agent_errors,n_resolved,n_wrong_behaviour,n_regression,n_build_error,n_no_change,n_patch_apply_fail,n_timeout,n_leak
+mini-gemini:gemini/gemini-3.5-flash-lite,False,5,5,0.6,0.6,0.954,5,902.7,,0,3,2,0,0,0,0,0,0
+oracle,True,5,5,1.0,1.0,1.0,0,1.4,,0,5,0,0,0,0,0,0,0
+noop,True,5,5,0.0,0.0,0.0,0,0.4,,0,0,0,0,0,5,0,0,0

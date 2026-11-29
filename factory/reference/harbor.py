@@ -37,13 +37,16 @@ _CREDENTIALS = re.compile(
 
 
 def harbor_command() -> list[str]:
-    """How to start Harbor: $HARBOR_BIN, ``harbor`` on PATH, or ``uvx --from harbor==0.25.* harbor``."""
+    """How to start Harbor: $HARBOR_BIN, ``harbor`` on PATH, ``~/.local/bin/harbor``, or ``uvx``."""
     env = os.environ.get("HARBOR_BIN")
     if env:
         return shlex.split(env)
     found = shutil.which("harbor")
     if found:
         return [found]
+    local_bin = Path.home() / ".local" / "bin" / ("harbor.exe" if os.name == "nt" else "harbor")
+    if local_bin.is_file() and os.access(local_bin, os.X_OK):
+        return [str(local_bin)]
     uvx = shutil.which("uvx")
     if uvx:
         return [uvx, "--from", f"harbor=={HARBOR_VERSION}", "harbor"]

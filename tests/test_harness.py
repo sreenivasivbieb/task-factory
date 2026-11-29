@@ -169,3 +169,25 @@ def test_agents_run_without_web_tools():
     rules = json.loads(engine.env["OPENCODE_CONFIG_CONTENT"])["permissions"]
     assert {(r["action"], r["effect"]) for r in rules} == {("webfetch", "deny"), ("websearch", "deny")}
     assert "--disallowedTools WebFetch,WebSearch" in get_agent("claude-code").run
+
+
+def test_gemini_support_and_stripped_secrets(local_factory, package, tmp_path, monkeypatch):
+    from factory.config import MODEL_API_HOSTS
+
+    assert "generativelanguage.googleapis.com" in MODEL_API_HOSTS
+    mini = get_agent("mini-swe-agent")
+    assert "GEMINI_API_KEY" in mini.secrets
+    assert mini.env["LITELLM_LOCAL_MODEL_COST_MAP"] == "True"
+    assert mini.env["MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT"] == "6"
+
+    monkeypatch.setenv("MY_KEY", "   ")
+    agent = get_agent("command", cmd="printf '%s' \"$MY_KEY\" > key.txt")
+    agent = agent.model_copy(update={"secrets": ["MY_KEY"]})
+    with pytest.raises(ConfigError, match="MY_KEY"):
+        _run(local_factory, package, tmp_path, agent)
+
+    monkeypatch.setenv("MY_KEY", "  abc-123 \n")
+    summary, _ = _run(local_factory, package, tmp_path / "run2", agent)
+    assert summary.tasks == 1
+    diff = next((tmp_path / "run2" / "harness").glob("*/*/attempt-1/agent.diff")).read_text()
+    assert "+abc-123" in diff and "+  abc-123" not in diff

@@ -9,6 +9,7 @@ import logging
 import os
 import re
 import shutil
+import stat
 import subprocess
 import tempfile
 import zipfile
@@ -122,11 +123,22 @@ def _copy_tree(src: Path, dest: Path) -> None:
 
 
 def _safe_extract(zf: zipfile.ZipFile, out: Path) -> None:
+    base = out.resolve()
     for member in zf.namelist():
         target = (out / member).resolve()
-        if not target.is_relative_to(out.resolve()):
+        if not target.is_relative_to(base):
             raise RepoLoadError(f"zip entry escapes the target folder: {member}")
     zf.extractall(out)
+    if os.name == "nt":
+        return
+    # ZipFile.extractall() strips Unix permission bits; restore execute bits so git filemode stays clean.
+    for info in zf.infolist():
+        mode = info.external_attr >> 16
+        if info.create_system != 3 or info.is_dir() or stat.S_ISLNK(mode) or not (mode & 0o100):
+            continue
+        target = (out / info.filename).resolve()
+        if target.is_relative_to(base) and target.is_file() and not target.is_symlink():
+            os.chmod(target, stat.S_IMODE(target.stat().st_mode) | (mode & 0o111))
 
 
 def _zip_root(folder: Path) -> Path:

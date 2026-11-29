@@ -1,0 +1,18 @@
+[
+  "tests/test_option_help_groups.py::test_argument_rejects_keyword",
+  "tests/test_option_help_groups.py::test_attribute_and_strip",
+  "tests/test_option_help_groups.py::test_case_sensitive_groups",
+  "tests/test_option_help_groups.py::test_empty_rejected[   ]",
+  "tests/test_option_help_groups.py::test_empty_rejected[\\t\\n]",
+  "tests/test_option_help_groups.py::test_empty_rejected[]",
+  "tests/test_option_help_groups.py::test_group_commands_after_option_sections",
+  "tests/test_option_help_groups.py::test_hidden_options",
+  "tests/test_option_help_groups.py::test_only_grouped_options",
+  "tests/test_option_help_groups.py::test_parsing_unaffected",
+  "tests/test_option_help_groups.py::test_sections_order",
+  "tests/test_option_help_groups.py::test_show_default_and_required_in_group",
+  "tests/test_option_help_groups.py::test_unchanged_without_groups",
+  "tests/test_option_help_groups.py::test_wrong_type[1]",
+  "tests/test_option_help_groups.py::test_wrong_type[Network]",
+  "tests/test_option_help_groups.py::test_wrong_type[bad1]"
+]

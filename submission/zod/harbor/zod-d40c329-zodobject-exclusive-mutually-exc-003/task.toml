@@ -1,0 +1,69 @@
+schema_version = "1.4"
+base_commit = "d40c329910436e528d3c26cb1b9179e05abebf05"
+
+[metadata]
+task_id = "zod-d40c329-zodobject-exclusive-mutually-exc-003"
+display_title = "`ZodObject.exclusive()`: mutually exclusive object keys"
+category = "feature"
+tags = ["validation rule", "cross-feature interaction", "error handling"]
+language = "node"
+repository = "zod"
+repository_url = "https://github.com/colinhacks/zod"
+base_commit = "d40c329910436e528d3c26cb1b9179e05abebf05"
+base_commit_hash = "d40c329910436e528d3c26cb1b9179e05abebf05"
+license = "MIT"
+license_file = "LICENSE"
+generated_by = "task-factory"
+author = "claude-code (mcp)"
+model = "human"
+test_framework = "vitest"
+fail_to_pass = [
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::custom message applies to both issue kinds",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::custom message applies to both issue kinds[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::custom message applies to both issue kinds[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::invalid key lists throw eagerly",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::invalid key lists throw eagerly[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::invalid key lists throw eagerly[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::keys are typed against the shape",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::keys are typed against the shape[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::keys are typed against the shape[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::multiple groups combine and the original is untouched",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::multiple groups combine and the original is untouched[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::multiple groups combine and the original is untouched[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::nested path and reportInput",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::nested path and reportInput[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::nested path and reportInput[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::null, 0, empty string and false count as set; undefined does not",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::null, 0, empty string and false count as set; undefined does not[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::null, 0, empty string and false count as set; undefined does not[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::required defaults to false",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::required defaults to false[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::required defaults to false[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::required: true demands exactly one",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::required: true demands exactly one[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::required: true demands exactly one[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::two or more set keys raise one issue listing the set keys in given order",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::two or more set keys raise one issue listing the set keys in given order[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::two or more set keys raise one issue listing the set keys in given order[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::works when detached and exports the params type",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::works when detached and exports the params type[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::works when detached and exports the params type[3]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::zero or one key set passes and returns the object unchanged",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::zero or one key set passes and returns the object unchanged[2]",
+  "packages/zod/src/v4/classic/tests/object-exclusive.test.ts::zero or one key set passes and returns the object unchanged[3]",
+]
+pass_to_pass_count = 8472
+manual_edit = false
+
+[verifier]
+timeout_sec = 2700.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

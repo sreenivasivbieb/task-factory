@@ -1,0 +1,46 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 9e989a6..ead0b49 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1669,6 +1669,14 @@ export interface ZodObject<
+     },
+     Config
+   >;
++
++  /** allows at most one of `keys` to be defined, or exactly one with `required: true` */
++  exclusive(keys: readonly (keyof Shape & string)[], params?: string | ZodObjectExclusiveParams): this;
++}
++
++export interface ZodObjectExclusiveParams {
++  message?: string | undefined;
++  required?: boolean | undefined;
+ }
+ 
+ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$constructor<ZodObject>(
+@@ -1725,6 +1733,26 @@ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$const
+     required(...args) {
+       return util.required(ZodNonOptional, this, args[0]);
+     },
++    exclusive(keys, params) {
++      const { message, required = false } = typeof params === "string" ? { message: params } : (params ?? {});
++      if (keys.length < 2) throw new Error("exclusive() requires at least two keys");
++      const shape = this._zod.def.shape;
++      for (const key of keys) {
++        if (!Object.prototype.hasOwnProperty.call(shape, key)) throw new Error(`exclusive(): unknown key "${key}"`);
++      }
++      if (new Set(keys).size !== keys.length) throw new Error("exclusive(): duplicate key");
++      const list = keys.map((k) => `"${k}"`).join(", ");
++      return this.check(
++        core._superRefine<Record<string, unknown>>((obj, ctx) => {
++          const present = keys.filter((k) => obj[k] !== undefined);
++          if (present.length > 1) {
++            ctx.addIssue({ code: "custom", message: message ?? `Only one of ${list} may be set`, input: obj, params: { keys: present } });
++          } else if (required && present.length === 0) {
++            ctx.addIssue({ code: "custom", message: message ?? `One of ${list} is required`, input: obj, params: { keys: [...keys] } });
++          }
++        })
++      );
++    },
+   }
+ );
+ 

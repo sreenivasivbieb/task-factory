@@ -1,0 +1,6 @@
+{
+  "mini-gemini:gemini/gemini-3.5-flash-lite": {
+    "wrong_behaviour: partial": 2,
+    "edited the tests (restored before grading)": 2
+  }
+}

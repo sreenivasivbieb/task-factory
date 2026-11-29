@@ -1,0 +1,6 @@
+[
+  "test/reading_time.test.js::readingTime custom wpm",
+  "test/reading_time.test.js::readingTime empty is zero",
+  "test/reading_time.test.js::readingTime rejects bad wpm",
+  "test/reading_time.test.js::readingTime rounds up"
+]

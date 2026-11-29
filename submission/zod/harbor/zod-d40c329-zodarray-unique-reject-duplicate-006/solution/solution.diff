@@ -1,0 +1,50 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 9e989a6..f0202f6 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1512,6 +1512,12 @@ export function date(params?: string | core.$ZodDateParams): ZodDate {
+ }
+ 
+ // ZodArray
++export interface ZodArrayUniqueParams<T = unknown> {
++  message?: string | undefined;
++  /** derives the comparison key of each item */
++  by?: ((item: T) => unknown) | undefined;
++}
++
+ export interface ZodArray<T extends core.SomeType = core.$ZodType>
+   extends _ZodType<core.$ZodArrayInternals<T>>,
+     core.$ZodArray<T> {
+@@ -1520,6 +1526,7 @@ export interface ZodArray<T extends core.SomeType = core.$ZodType>
+   nonempty(params?: string | core.$ZodCheckMinLengthParams): this;
+   max(maxLength: number, params?: string | core.$ZodCheckMaxLengthParams): this;
+   length(len: number, params?: string | core.$ZodCheckLengthEqualsParams): this;
++  unique(params?: string | ZodArrayUniqueParams<core.output<T>>): this;
+ 
+   unwrap(): T;
+   "~standard": ZodStandardSchemaWithJSON<this>;
+@@ -1547,6 +1554,24 @@ export const ZodArray: core.$constructor<ZodArray> = /*@__PURE__*/ core.$constru
+     length(n, params) {
+       return this.check(checks.length(n, params));
+     },
++    unique(params) {
++      const opts: ZodArrayUniqueParams = typeof params === "string" ? { message: params } : (params ?? {});
++      const message = opts.message ?? "Array items must be unique";
++      const by = opts.by;
++      if (by !== undefined && typeof by !== "function") throw new TypeError("unique(): `by` must be a function");
++      return this.check(
++        core._superRefine<unknown[]>((items, ctx) => {
++          // keys compare with SameValueZero
++          const seen = new Map<unknown, number>();
++          for (let i = 0; i < items.length; i++) {
++            const key = by ? by(items[i]) : items[i];
++            const first = seen.get(key);
++            if (first === undefined) seen.set(key, i);
++            else ctx.addIssue({ code: "custom", message, path: [i], input: items[i], params: { duplicateOf: first } });
++          }
++        })
++      );
++    },
+     unwrap() {
+       return this.element;
+     },
