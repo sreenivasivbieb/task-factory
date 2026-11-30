@@ -1,0 +1,115 @@
+# Innodata AI Hackathon (Track 1): open-source-parsers/jsoncpp (C++ / CMake / CTest)
+#
+# Prerequisites (WSL):
+#   docker run -d --name task-factory-mongo -p 127.0.0.1:27017:27017 mongo:8.0
+#   export TASK_FACTORY_MONGO_URI=mongodb://127.0.0.1:27017/task_factory
+#   export GEMINI_API_KEY="$(tr -d '[:space:]' < ~/.gk)"
+#
+# Workflow via Claude Code MCP server (prepare_repo -> repo_context -> scaffold_task ->
+# validate_draft -> review_task -> publish_tasks -> harbor_check -> run_benchmark -> build_evidence),
+# or via CLI:
+#   uv run factory load    --repo https://github.com/open-source-parsers/jsoncpp --workdir workdir/jsoncpp --config configs/jsoncpp-hackathon.toml
+#   uv run factory inspect --workdir workdir/jsoncpp --config configs/jsoncpp-hackathon.toml
+
+seed = 0
+workdir = "workdir/jsoncpp"
+
+[sandbox]
+backend = "docker"
+memory = "4g"
+cpus = 2.0
+pin_base_image = true
+
+[ecosystems.cpp]
+select = "files"
+helpers = { ".factory/cpp_junit_runner.py" = "cpp_junit_runner.py" }
+setup_commands = [
+  "apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake g++ make python3 && rm -rf /var/lib/apt/lists/*",
+  "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_STATIC_LIBS=ON -DJSONCPP_WITH_TESTS=ON >/dev/null && cmake --build build -j2 >/dev/null",
+]
+test_command = "python3 .factory/cpp_junit_runner.py --report {report} -- {select}"
+error_branch = [
+  { files = ["*.h", "*.hh"], match = '^(\s*)throw\b.*$', replace = '\1;' },
+]
+expected_literal = [
+  '''CHECK_EQ\([^,]+,\s*(-?\d+(?:\.\d+)?|'[^']*'|"[^"]*")\s*\)''',
+  '''ASSERT_EQ\([^,]+,\s*(-?\d+(?:\.\d+)?|'[^']*'|"[^"]*")\s*\)''',
+]
+
+[env]
+test_timeout_s = 900
+
+[gates]
+stability_repeats = 3
+mutations = [
+  "empty",
+  "revert_half",
+  "flip_comparison",
+  "swap_arguments",
+  "drop_error_branch",
+  "hardcode_expected",
+  "off_by_one",
+  "swap_arithmetic",
+  "negate_condition",
+  "swap_boolean",
+]
+min_mutation_score = 1.0
+spec_check = true
+workers = 1                # Serial containers to avoid WSL2 OOM freeze during g++ builds
+max_known_failure_ratio = 0.0
+
+[harness]
+k = 1
+workers = 1
+egress = "allowlist"
+allowed_hosts = [
+  "openrouter.ai",
+  "generativelanguage.googleapis.com",
+  "api.anthropic.com",
+  "api.openai.com",
+]
+
+[harness.agents.mini-gemini]
+# debian:bookworm-slim has python3 from setup_commands, but lacks python3-pip and enforces PEP 668.
+install = [
+  "command -v python3 >/dev/null 2>&1 && python3 -m pip --version >/dev/null 2>&1 || (apt-get update -qq && apt-get install -y -qq --no-install-recommends python3 python3-pip && rm -rf /var/lib/apt/lists/*)",
+  "python3 -m pip install -q --break-system-packages mini-swe-agent",
+]
+run = 'mini -t "$(cat {instruction_file})" -y --exit-immediately -l 0 {model_args}'
+model_flag = "-m {model}"
+secrets = ["GEMINI_API_KEY"]
+env = { MSWEA_CONFIGURED = "true", MSWEA_COST_TRACKING = "ignore_errors", MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT = "20", LITELLM_LOCAL_MODEL_COST_MAP = "True" }
+
+[reference]
+target = 5
+continuous = false
+workers = 1
+overgenerate = 2.5
+research_rounds = 3
+research_lanes = 3
+peers_k = 3
+repairs = 3
+auto_approve = false
+harbor = "required"
+harbor_repeats = 2
+similarity_flag = 0.5
+similarity_max = 0.8
+out = "submission/jsoncpp/harbor"
+
+[reference.models]
+profiler    = ["baidu/ernie-5.5-flash-preview:free"]
+scout       = ["baidu/ernie-5.5-flash-preview:free"]
+miner       = ["baidu/ernie-5.5-flash-preview:free"]
+researcher  = ["nvidia/nemotron-3-ultra-550b-a55b:free"]
+drafter     = ["baidu/ernie-5.5-flash-preview:free"]
+critic      = ["nvidia/nemotron-3-ultra-550b-a55b:free"]
+author      = ["nvidia/nemotron-3-ultra-550b-a55b:free", "baidu/ernie-5.5-flash-preview:free"]
+test_writer = ["nvidia/nemotron-3-ultra-550b-a55b:free", "baidu/ernie-5.5-flash-preview:free"]
+
+[reference.benchmark]
+agents = ["mini-gemini:gemini/gemini-3.5-flash-lite"]
+k = 1
+workers = 1
+max_retries = 3
+cost_cap_usd = 5.0
+background = false
