@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "submission/jsoncpp/harbor/jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001"
+        }
+    ]
+}

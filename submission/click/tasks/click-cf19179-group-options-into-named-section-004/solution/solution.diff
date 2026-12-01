@@ -1,0 +1,90 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..724ad3b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1294,17 +1294,39 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
++        """Writes all the options into the formatter if they exist.
++
++        Options without a :attr:`Option.help_group` are written to the
++        "Options" section first, then each help group gets its own section,
++        in the order the groups first appear.
++
++        .. versionchanged:: 8.6
++            Options are split into sections by ``help_group``.
++        """
+         opts = []
++        grouped: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++
++            if rv is None or isinstance(param, Argument):
++                continue
++
++            help_group = getattr(param, "help_group", None)
++
++            if help_group is None:
+                 opts.append(rv)
++            else:
++                grouped.setdefault(help_group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for help_group, records in grouped.items():
++            with formatter.section(help_group):
++                formatter.write_dl(records)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2932,8 +2954,13 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param help_group: the title of the help section this option is listed
++        in. ``None`` lists it in the default "Options" section.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``help_group`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +3006,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    help_group: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,8 +3027,21 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if help_group is not None:
++            if not isinstance(help_group, str):
++                raise TypeError("'help_group' must be a string or None.")
++
++            help_group = help_group.strip()
++
++            if not help_group:
++                raise ValueError("'help_group' must be a non-empty string.")
++
++        #: Title of the help section listing this option, or ``None``.
++        self.help_group = help_group
++
+         super().__init__(
+             param_decls,
+             type=type,

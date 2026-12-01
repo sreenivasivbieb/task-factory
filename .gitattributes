@@ -1,0 +1,16 @@
+# Everything that runs, or is applied, inside Linux containers keeps LF line endings, also in a Windows
+# checkout (Git for Windows defaults to core.autocrlf=true). A CRLF test.sh fails in bash, a CRLF
+# solution.diff can be rejected by `git apply`, and either would break Harbor's nop/oracle runs; converted
+# files would also no longer match the packages' checksums.txt.
+scripts/**        text eol=lf
+submission/**     text=auto eol=lf
+examples/**       text=auto eol=lf
+extras/**         text=auto eol=lf
+*.sh              text eol=lf
+Dockerfile        text eol=lf
+
+# CSV evidence is written by Python's csv module with CRLF row endings (RFC 4180): keep the exact bytes.
+*.csv             -text
+
+# Test fixtures keep their exact bytes (some packages were made on Windows and are checksummed as they are).
+tests/fixtures/** -text

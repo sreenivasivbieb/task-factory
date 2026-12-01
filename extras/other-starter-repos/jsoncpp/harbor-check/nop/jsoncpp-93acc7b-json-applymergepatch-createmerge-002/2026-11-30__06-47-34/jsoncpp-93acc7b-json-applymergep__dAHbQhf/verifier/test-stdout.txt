@@ -1,0 +1,207 @@
+[verifier] regression run (existing tests)
+[cpp_junit_runner] compile failed for tests/test_merge_patch.cpp:
+tests/test_merge_patch.cpp: In function ‘Json::Value applied(const std::string&, const std::string&)’:
+tests/test_merge_patch.cpp:50:9: error: ‘applyMergePatch’ is not a member of ‘Json’
+   50 |   Json::applyMergePatch(t, J(patch));
+      |         ^~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp: In function ‘void roundtrip(const Json::Value&, const Json::Value&)’:
+tests/test_merge_patch.cpp:55:35: error: ‘createMergePatch’ is not a member of ‘Json’
+   55 |   const Json::Value patch = Json::createMergePatch(source, target);
+      |                                   ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:57:9: error: ‘applyMergePatch’ is not a member of ‘Json’
+   57 |   Json::applyMergePatch(copy, patch);
+      |         ^~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_apply_to_null_and_scalar_targets()’:
+tests/test_merge_patch.cpp:87:9: error: ‘applyMergePatch’ is not a member of ‘Json’
+   87 |   Json::applyMergePatch(t, J(R"({"x":1,"y":null})"));
+      |         ^~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:90:9: error: ‘applyMergePatch’ is not a member of ‘Json’
+   90 |   Json::applyMergePatch(s, J(R"({"k":"v"})"));
+      |         ^~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:93:9: error: ‘applyMergePatch’ is not a member of ‘Json’
+   93 |   Json::applyMergePatch(n, Json::Value(8));
+      |         ^~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_has_null_member()’:
+tests/test_merge_patch.cpp:117:16: error: ‘mergePatchHasNullMember’ is not a member of ‘Json’
+  117 |   CHECK(!Json::mergePatchHasNullMember(Json::Value()));
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:11:11: note: in definition of macro ‘CHECK’
+   11 |     if (!(cond))                                                               \
+      |           ^~~~
+tests/test_merge_patch.cpp:118:16: error: ‘mergePatchHasNullMember’ is not a member of ‘Json’
+  118 |   CHECK(!Json::mergePatchHasNullMember(Json::Value(3)));
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:11:11: note: in definition of macro ‘CHECK’
+   11 |     if (!(cond))                                                               \
+      |           ^~~~
+tests/test_merge_patch.cpp:119:16: error: ‘mergePatchHasNullMember’ is not a member of ‘Json’
+  119 |   CHECK(!Json::mergePatchHasNullMember(J(R"({"a":1,"b":{"c":"x"}})")));
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:11:11: note: in definition of macro ‘CHECK’
+   11 |     if (!(cond))                                                               \
+      |           ^~~~
+tests/test_merge_patch.cpp:120:15: error: ‘mergePatchHasNullMember’ is not a member of ‘Json’
+  120 |   CHECK(Json::mergePatchHasNullMember(J(R"({"a":null})")));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:11:11: note: in definition of macro ‘CHECK’
+   11 |     if (!(cond))                                                               \
+      |           ^~~~
+tests/test_merge_patch.cpp:121:15: error: ‘mergePatchHasNullMember’ is not a member of ‘Json’
+  121 |   CHECK(Json::mergePatchHasNullMember(J(R"({"a":1,"b":{"c":{"d":null}}})")));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:11:11: note: in definition of macro ‘CHECK’
+   11 |     if (!(cond))                                                               \
+      |           ^~~~
+tests/test_merge_patch.cpp:122:16: error: ‘mergePatchHasNullMember’ is not a member of ‘Json’
+  122 |   CHECK(!Json::mergePatchHasNullMember(J(R"({"a":[null,{"b":null}]})")));
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:11:11: note: in definition of macro ‘CHECK’
+   11 |     if (!(cond))                                                               \
+      |           ^~~~
+tests/test_merge_patch.cpp:123:16: error: ‘mergePatchHasNullMember’ is not a member of ‘Json’
+  123 |   CHECK(!Json::mergePatchHasNullMember(J(R"([{"a":null}])")));
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:11:11: note: in definition of macro ‘CHECK’
+   11 |     if (!(cond))                                                               \
+      |           ^~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_identical_is_empty()’:
+tests/test_merge_patch.cpp:128:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  128 |   CHECK_EQ(Json::createMergePatch(doc, doc), J("{}"));
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp:129:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  129 |   CHECK_EQ(Json::createMergePatch(J("{}"), J("{}")), J("{}"));
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_add_change_remove()’:
+tests/test_merge_patch.cpp:135:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  135 |   CHECK_EQ(Json::createMergePatch(src, dst), J(R"({"change":20,"drop":null,"add":[4]})"));
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_nested_minimal()’:
+tests/test_merge_patch.cpp:142:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  142 |   CHECK_EQ(Json::createMergePatch(src, dst), J(R"({"a":{"b":{"d":5}}})"));
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_type_change_replaces()’:
+tests/test_merge_patch.cpp:149:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  149 |   CHECK_EQ(Json::createMergePatch(src, dst), dst);
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_non_object_roots()’:
+tests/test_merge_patch.cpp:154:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  154 |   CHECK_EQ(Json::createMergePatch(J("[1,2]"), J("[3]")), J("[3]"));
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp:155:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  155 |   CHECK_EQ(Json::createMergePatch(Json::Value(5), J(R"({"a":1})")), J(R"({"a":1})"));
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp:156:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  156 |   CHECK_EQ(Json::createMergePatch(J(R"({"a":1})"), Json::Value("s")), Json::Value("s"));
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp:157:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  157 |   CHECK_EQ(Json::createMergePatch(J(R"({"a":1})"), Json::Value()), Json::Value());
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_new_nested_object_member()’:
+tests/test_merge_patch.cpp:165:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  165 |   CHECK_EQ(Json::createMergePatch(src, dst), J(R"({"n":{"m":{"k":true}}})"));
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_keeps_existing_null()’:
+tests/test_merge_patch.cpp:172:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  172 |   CHECK_EQ(Json::createMergePatch(src, dst), J(R"({"b":2})"));
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_null_member_errors()’:
+tests/test_merge_patch.cpp:176:40: error: ‘createMergePatch’ is not a member of ‘Json’
+  176 |   CHECK_THROWS(Json::LogicError, Json::createMergePatch(J(R"({"a":1})"), J(R"({"a":null})")));
+      |                                        ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:28:14: note: in definition of macro ‘CHECK_THROWS’
+   28 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_merge_patch.cpp:177:40: error: ‘createMergePatch’ is not a member of ‘Json’
+  177 |   CHECK_THROWS(Json::LogicError, Json::createMergePatch(J(R"({})"), J(R"({"a":null})")));
+      |                                        ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:28:14: note: in definition of macro ‘CHECK_THROWS’
+   28 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_merge_patch.cpp:178:40: error: ‘createMergePatch’ is not a member of ‘Json’
+  178 |   CHECK_THROWS(Json::LogicError, Json::createMergePatch(J(R"({"a":1})"), J(R"({"a":{"b":null}})")));
+      |                                        ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:28:14: note: in definition of macro ‘CHECK_THROWS’
+   28 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_merge_patch.cpp:179:40: error: ‘createMergePatch’ is not a member of ‘Json’
+  179 |   CHECK_THROWS(Json::LogicError, Json::createMergePatch(Json::Value(1), J(R"({"a":null})")));
+      |                                        ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:28:14: note: in definition of macro ‘CHECK_THROWS’
+   28 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_merge_patch.cpp:180:40: error: ‘createMergePatch’ is not a member of ‘Json’
+  180 |   CHECK_THROWS(Json::LogicError, Json::createMergePatch(J("[]"), J(R"({"a":{"b":null}})")));
+      |                                        ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:28:14: note: in definition of macro ‘CHECK_THROWS’
+   28 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_nested_null_via_recursion_errors()’:
+tests/test_merge_patch.cpp:185:22: error: ‘createMergePatch’ is not a member of ‘Json’
+  185 |                Json::createMergePatch(J(R"({"a":{"b":1}})"), J(R"({"a":{"b":null}})")));
+      |                      ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:28:14: note: in definition of macro ‘CHECK_THROWS’
+   28 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_merge_patch.cpp: In function ‘void test_create_arrays_with_nulls_are_fine()’:
+tests/test_merge_patch.cpp:191:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  191 |   CHECK_EQ(Json::createMergePatch(src, dst), dst);
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_merge_patch.cpp: In function ‘void test_rfc_example_document()’:
+tests/test_merge_patch.cpp:212:9: error: ‘applyMergePatch’ is not a member of ‘Json’
+  212 |   Json::applyMergePatch(doc, patch);
+      |         ^~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:214:18: error: ‘createMergePatch’ is not a member of ‘Json’
+  214 |   CHECK_EQ(Json::createMergePatch(src, doc), patch);
+      |                  ^~~~~~~~~~~~~~~~
+tests/test_merge_patch.cpp:18:12: note: in definition of macro ‘CHECK_EQ’
+   18 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+Internal ctest changing into directory: /repo/build
+Test project /repo/build
+    Start 1: jsoncpp_readerwriter
+1/3 Test #1: jsoncpp_readerwriter ................   Passed    0.52 sec
+    Start 2: jsoncpp_readerwriter_json_checker
+2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    0.72 sec
+    Start 3: jsoncpp_test
+3/3 Test #3: jsoncpp_test ........................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   1.25 sec
+[verifier] reward 0 (an existing test failed)

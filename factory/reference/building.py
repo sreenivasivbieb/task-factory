@@ -139,7 +139,13 @@ def tests_prompt(spec: RepoSpec, requirements: str, test_path: str, examples: di
         "checked: translate the relevant behaviours to THIS project's API and test framework (never copy "
         "them, never test behaviour the instruction does not state).\n"
         f"Put all tests in ONE new file at {test_path}.\n"
-        f'Return only JSON shaped like {{"tests": {{"{test_path}": "<whole file>"}}}}.\n'
+        + (
+            "Because C++ hidden test files are compiled standalone against the library, define a standard "
+            "`int main()`, print `[PASS] <test_name>` or `[FAIL] <test_name>: <reason>` for each test case, "
+            "and return non-zero if any test fails.\n"
+            if spec.language == "cpp" else ""
+        )
+        + f'Return only JSON shaped like {{"tests": {{"{test_path}": "<whole file>"}}}}.\n'
         f"Peer reference: {json.dumps(reference, ensure_ascii=False)[:24_000]}\n"
         f"Example tests: {json.dumps(examples, ensure_ascii=False)}\n"
     )

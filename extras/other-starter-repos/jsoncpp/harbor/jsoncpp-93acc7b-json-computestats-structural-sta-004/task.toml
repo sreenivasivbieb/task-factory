@@ -1,0 +1,54 @@
+schema_version = "1.4"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+
+[metadata]
+task_id = "jsoncpp-93acc7b-json-computestats-structural-sta-004"
+display_title = "`Json::computeStats`: structural statistics of a `Json::Value`"
+category = "feature"
+tags = ["api design", "edge-case handling", "performance or caching"]
+language = "cpp"
+repository = "jsoncpp"
+repository_url = "https://github.com/open-source-parsers/jsoncpp"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+base_commit_hash = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+license = "MIT OR Public-Domain"
+license_file = "LICENSE"
+generated_by = "task-factory"
+author = "Claude Code agent (claude-opus-5-5) via task-factory MCP tools"
+model = "claude-opus-5-5"
+test_framework = "ctest"
+fail_to_pass = [
+  "tests/test_value_stats.cpp::accumulate_adds_without_reset",
+  "tests/test_value_stats.cpp::accumulate_scalar_returns_zero",
+  "tests/test_value_stats.cpp::compute_does_not_modify_input",
+  "tests/test_value_stats.cpp::default_is_zero",
+  "tests/test_value_stats.cpp::depth_deep_chain",
+  "tests/test_value_stats.cpp::depth_definitions",
+  "tests/test_value_stats.cpp::depth_from_object_siblings",
+  "tests/test_value_stats.cpp::each_scalar_type_counts_once",
+  "tests/test_value_stats.cpp::empty_containers",
+  "tests/test_value_stats.cpp::key_bytes_with_embedded_nul_and_empty",
+  "tests/test_value_stats.cpp::large_document",
+  "tests/test_value_stats.cpp::mixed_array_counts",
+  "tests/test_value_stats.cpp::object_members_and_key_bytes",
+  "tests/test_value_stats.cpp::parsed_number_types",
+  "tests/test_value_stats.cpp::scalar_roots",
+  "tests/test_value_stats.cpp::string_bytes_with_embedded_nul",
+  "tests/test_value_stats.cpp::total_and_scalars_arithmetic",
+  "tests/test_value_stats.cpp::utf8_bytes_not_characters",
+]
+pass_to_pass_count = 3
+manual_edit = false
+
+[verifier]
+timeout_sec = 2700.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

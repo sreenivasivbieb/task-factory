@@ -1,0 +1,160 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_callback_pipeline.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_callback_pipeline.py"
+    ],
+    "exit_code": 1,
+    "stdout": "........FFF..F.FFFF.F                                                    [100%]\n=================================== FAILURES ===================================\n______________________ test_pipeline_order[callbacks0-30] ______________________\n\nrunner = <click.testing.CliRunner object at 0x7301a52dd6d0>\ncallbacks = [<function add.<locals>.cb at 0x7301a5124680>, <function mul.<locals>.cb at 0x7301a5124720>]\nexpected = 30\n\n    @pytest.mark.parametrize(\n        \"callbacks, expected\",\n        [\n            ([add(1), mul(10)], 30),\n            ([mul(10), add(1)], 21),\n            ((add(1), add(2), mul(3)), 15),\n            ([add(5)], 7),\n            ([], 2),\n        ],\n    )\n    def test_pipeline_order(runner, callbacks, expected):\n        @click.command()\n        @click.option(\"--n\", type=int, callback=callbacks)\n        def cli(n):\n            click.echo(repr(n))\n    \n        result = runner.invoke(cli, [\"--n\", \"2\"])\n        assert result.exit_code == 0, result.output\n>       assert result.output == f\"{expected}\\n\"\nE       AssertionError: assert '2\\n' == '30\\n'\nE         \nE         - 30\nE         + 2\n\ntests/test_callback_pipeline.py:97: AssertionError\n______________________ test_pipeline_order[callbacks1-21] ______________________\n\nrunner = <click.testing.CliRunner object at 0x7301a52de390>\ncallbacks = [<function mul.<locals>.cb at 0x7301a51247c0>, <function add.<locals>.cb at 0x7301a5124860>]\nexpected = 21\n\n    @pytest.mark.parametrize(\n        \"callbacks, expected\",\n        [\n            ([add(1), mul(10)], 30),\n            ([mul(10), add(1)], 21),\n            ((add(1), add(2), mul(3)), 15),\n            ([add(5)], 7),\n            ([], 2),\n        ],\n    )\n    def test_pipeline_order(runner, callbacks, expected):\n        @click.command()\n        @click.option(\"--n\", type=int, callback=callbacks)\n        def cli(n):\n            click.echo(repr(n))\n    \n        result = runner.invoke(cli, [\"--n\", \"2\"])\n        assert result.exit_code == 0, result.output\n>       assert result.output == f\"{expected}\\n\"\nE       AssertionError: assert '2\\n' == '21\\n'\nE         \nE         - 21\nE         ?  -\nE         + 2\n\ntests/test_callback_pipeline.py:97: AssertionError\n______________________ test_pipeline_order[callbacks2-15] ______________________\n\nrunner = <click.testing.CliRunner object at 0x7301a54bcb90>\ncallbacks = (<function add.<locals>.cb at 0x7301a5124900>, <function add.<locals>.cb at 0x7301a51249a0>, <function mul.<locals>.cb at 0x7301a5124a40>)\nexpected = 15\n\n    @pytest.mark.parametrize(\n        \"callbacks, expected\",\n        [\n            ([add(1), mul(10)], 30),\n            ([mul(10), add(1)], 21),\n            ((add(1), add(2), mul(3)), 15),\n            ([add(5)], 7),\n            ([], 2),\n        ],\n    )\n    def test_pipeline_order(runner, callbacks, expected):\n        @click.command()\n        @click.option(\"--n\", type=int, callback=callbacks)\n        def cli(n):\n            click.echo(repr(n))\n    \n        result = runner.invoke(cli, [\"--n\", \"2\"])\n        assert result.exit_code == 0, result.output\n>       assert result.output == f\"{expected}\\n\"\nE       AssertionError: assert '2\\n' == '15\\n'\nE         \nE         - 15\nE         + 2\n\ntests/test_callback_pipeline.py:97: AssertionError\n__________________ test_each_receives_previous_and_ctx_param ___________________\n\nrunner = <click.testing.CliRunner object at 0x7301a52b44d0>\n\n    def test_each_receives_previous_and_ctx_param(runner):\n        log = []\n        seen = []\n    \n        def check(ctx, param, value):\n            seen.append((ctx.info_name, param.name, ctx.params.get(\"first\")))\n            return value\n    \n        @click.command()\n        @click.option(\"--first\", default=\"F\")\n        @click.option(\n            \"--path\",\n            callback=[record(log, \"a\"), lambda c, p, v: v.upper(), record(log, \"b\"), check],\n        )\n        def cli(first, path):\n            click.echo(path)\n    \n        result = runner.invoke(cli, [\"--first\", \"F\", \"--path\", \"abc\"], prog_name=\"tool\")\n>       assert result.output == \"ABC\\n\"\nE       AssertionError: assert '2\\n' == 'ABC\\n'\nE         \nE         - ABC\nE         + 2\n\ntests/test_callback_pipeline.py:118: AssertionError\n_______________________ test_default_and_envvar_sources ________________________\n\nrunner = <click.testing.CliRunner object at 0x7301a52dfb10>\n\n    def test_default_and_envvar_sources(runner):\n        @click.command()\n        @click.option(\"--n\", type=int, default=4, envvar=\"PIPE_N\", callback=[add(1), mul(2)])\n        def cli(n):\n            click.echo(repr(n))\n    \n>       assert runner.invoke(cli, []).output == \"10\\n\"\nE       AssertionError: assert '2\\n' == '10\\n'\nE         \nE         - 10\nE         + 2\n\ntests/test_callback_pipeline.py:147: AssertionError\n______________________ test_missing_value_first_gets_none ______________________\n\nrunner = <click.testing.CliRunner object at 0x7301a52dd6d0>\n\n    def test_missing_value_first_gets_none(runner):\n        log = []\n    \n        @click.command()\n        @click.option(\"--name\", callback=[record(log, \"a\"), lambda c, p, v: v or \"anon\"])\n        def cli(name):\n            click.echo(name)\n    \n>       assert runner.invoke(cli, []).output == \"anon\\n\"\nE       AssertionError: assert '2\\n' == 'anon\\n'\nE         \nE         - anon\nE         + 2\n\ntests/test_callback_pipeline.py:160: AssertionError\n___________________________ test_bool_flag_not_given ___________________________\n\nrunner = <click.testing.CliRunner object at 0x7301a5103650>\n\n    def test_bool_flag_not_given(runner):\n        log = []\n    \n        @click.command()\n        @click.option(\"--flag\", is_flag=True, callback=[record(log, \"a\"), lambda c, p, v: not v])\n        def cli(flag):\n            click.echo(repr(flag))\n    \n>       assert runner.invoke(cli, []).output == \"True\\n\"\nE       AssertionError: assert '2\\n' == 'True\\n'\nE         \nE         - True\nE         + 2\n\ntests/test_callback_pipeline.py:172: AssertionError\n____________________________ test_argument_pipeline ____________________________\n\nrunner = <click.testing.CliRunner object at 0x7301a5580850>\n\n    def test_argument_pipeline(runner):\n        @click.command()\n        @click.argument(\"words\", nargs=-1, callback=[lambda c, p, v: v[::-1], lambda c, p, v: \"-\".join(v)])\n        def cli(words):\n            click.echo(words)\n    \n>       assert runner.invoke(cli, [\"a\", \"b\", \"c\"]).output == \"c-b-a\\n\"\nE       AssertionError: assert '2\\n' == 'c-b-a\\n'\nE         \nE         - c-b-a\nE         + 2\n\ntests/test_callback_pipeline.py:183: AssertionError\n_______________________ test_pipeline_callable_directly ________________________\n\n    def test_pipeline_callable_directly():\n        f, g = add(1), mul(5)\n        opt = click.Option([\"--n\"], callback=[f, g])\n        ctx = click.Context(click.Command(\"c\", params=[opt]))\n>       assert opt.callback(ctx, opt, 1) == 10\nE       assert 2 == 10\nE        +  where 2 = <function _chain_callbacks.<locals>.pipeline at 0x7301a5126ca0>(<click.core.Context object at 0x7301a55d3c90>, <Option n>, 1)\nE        +    where <function _chain_callbacks.<locals>.pipeline at 0x7301a5126ca0> = <Option n>.callback\n\ntests/test_callback_pipeline.py:204: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_callback_pipeline.py::test_pipeline_order[callbacks0-30] - AssertionError: assert '2\\n' == '30\\n'\n  \n  - 30\n  + 2\nFAILED tests/test_callback_pipeline.py::test_pipeline_order[callbacks1-21] - AssertionError: assert '2\\n' == '21\\n'\n  \n  - 21\n  ?  -\n  + 2\nFAILED tests/test_callback_pipeline.py::test_pipeline_order[callbacks2-15] - AssertionError: assert '2\\n' == '15\\n'\n  \n  - 15\n  + 2\nFAILED tests/test_callback_pipeline.py::test_each_receives_previous_and_ctx_param - AssertionError: assert '2\\n' == 'ABC\\n'\n  \n  - ABC\n  + 2\nFAILED tests/test_callback_pipeline.py::test_default_and_envvar_sources - AssertionError: assert '2\\n' == '10\\n'\n  \n  - 10\n  + 2\nFAILED tests/test_callback_pipeline.py::test_missing_value_first_gets_none - AssertionError: assert '2\\n' == 'anon\\n'\n  \n  - anon\n  + 2\nFAILED tests/test_callback_pipeline.py::test_bool_flag_not_given - AssertionError: assert '2\\n' == 'True\\n'\n  \n  - True\n  + 2\nFAILED tests/test_callback_pipeline.py::test_argument_pipeline - AssertionError: assert '2\\n' == 'c-b-a\\n'\n  \n  - c-b-a\n  + 2\nFAILED tests/test_callback_pipeline.py::test_pipeline_callable_directly - assert 2 == 10\n +  where 2 = <function _chain_callbacks.<locals>.pipeline at 0x7301a5126ca0>(<click.core.Context object at 0x7301a55d3c90>, <Option n>, 1)\n +    where <function _chain_callbacks.<locals>.pipeline at 0x7301a5126ca0> = <Option n>.callback\n9 failed, 12 passed in 0.13s\n",
+    "stderr": "",
+    "duration_s": 0.689,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"9\" skipped=\"0\" tests=\"21\" time=\"0.139\" timestamp=\"2026-12-01T19:39:54.937501+00:00\" hostname=\"7b5a5505554c\"><testcase classname=\"tests.test_callback_pipeline\" name=\"test_callbacks_attribute_variants\" file=\"tests/test_callback_pipeline.py\" line=\"27\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_sequence_copied\" file=\"tests/test_callback_pipeline.py\" line=\"54\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_callback[upper]\" file=\"tests/test_callback_pipeline.py\" line=\"64\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_callback[5]\" file=\"tests/test_callback_pipeline.py\" line=\"64\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_callback[bad2]\" file=\"tests/test_callback_pipeline.py\" line=\"64\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_item[bad0]\" file=\"tests/test_callback_pipeline.py\" line=\"71\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_item[bad1]\" file=\"tests/test_callback_pipeline.py\" line=\"71\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_item[bad2]\" file=\"tests/test_callback_pipeline.py\" line=\"71\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks0-30]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.001\"><failure message=\"AssertionError: assert '2\\n' == '30\\n'&#10;  &#10;  - 30&#10;  + 2\">runner = &lt;click.testing.CliRunner object at 0x7301a52dd6d0&gt;\ncallbacks = [&lt;function add.&lt;locals&gt;.cb at 0x7301a5124680&gt;, &lt;function mul.&lt;locals&gt;.cb at 0x7301a5124720&gt;]\nexpected = 30\n\n    @pytest.mark.parametrize(\n        \"callbacks, expected\",\n        [\n            ([add(1), mul(10)], 30),\n            ([mul(10), add(1)], 21),\n            ((add(1), add(2), mul(3)), 15),\n            ([add(5)], 7),\n            ([], 2),\n        ],\n    )\n    def test_pipeline_order(runner, callbacks, expected):\n        @click.command()\n        @click.option(\"--n\", type=int, callback=callbacks)\n        def cli(n):\n            click.echo(repr(n))\n    \n        result = runner.invoke(cli, [\"--n\", \"2\"])\n        assert result.exit_code == 0, result.output\n&gt;       assert result.output == f\"{expected}\\n\"\nE       AssertionError: assert '2\\n' == '30\\n'\nE         \nE         - 30\nE         + 2\n\ntests/test_callback_pipeline.py:97: AssertionError</failure></testcase><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks1-21]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.001\"><failure message=\"AssertionError: assert '2\\n' == '21\\n'&#10;  &#10;  - 21&#10;  ?  -&#10;  + 2\">runner = &lt;click.testing.CliRunner object at 0x7301a52de390&gt;\ncallbacks = [&lt;function mul.&lt;locals&gt;.cb at 0x7301a51247c0&gt;, &lt;function add.&lt;locals&gt;.cb at 0x7301a5124860&gt;]\nexpected = 21\n\n    @pytest.mark.parametrize(\n        \"callbacks, expected\",\n        [\n            ([add(1), mul(10)], 30),\n            ([mul(10), add(1)], 21),\n            ((add(1), add(2), mul(3)), 15),\n            ([add(5)], 7),\n            ([], 2),\n        ],\n    )\n    def test_pipeline_order(runner, callbacks, expected):\n        @click.command()\n        @click.option(\"--n\", type=int, callback=callbacks)\n        def cli(n):\n            click.echo(repr(n))\n    \n        result = runner.invoke(cli, [\"--n\", \"2\"])\n        assert result.exit_code == 0, result.output\n&gt;       assert result.output == f\"{expected}\\n\"\nE       AssertionError: assert '2\\n' == '21\\n'\nE         \nE         - 21\nE         ?  -\nE         + 2\n\ntests/test_callback_pipeline.py:97: AssertionError</failure></testcase><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks2-15]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.001\"><failure message=\"AssertionError: assert '2\\n' == '15\\n'&#10;  &#10;  - 15&#10;  + 2\">runner = &lt;click.testing.CliRunner object at 0x7301a54bcb90&gt;\ncallbacks = (&lt;function add.&lt;locals&gt;.cb at 0x7301a5124900&gt;, &lt;function add.&lt;locals&gt;.cb at 0x7301a51249a0&gt;, &lt;function mul.&lt;locals&gt;.cb at 0x7301a5124a40&gt;)\nexpected = 15\n\n    @pytest.mark.parametrize(\n        \"callbacks, expected\",\n        [\n            ([add(1), mul(10)], 30),\n            ([mul(10), add(1)], 21),\n            ((add(1), add(2), mul(3)), 15),\n            ([add(5)], 7),\n            ([], 2),\n        ],\n    )\n    def test_pipeline_order(runner, callbacks, expected):\n        @click.command()\n        @click.option(\"--n\", type=int, callback=callbacks)\n        def cli(n):\n            click.echo(repr(n))\n    \n        result = runner.invoke(cli, [\"--n\", \"2\"])\n        assert result.exit_code == 0, result.output\n&gt;       assert result.output == f\"{expected}\\n\"\nE       AssertionError: assert '2\\n' == '15\\n'\nE         \nE         - 15\nE         + 2\n\ntests/test_callback_pipeline.py:97: AssertionError</failure></testcase><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks3-7]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.001\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks4-2]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.001\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_each_receives_previous_and_ctx_param\" file=\"tests/test_callback_pipeline.py\" line=\"99\" time=\"0.001\"><failure message=\"AssertionError: assert '2\\n' == 'ABC\\n'&#10;  &#10;  - ABC&#10;  + 2\">runner = &lt;click.testing.CliRunner object at 0x7301a52b44d0&gt;\n\n    def test_each_receives_previous_and_ctx_param(runner):\n        log = []\n        seen = []\n    \n        def check(ctx, param, value):\n            seen.append((ctx.info_name, param.name, ctx.params.get(\"first\")))\n            return value\n    \n        @click.command()\n        @click.option(\"--first\", default=\"F\")\n        @click.option(\n            \"--path\",\n            callback=[record(log, \"a\"), lambda c, p, v: v.upper(), record(log, \"b\"), check],\n        )\n        def cli(first, path):\n            click.echo(path)\n    \n        result = runner.invoke(cli, [\"--first\", \"F\", \"--path\", \"abc\"], prog_name=\"tool\")\n&gt;       assert result.output == \"ABC\\n\"\nE       AssertionError: assert '2\\n' == 'ABC\\n'\nE         \nE         - ABC\nE         + 2\n\ntests/test_callback_pipeline.py:118: AssertionError</failure></testcase><testcase classname=\"tests.test_callback_pipeline\" name=\"test_error_stops_pipeline\" file=\"tests/test_callback_pipeline.py\" line=\"122\" time=\"0.003\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_default_and_envvar_sources\" file=\"tests/test_callback_pipeline.py\" line=\"140\" time=\"0.002\"><failure message=\"AssertionError: assert '2\\n' == '10\\n'&#10;  &#10;  - 10&#10;  + 2\">runner = &lt;click.testing.CliRunner object at 0x7301a52dfb10&gt;\n\n    def test_default_and_envvar_sources(runner):\n        @click.command()\n        @click.option(\"--n\", type=int, default=4, envvar=\"PIPE_N\", callback=[add(1), mul(2)])\n        def cli(n):\n            click.echo(repr(n))\n    \n&gt;       assert runner.invoke(cli, []).output == \"10\\n\"\nE       AssertionError: assert '2\\n' == '10\\n'\nE         \nE         - 10\nE         + 2\n\ntests/test_callback_pipeline.py:147: AssertionError</failure></testcase><testcase classname=\"tests.test_callback_pipeline\" name=\"test_missing_value_first_gets_none\" file=\"tests/test_callback_pipeline.py\" line=\"151\" time=\"0.001\"><failure message=\"AssertionError: assert '2\\n' == 'anon\\n'&#10;  &#10;  - anon&#10;  + 2\">runner = &lt;click.testing.CliRunner object at 0x7301a52dd6d0&gt;\n\n    def test_missing_value_first_gets_none(runner):\n        log = []\n    \n        @click.command()\n        @click.option(\"--name\", callback=[record(log, \"a\"), lambda c, p, v: v or \"anon\"])\n        def cli(name):\n            click.echo(name)\n    \n&gt;       assert runner.invoke(cli, []).output == \"anon\\n\"\nE       AssertionError: assert '2\\n' == 'anon\\n'\nE         \nE         - anon\nE         + 2\n\ntests/test_callback_pipeline.py:160: AssertionError</failure></testcase><testcase classname=\"tests.test_callback_pipeline\" name=\"test_bool_flag_not_given\" file=\"tests/test_callback_pipeline.py\" line=\"163\" time=\"0.001\"><failure message=\"AssertionError: assert '2\\n' == 'True\\n'&#10;  &#10;  - True&#10;  + 2\">runner = &lt;click.testing.CliRunner object at 0x7301a5103650&gt;\n\n    def test_bool_flag_not_given(runner):\n        log = []\n    \n        @click.command()\n        @click.option(\"--flag\", is_flag=True, callback=[record(log, \"a\"), lambda c, p, v: not v])\n        def cli(flag):\n            click.echo(repr(flag))\n    \n&gt;       assert runner.invoke(cli, []).output == \"True\\n\"\nE       AssertionError: assert '2\\n' == 'True\\n'\nE         \nE         - True\nE         + 2\n\ntests/test_callback_pipeline.py:172: AssertionError</failure></testcase><testcase classname=\"tests.test_callback_pipeline\" name=\"test_argument_pipeline\" file=\"tests/test_callback_pipeline.py\" line=\"176\" time=\"0.001\"><failure message=\"AssertionError: assert '2\\n' == 'c-b-a\\n'&#10;  &#10;  - c-b-a&#10;  + 2\">runner = &lt;click.testing.CliRunner object at 0x7301a5580850&gt;\n\n    def test_argument_pipeline(runner):\n        @click.command()\n        @click.argument(\"words\", nargs=-1, callback=[lambda c, p, v: v[::-1], lambda c, p, v: \"-\".join(v)])\n        def cli(words):\n            click.echo(words)\n    \n&gt;       assert runner.invoke(cli, [\"a\", \"b\", \"c\"]).output == \"c-b-a\\n\"\nE       AssertionError: assert '2\\n' == 'c-b-a\\n'\nE         \nE         - c-b-a\nE         + 2\n\ntests/test_callback_pipeline.py:183: AssertionError</failure></testcase><testcase classname=\"tests.test_callback_pipeline\" name=\"test_single_callback_unchanged\" file=\"tests/test_callback_pipeline.py\" line=\"185\" time=\"0.001\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_callable_directly\" file=\"tests/test_callback_pipeline.py\" line=\"199\" time=\"0.001\"><failure message=\"assert 2 == 10&#10; +  where 2 = &lt;function _chain_callbacks.&lt;locals&gt;.pipeline at 0x7301a5126ca0&gt;(&lt;click.core.Context object at 0x7301a55d3c90&gt;, &lt;Option n&gt;, 1)&#10; +    where &lt;function _chain_callbacks.&lt;locals&gt;.pipeline at 0x7301a5126ca0&gt; = &lt;Option n&gt;.callback\">def test_pipeline_callable_directly():\n        f, g = add(1), mul(5)\n        opt = click.Option([\"--n\"], callback=[f, g])\n        ctx = click.Context(click.Command(\"c\", params=[opt]))\n&gt;       assert opt.callback(ctx, opt, 1) == 10\nE       assert 2 == 10\nE        +  where 2 = &lt;function _chain_callbacks.&lt;locals&gt;.pipeline at 0x7301a5126ca0&gt;(&lt;click.core.Context object at 0x7301a55d3c90&gt;, &lt;Option n&gt;, 1)\nE        +    where &lt;function _chain_callbacks.&lt;locals&gt;.pipeline at 0x7301a5126ca0&gt; = &lt;Option n&gt;.callback\n\ntests/test_callback_pipeline.py:204: AssertionError</failure></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_callbacks_attribute_variants",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_sequence_copied",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_callback[upper]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_callback[5]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_callback[bad2]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_item[bad0]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_item[bad1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_item[bad2]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks0-30]",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks1-21]",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks2-15]",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks3-7]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks4-2]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_each_receives_previous_and_ctx_param",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_error_stops_pipeline",
+        "status": "passed",
+        "duration_s": 0.003
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_default_and_envvar_sources",
+        "status": "failed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_missing_value_first_gets_none",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_bool_flag_not_given",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_argument_pipeline",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_single_callback_unchanged",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_callable_directly",
+        "status": "failed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 12,
+      "failed": 9,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

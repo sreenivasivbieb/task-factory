@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click/harbor/click-cf19179-mutually-exclusive-option-groups-003"
+    },
+    "trial_name": "click-cf19179-mutually-exclusive__poCT2Q9",
+    "trials_dir": "submission/click/harbor-check/oracle/click-cf19179-mutually-exclusive-option-groups-003/2026-12-01__20-28-08",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a8b6696d-b99e-45cc-9b9a-a3c815f5ac09"
+}

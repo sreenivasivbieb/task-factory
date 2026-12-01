@@ -1,0 +1,78 @@
+schema_version = "1.4"
+base_commit = "d40c329910436e528d3c26cb1b9179e05abebf05"
+
+[metadata]
+task_id = "zod-d40c329-zodarray-unique-reject-duplicate-006"
+display_title = "`ZodArray.unique()`: reject duplicate array elements"
+category = "feature"
+tags = ["validation rule", "edge-case handling", "api design"]
+language = "node"
+repository = "zod"
+repository_url = "https://github.com/colinhacks/zod"
+base_commit = "d40c329910436e528d3c26cb1b9179e05abebf05"
+base_commit_hash = "d40c329910436e528d3c26cb1b9179e05abebf05"
+license = "MIT"
+license_file = "LICENSE"
+generated_by = "task-factory"
+author = "Claude Code agent (claude-opus-5-5) via task-factory MCP tools"
+model = "claude-opus-5-5"
+test_framework = "vitest"
+fail_to_pass = [
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::adjacent duplicates at the end of the array",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::adjacent duplicates at the end of the array[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::adjacent duplicates at the end of the array[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::by is typed with the element output type",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::by is typed with the element output type[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::by is typed with the element output type[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::by selects the comparison key from parsed items",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::by selects the comparison key from parsed items[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::by selects the comparison key from parsed items[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::compares transformed element values",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::compares transformed element values[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::compares transformed element values[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::exported params type",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::exported params type[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::exported params type[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::nested path is prefixed with the array location",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::nested path is prefixed with the array location[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::nested path is prefixed with the array location[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::passes distinct items and returns them unchanged",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::passes distinct items and returns them unchanged[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::passes distinct items and returns them unchanged[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::rejects a non-function by eagerly",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::rejects a non-function by eagerly[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::rejects a non-function by eagerly[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::reportInput exposes the repeated element",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::reportInput exposes the repeated element[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::reportInput exposes the repeated element[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::reports every repeated occurrence with its index and the first index",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::reports every repeated occurrence with its index and the first index[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::reports every repeated occurrence with its index and the first index[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::returns a new schema and chains with other checks",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::returns a new schema and chains with other checks[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::returns a new schema and chains with other checks[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::string params sets the message",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::string params sets the message[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::string params sets the message[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::uses SameValueZero semantics",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::uses SameValueZero semantics[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::uses SameValueZero semantics[3]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::works when detached",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::works when detached[2]",
+  "packages/zod/src/v4/classic/tests/array-unique.test.ts::works when detached[3]",
+]
+pass_to_pass_count = 8472
+manual_edit = false
+
+[verifier]
+timeout_sec = 2700.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

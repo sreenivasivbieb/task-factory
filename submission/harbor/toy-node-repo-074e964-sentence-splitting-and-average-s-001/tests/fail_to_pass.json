@@ -1,7 +1,0 @@
-[
-  "test/readability.test.js::average sentence length",
-  "test/readability.test.js::exported from the package entry point",
-  "test/readability.test.js::numbers and domains stay whole",
-  "test/readability.test.js::pieces without letters or digits are not sentences",
-  "test/readability.test.js::sentence ends"
-]

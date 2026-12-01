@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/jsoncpp/harbor/jsoncpp-93acc7b-json-flatten-unflatten-nested-va-003"
+    },
+    "trial_name": "jsoncpp-93acc7b-json-flatten-unf__z5jz9W5",
+    "trials_dir": "submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-flatten-unflatten-nested-va-003/2026-11-30__06-51-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1148cced-38b0-4c9b-b76e-819ae6fc50d4"
+}

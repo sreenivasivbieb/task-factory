@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/jsoncpp/harbor/jsoncpp-93acc7b-json-applymergepatch-createmerge-002"
+    },
+    "trial_name": "jsoncpp-93acc7b-json-applymergep__dAHbQhf",
+    "trials_dir": "submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-applymergepatch-createmerge-002/2026-11-30__06-47-34",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0414880a-c82e-4185-bc50-52ebf836c53d"
+}

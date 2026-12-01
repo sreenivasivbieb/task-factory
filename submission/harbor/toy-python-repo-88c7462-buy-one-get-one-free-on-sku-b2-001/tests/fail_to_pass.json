@@ -1,8 +1,0 @@
-[
-  "tests/test_bogo.py::test_bogo_in_receipt",
-  "tests/test_bogo.py::test_bogo_in_subtotal_and_total",
-  "tests/test_bogo.py::test_bogo_line_total_even_quantity",
-  "tests/test_bogo.py::test_bogo_line_total_odd_quantity",
-  "tests/test_bogo.py::test_bogo_only_applies_to_listed_skus",
-  "tests/test_bogo.py::test_line_total_without_sku_is_unchanged"
-]

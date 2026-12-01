@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "submission/click/harbor-check/oracle/click-cf19179-group-options-into-named-section-004",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/click/harbor/click-cf19179-group-options-into-named-section-004"
+        }
+    ]
+}

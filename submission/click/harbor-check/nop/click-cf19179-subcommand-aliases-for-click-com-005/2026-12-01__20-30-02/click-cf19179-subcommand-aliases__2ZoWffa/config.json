@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/click/harbor/click-cf19179-subcommand-aliases-for-click-com-005"
+    },
+    "trial_name": "click-cf19179-subcommand-aliases__2ZoWffa",
+    "trials_dir": "submission/click/harbor-check/nop/click-cf19179-subcommand-aliases-for-click-com-005/2026-12-01__20-30-02",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ae74f3fc-465c-4966-8919-4f7b64e2109e"
+}

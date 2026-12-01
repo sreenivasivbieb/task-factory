@@ -1,7 +1,0 @@
-[
-  "test/template_filters.test.js::filters chain left to right and stringify values",
-  "test/template_filters.test.js::missing values still throw with filters",
-  "test/template_filters.test.js::placeholders ignore filters",
-  "test/template_filters.test.js::single filters",
-  "test/template_filters.test.js::unknown filters throw, including object properties"
-]

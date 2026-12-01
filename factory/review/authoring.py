@@ -18,7 +18,8 @@ from pathlib import Path
 
 from ..config import FactoryConfig
 from ..errors import ConfigError
-from ..models import EnvConfig, GeneratedBy, RepairAttempt, RepoSpec, TaskDraft, ValidationReport
+from ..models import (EnvConfig, GeneratedBy, RepairAttempt, RepoSpec, TaskDraft, ValidationReport,
+                      resolve_generated_model)
 from ..packaging.verify import package_repo, read_package
 from ..packaging.writer import write_package
 from ..sandbox.base import SandboxFactory
@@ -122,9 +123,9 @@ def add_task(draft_dir: Path, spec: RepoSpec, env: EnvConfig, factory: SandboxFa
     if meta.get("kind") == "bugfix":
         raise ConfigError("bug fixes are out of scope (organizer rule): a task is a feature or a behaviour "
                           "change; set kind to feature or behavior_change")
-    # A draft written by a model (task.json "model", e.g. from /generate-task) keeps that model as its
-    # author, so AI-made tasks are never reported as human-authored.
-    model = meta.get("model") or "human"
+    # A draft written by a model (task.json "model", e.g. from /generate-task or MCP) keeps that
+    # model as its author, so AI-made tasks are never reported as human-authored.
+    model = resolve_generated_model(meta.get("model"), author or meta.get("author"))
     request = meta.get("request")
     draft.generated_by = GeneratedBy(
         model=model, author=author or meta.get("author") or store.reviewer, session_id=meta.get("session_id"),

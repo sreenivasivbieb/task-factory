@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "submission/click/harbor-check/oracle/click-cf19179-parameter-callback-pipelines-001",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/click/harbor/click-cf19179-parameter-callback-pipelines-001"
+        }
+    ]
+}

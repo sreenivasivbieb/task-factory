@@ -1,0 +1,172 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_command_aliases.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_command_aliases.py"
+    ],
+    "exit_code": 0,
+    "stdout": ".......................                                                  [100%]\n23 passed in 0.05s\n",
+    "stderr": "",
+    "duration_s": 0.644,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"23\" time=\"0.052\" timestamp=\"2026-12-01T19:43:34.320664+00:00\" hostname=\"f387e3baeca7\"><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_default_is_empty_list\" file=\"tests/test_command_aliases.py\" line=\"25\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_order_kept_and_deduplicated\" file=\"tests/test_command_aliases.py\" line=\"31\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_string_rejected\" file=\"tests/test_command_aliases.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_invalid_items_rejected[bad0]\" file=\"tests/test_command_aliases.py\" line=\"43\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_invalid_items_rejected[bad1]\" file=\"tests/test_command_aliases.py\" line=\"43\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_invalid_items_rejected[bad2]\" file=\"tests/test_command_aliases.py\" line=\"43\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_invoke_via_alias_uses_registered_name[rm]\" file=\"tests/test_command_aliases.py\" line=\"49\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_invoke_via_alias_uses_registered_name[delete]\" file=\"tests/test_command_aliases.py\" line=\"49\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_invoke_via_registered_name\" file=\"tests/test_command_aliases.py\" line=\"57\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_unknown_name_still_fails\" file=\"tests/test_command_aliases.py\" line=\"63\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_get_command_and_resolve_alias\" file=\"tests/test_command_aliases.py\" line=\"69\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_list_commands_excludes_aliases\" file=\"tests/test_command_aliases.py\" line=\"83\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_registered_under_custom_name\" file=\"tests/test_command_aliases.py\" line=\"88\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_help_lists_aliases\" file=\"tests/test_command_aliases.py\" line=\"104\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_hidden_command_alias_hidden\" file=\"tests/test_command_aliases.py\" line=\"116\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_completion_offers_aliases\" file=\"tests/test_command_aliases.py\" line=\"133\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_conflicts_with_existing_command\" file=\"tests/test_command_aliases.py\" line=\"145\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_conflicts_with_existing_alias\" file=\"tests/test_command_aliases.py\" line=\"160\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_name_conflicts_with_existing_alias\" file=\"tests/test_command_aliases.py\" line=\"171\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_replacing_same_name_is_allowed\" file=\"tests/test_command_aliases.py\" line=\"182\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_in_chain_group\" file=\"tests/test_command_aliases.py\" line=\"194\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_nested_group_alias\" file=\"tests/test_command_aliases.py\" line=\"214\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_with_token_normalize_func\" file=\"tests/test_command_aliases.py\" line=\"232\" time=\"0.001\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_default_is_empty_list",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_order_kept_and_deduplicated",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_string_rejected",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad0]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad2]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_invoke_via_alias_uses_registered_name[rm]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_invoke_via_alias_uses_registered_name[delete]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_invoke_via_registered_name",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_unknown_name_still_fails",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_get_command_and_resolve_alias",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_list_commands_excludes_aliases",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_registered_under_custom_name",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_help_lists_aliases",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_hidden_command_alias_hidden",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_completion_offers_aliases",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_conflicts_with_existing_command",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_conflicts_with_existing_alias",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_name_conflicts_with_existing_alias",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_replacing_same_name_is_allowed",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_in_chain_group",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_nested_group_alias",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_with_token_normalize_func",
+        "status": "passed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 0,
+    "timed_out": false,
+    "error": null
+  }
+}

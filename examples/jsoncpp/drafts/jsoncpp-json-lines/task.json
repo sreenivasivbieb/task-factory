@@ -1,0 +1,26 @@
+{
+  "title": "Json::parseJsonLines / writeJsonLines: JSON Lines (NDJSON) support",
+  "kind": "feature",
+  "tags": [
+    "new endpoint or command",
+    "error handling",
+    "validation rule"
+  ],
+  "author": "Claude Code agent (claude-opus-5-5) via task-factory MCP tools",
+  "_allowed_tags": [
+    "validation rule",
+    "new endpoint or command",
+    "data transformation",
+    "edge-case handling",
+    "error handling",
+    "performance or caching",
+    "config or flag",
+    "cross-feature interaction",
+    "refactor with behaviour kept",
+    "security",
+    "scalability",
+    "api design"
+  ],
+  "model": "claude-opus-5-5",
+  "request": "Operator asked the agent to produce 5 new-feature tasks for open-source-parsers/jsoncpp via the task-factory MCP tools. Feature designed by the model; requirements, reference solution and hidden tests written by the model; validity decided by the factory's executed gates."
+}

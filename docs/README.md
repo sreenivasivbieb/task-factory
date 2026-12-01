@@ -2,6 +2,9 @@
 
 ## Start here
 
+- **Hackathon judges:** [the submission (pallets/click)](../submission/README.md) ·
+  [Track 1 guide](hackathon.md) · [technical explanation](../submission/click/TECHNICAL_EXPLANATION.md).
+  Run it with `bash scripts/track1.sh click`.
 - [Getting started](getting-started.md) — install, make your first task, run an agent
 - [Concepts](concepts.md) — the vocabulary used everywhere else
 

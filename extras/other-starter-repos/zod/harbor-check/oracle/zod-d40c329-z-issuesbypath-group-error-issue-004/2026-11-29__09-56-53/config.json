@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-29__09-56-53",
+    "jobs_dir": "submission/zod/harbor-check/oracle/zod-d40c329-z-issuesbypath-group-error-issue-004",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/zod/harbor/zod-d40c329-z-issuesbypath-group-error-issue-004"
+        }
+    ]
+}

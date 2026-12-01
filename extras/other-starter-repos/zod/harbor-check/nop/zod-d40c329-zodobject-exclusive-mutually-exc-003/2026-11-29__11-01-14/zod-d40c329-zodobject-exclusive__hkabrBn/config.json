@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/zod/harbor/zod-d40c329-zodobject-exclusive-mutually-exc-003"
+    },
+    "trial_name": "zod-d40c329-zodobject-exclusive__hkabrBn",
+    "trials_dir": "submission/zod/harbor-check/nop/zod-d40c329-zodobject-exclusive-mutually-exc-003/2026-11-29__11-01-14",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "38e7306c-ce86-4363-8e13-8df9df83146d"
+}

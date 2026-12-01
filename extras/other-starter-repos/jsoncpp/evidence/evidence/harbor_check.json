@@ -1,0 +1,117 @@
+{
+  "harbor_version": "0.25.0",
+  "tasks": 5,
+  "passed": 5,
+  "rows": [
+    {
+      "task_id": "jsoncpp-93acc7b-json-applymergepatch-createmerge-002",
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 45.5,
+        "logs": "submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-applymergepatch-createmerge-002",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-applymergepatch-createmerge-002 -a nop -k 1 -o submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-applymergepatch-createmerge-002 --no-delete -y"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 54.8,
+        "logs": "submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-applymergepatch-createmerge-002",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-applymergepatch-createmerge-002 -a oracle -k 1 -o submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-applymergepatch-createmerge-002 --no-delete -y"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "jsoncpp-93acc7b-json-computestats-structural-sta-004",
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 46.0,
+        "logs": "submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-computestats-structural-sta-004",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-computestats-structural-sta-004 -a nop -k 1 -o submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-computestats-structural-sta-004 --no-delete -y"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 52.6,
+        "logs": "submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-computestats-structural-sta-004",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-computestats-structural-sta-004 -a oracle -k 1 -o submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-computestats-structural-sta-004 --no-delete -y"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "jsoncpp-93acc7b-json-flatten-unflatten-nested-va-003",
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 37.3,
+        "logs": "submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-flatten-unflatten-nested-va-003",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-flatten-unflatten-nested-va-003 -a nop -k 1 -o submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-flatten-unflatten-nested-va-003 --no-delete -y"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 61.7,
+        "logs": "submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-flatten-unflatten-nested-va-003",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-flatten-unflatten-nested-va-003 -a oracle -k 1 -o submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-flatten-unflatten-nested-va-003 --no-delete -y"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "jsoncpp-93acc7b-json-parsejsonlines-writejsonlin-005",
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 46.3,
+        "logs": "submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-parsejsonlines-writejsonlin-005",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-parsejsonlines-writejsonlin-005 -a nop -k 1 -o submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-parsejsonlines-writejsonlin-005 --no-delete -y"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 58.7,
+        "logs": "submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-parsejsonlines-writejsonlin-005",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-parsejsonlines-writejsonlin-005 -a oracle -k 1 -o submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-parsejsonlines-writejsonlin-005 --no-delete -y"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001",
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 44.1,
+        "logs": "submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001 -a nop -k 1 -o submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001 --no-delete -y"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 57.0,
+        "logs": "submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/jsoncpp/harbor/jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001 -a oracle -k 1 -o submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001 --no-delete -y"
+      },
+      "ok": true
+    }
+  ]
+}

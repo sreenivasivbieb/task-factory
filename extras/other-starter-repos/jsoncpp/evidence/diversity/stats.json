@@ -1,0 +1,55 @@
+{
+  "tasks": 5,
+  "repos": {
+    "jsoncpp": 5
+  },
+  "languages": {
+    "cpp": 5
+  },
+  "kinds": {
+    "feature": 5
+  },
+  "tiers": {
+    "L": 5
+  },
+  "authors": {
+    "model": 5
+  },
+  "tags": {
+    "error handling": 3,
+    "edge-case handling": 3,
+    "data transformation": 2,
+    "api design": 2,
+    "new endpoint or command": 2,
+    "cross-feature interaction": 1,
+    "performance or caching": 1,
+    "validation rule": 1
+  },
+  "files_touched": {
+    "min": 2,
+    "median": 2,
+    "max": 2
+  },
+  "multi_file_tasks": 5,
+  "lines_changed": {
+    "min": 84,
+    "median": 112,
+    "max": 188
+  },
+  "fail_to_pass_tests": {
+    "min": 18,
+    "median": 20,
+    "max": 22
+  },
+  "instruction_words": {
+    "min": 489,
+    "median": 505,
+    "max": 751
+  },
+  "instruction_similarity": {
+    "mean": 0.248,
+    "max": 0.317,
+    "near_duplicates": [],
+    "threshold": 0.6
+  }
+}

@@ -1,13 +1,14 @@
-# The whole Track 1 pipeline in one file:
+# Smoke test of the whole pipeline on two small bundled toy repositories (no network needed):
 #
-#   uv run factory pipeline configs/hackathon.toml
+#   uv run factory pipeline configs/hackathon.toml          # add --backend local to run without Docker
 #
 # Generate -> Validate (gates G0-G7 + self-test) -> publish -> oracle/noop sanity -> benchmark -> REPORT.md
-# Results: submission/REPORT.md, submission/tasks/, submission/evidence/, submission/benchmark/
+# Results: workdir/toy-smoke/REPORT.md, tasks/, evidence/, benchmark/
+# The hackathon submission itself is pallets/click: bash scripts/track1.sh click (configs/pipeline-click.toml).
 # A rerun skips finished work; --force redoes it, --only/--skip pick steps.
 
 [pipeline]
-out = "submission"
+out = "workdir/toy-smoke"
 root = "workdir/pipeline"
 config = "configs/factory.strict.toml"
 harbor = true

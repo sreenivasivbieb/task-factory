@@ -4,103 +4,37 @@
   "passed": 5,
   "rows": [
     {
-      "task_id": "click-cf19179-default-factory-for-options-and-004",
+      "task_id": "click-cf19179-default-factory-for-options-and-002",
       "nop": {
         "reward": 0.0,
         "expected": 0.0,
         "ok": true,
         "exit_code": 0,
-        "seconds": 43.0,
-        "logs": "submission/click/harbor-check/nop/click-cf19179-default-factory-for-options-and-004",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-default-factory-for-options-and-004 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-default-factory-for-options-and-004 --no-delete -y"
+        "seconds": 36.4,
+        "logs": "submission/click/harbor-check/nop/click-cf19179-default-factory-for-options-and-002",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-default-factory-for-options-and-002 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-default-factory-for-options-and-002 --no-delete -y"
       },
       "oracle": {
         "reward": 1.0,
         "expected": 1.0,
         "ok": true,
         "exit_code": 0,
-        "seconds": 44.5,
-        "logs": "submission/click/harbor-check/oracle/click-cf19179-default-factory-for-options-and-004",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-default-factory-for-options-and-004 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-default-factory-for-options-and-004 --no-delete -y"
+        "seconds": 39.8,
+        "logs": "submission/click/harbor-check/oracle/click-cf19179-default-factory-for-options-and-002",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-default-factory-for-options-and-002 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-default-factory-for-options-and-002 --no-delete -y"
       },
       "ok": true
     },
     {
-      "task_id": "click-cf19179-group-options-into-named-section-003",
+      "task_id": "click-cf19179-group-options-into-named-section-004",
       "nop": {
         "reward": 0.0,
         "expected": 0.0,
         "ok": true,
         "exit_code": 0,
-        "seconds": 41.6,
-        "logs": "submission/click/harbor-check/nop/click-cf19179-group-options-into-named-section-003",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-group-options-into-named-section-003 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-group-options-into-named-section-003 --no-delete -y"
-      },
-      "oracle": {
-        "reward": 1.0,
-        "expected": 1.0,
-        "ok": true,
-        "exit_code": 0,
-        "seconds": 37.0,
-        "logs": "submission/click/harbor-check/oracle/click-cf19179-group-options-into-named-section-003",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-group-options-into-named-section-003 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-group-options-into-named-section-003 --no-delete -y"
-      },
-      "ok": true
-    },
-    {
-      "task_id": "click-cf19179-mutually-exclusive-option-groups-002",
-      "nop": {
-        "reward": 0.0,
-        "expected": 0.0,
-        "ok": true,
-        "exit_code": 0,
-        "seconds": 51.1,
-        "logs": "submission/click/harbor-check/nop/click-cf19179-mutually-exclusive-option-groups-002",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-mutually-exclusive-option-groups-002 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-mutually-exclusive-option-groups-002 --no-delete -y"
-      },
-      "oracle": {
-        "reward": 1.0,
-        "expected": 1.0,
-        "ok": true,
-        "exit_code": 0,
-        "seconds": 52.0,
-        "logs": "submission/click/harbor-check/oracle/click-cf19179-mutually-exclusive-option-groups-002",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-mutually-exclusive-option-groups-002 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-mutually-exclusive-option-groups-002 --no-delete -y"
-      },
-      "ok": true
-    },
-    {
-      "task_id": "click-cf19179-parameter-callback-pipelines-004",
-      "nop": {
-        "reward": 0.0,
-        "expected": 0.0,
-        "ok": true,
-        "exit_code": 0,
-        "seconds": 50.3,
-        "logs": "submission/click/harbor-check/nop/click-cf19179-parameter-callback-pipelines-004",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-parameter-callback-pipelines-004 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-parameter-callback-pipelines-004 --no-delete -y"
-      },
-      "oracle": {
-        "reward": 1.0,
-        "expected": 1.0,
-        "ok": true,
-        "exit_code": 0,
-        "seconds": 53.0,
-        "logs": "submission/click/harbor-check/oracle/click-cf19179-parameter-callback-pipelines-004",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-parameter-callback-pipelines-004 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-parameter-callback-pipelines-004 --no-delete -y"
-      },
-      "ok": true
-    },
-    {
-      "task_id": "click-cf19179-subcommand-aliases-for-click-com-001",
-      "nop": {
-        "reward": 0.0,
-        "expected": 0.0,
-        "ok": true,
-        "exit_code": 0,
-        "seconds": 43.6,
-        "logs": "submission/click/harbor-check/nop/click-cf19179-subcommand-aliases-for-click-com-001",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-subcommand-aliases-for-click-com-001 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-subcommand-aliases-for-click-com-001 --no-delete -y"
+        "seconds": 37.2,
+        "logs": "submission/click/harbor-check/nop/click-cf19179-group-options-into-named-section-004",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-group-options-into-named-section-004 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-group-options-into-named-section-004 --no-delete -y"
       },
       "oracle": {
         "reward": 1.0,
@@ -108,8 +42,74 @@
         "ok": true,
         "exit_code": 0,
         "seconds": 43.4,
-        "logs": "submission/click/harbor-check/oracle/click-cf19179-subcommand-aliases-for-click-com-001",
-        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-subcommand-aliases-for-click-com-001 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-subcommand-aliases-for-click-com-001 --no-delete -y"
+        "logs": "submission/click/harbor-check/oracle/click-cf19179-group-options-into-named-section-004",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-group-options-into-named-section-004 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-group-options-into-named-section-004 --no-delete -y"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "click-cf19179-mutually-exclusive-option-groups-003",
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 37.5,
+        "logs": "submission/click/harbor-check/nop/click-cf19179-mutually-exclusive-option-groups-003",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-mutually-exclusive-option-groups-003 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-mutually-exclusive-option-groups-003 --no-delete -y"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 42.4,
+        "logs": "submission/click/harbor-check/oracle/click-cf19179-mutually-exclusive-option-groups-003",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-mutually-exclusive-option-groups-003 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-mutually-exclusive-option-groups-003 --no-delete -y"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "click-cf19179-parameter-callback-pipelines-001",
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 35.2,
+        "logs": "submission/click/harbor-check/nop/click-cf19179-parameter-callback-pipelines-001",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-parameter-callback-pipelines-001 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-parameter-callback-pipelines-001 --no-delete -y"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 36.3,
+        "logs": "submission/click/harbor-check/oracle/click-cf19179-parameter-callback-pipelines-001",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-parameter-callback-pipelines-001 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-parameter-callback-pipelines-001 --no-delete -y"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "click-cf19179-subcommand-aliases-for-click-com-005",
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 35.4,
+        "logs": "submission/click/harbor-check/nop/click-cf19179-subcommand-aliases-for-click-com-005",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-subcommand-aliases-for-click-com-005 -a nop -k 1 -o submission/click/harbor-check/nop/click-cf19179-subcommand-aliases-for-click-com-005 --no-delete -y"
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "ok": true,
+        "exit_code": 0,
+        "seconds": 34.7,
+        "logs": "submission/click/harbor-check/oracle/click-cf19179-subcommand-aliases-for-click-com-005",
+        "command": "/home/gireesh/.local/bin/harbor run -p submission/click/harbor/click-cf19179-subcommand-aliases-for-click-com-005 -a oracle -k 1 -o submission/click/harbor-check/oracle/click-cf19179-subcommand-aliases-for-click-com-005 --no-delete -y"
       },
       "ok": true
     }

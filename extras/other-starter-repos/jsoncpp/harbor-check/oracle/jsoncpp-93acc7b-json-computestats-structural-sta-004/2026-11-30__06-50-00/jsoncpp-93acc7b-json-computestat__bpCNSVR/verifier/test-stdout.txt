@@ -1,0 +1,51 @@
+[verifier] regression run (existing tests)
+Internal ctest changing into directory: /repo/build
+Test project /repo/build
+    Start 1: jsoncpp_readerwriter
+1/3 Test #1: jsoncpp_readerwriter ................   Passed    0.43 sec
+    Start 2: jsoncpp_readerwriter_json_checker
+2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    0.73 sec
+    Start 3: jsoncpp_test
+3/3 Test #3: jsoncpp_test ........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   1.16 sec
+[PASS] default_is_zero
+[PASS] scalar_roots
+[PASS] each_scalar_type_counts_once
+[PASS] mixed_array_counts
+[PASS] parsed_number_types
+[PASS] object_members_and_key_bytes
+[PASS] depth_definitions
+[PASS] depth_deep_chain
+[PASS] depth_from_object_siblings
+[PASS] empty_containers
+[PASS] string_bytes_with_embedded_nul
+[PASS] key_bytes_with_embedded_nul_and_empty
+[PASS] utf8_bytes_not_characters
+[PASS] accumulate_adds_without_reset
+[PASS] accumulate_scalar_returns_zero
+[PASS] large_document
+[PASS] compute_does_not_modify_input
+[PASS] total_and_scalars_arithmetic
+[verifier] feature run (hidden tests)
+[PASS] default_is_zero
+[PASS] scalar_roots
+[PASS] each_scalar_type_counts_once
+[PASS] mixed_array_counts
+[PASS] parsed_number_types
+[PASS] object_members_and_key_bytes
+[PASS] depth_definitions
+[PASS] depth_deep_chain
+[PASS] depth_from_object_siblings
+[PASS] empty_containers
+[PASS] string_bytes_with_embedded_nul
+[PASS] key_bytes_with_embedded_nul_and_empty
+[PASS] utf8_bytes_not_characters
+[PASS] accumulate_adds_without_reset
+[PASS] accumulate_scalar_returns_zero
+[PASS] large_document
+[PASS] compute_does_not_modify_input
+[PASS] total_and_scalars_arithmetic
+[verifier] reward 1 (all 18 feature tests passed)

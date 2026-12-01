@@ -1,0 +1,35 @@
+┏━ TASK FACTORY · Track 1 · Coding Task Factory ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ pallets/click  ·  Python · pytest  ·  commit cf19179e8e2f                                                                                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ total 7m23s ━┛
+    stage        what it does                                                             time   result                                               
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✔   pipeline     clone + pin → baseline → gates G0-G7 → self-test → publish → oracl…     1m04s   5/5 valid · self-test 8/8 · oracle 100% · noop 0%    
+✔   harbor       Harbor 0.25 matrix: nop must score 0.0, oracle 1.0                      6m19s   5/5 pass                                             
+✔   evidence     REPORT.md · validation matrix · diversity · leaderboard                    0s                                                        
+tasks 5/5 valid                                                                                                                                       
+╭────────────────────────────────────┬─────────────────┬───────┬─────────┬───────────────────────────┬────────┬────────┬───────────┬─────────────────╮
+│ task                               │ gates           │ tests │ mutants │ verdict                   │ oracle │  noop  │  Harbor   │   mini-gemini   │
+├────────────────────────────────────┼─────────────────┼───────┼─────────┼───────────────────────────┼────────┼────────┼───────────┼─────────────────┤
+│ callback-pipeline                  │ ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔ │    21 │  10/10  │ valid 1m09s               │   ✔    │   ✔    │  ✔ 0 / 1  │     ✔ 3m45s     │
+│ default-factory                    │ ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔ │    28 │  10/10  │ valid 55s                 │   ✔    │   ✔    │  ✔ 0 / 1  │     ✔ 6m10s     │
+│ mutually-exclusive-options         │ ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔ │    29 │  13/13  │ valid 42s                 │   ✔    │   ✔    │  ✔ 0 / 1  │     ✔ 2m33s     │
+│ option-help-groups                 │ ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔ │    16 │   9/9   │ valid 38s                 │   ✔    │   ✔    │  ✔ 0 / 1  │     ✔ 5m11s     │
+│ subcommand-aliases                 │ ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔ │    23 │  13/13  │ valid 47s                 │   ✔    │   ✔    │  ✔ 0 / 1  │     ✔ 5m35s     │
+╰────────────────────────────────────┴─────────────────┴───────┴─────────┴───────────────────────────┴────────┴────────┴───────────┴─────────────────╯
+gates in order: G0 baseline · G1 patch applies · G7 spec names every API · G2 tests pass with the patch · G3 fail without it · G4 no regression · G6  
+mutants caught · G5 stable ×3 · oracle must resolve, noop must not · Harbor shows nop / oracle reward (expect 0 / 1)                                  
+gate self-test 8/8 ✔  every known-bad draft rejected with its expected code: ✔ fails_with_patch  ✔ passes_without_patch  ✔ patch_apply  ✔ regression  
+✔ touches_protected  ✔ underspecified  ✔ weak_tests  ✔ good_subcommand_aliases  (cached)
+┏━ pallets/click done ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ tasks            5/5 passed all 8 gates G0-G7                  ┃
+┃ mutants          55/55 caught (mutation score 100%)            ┃
+┃ gate self-test   8/8 fixtures got the expected verdict         ┃
+┃ oracle           5/5 resolved (expect all)                     ┃
+┃ noop             5/5 unresolved (expect all)                   ┃
+┃ Harbor 0.25      5/5 pass nop 0.0 / oracle 1.0                 ┃
+┃ mini-gemini      5/5 resolved                                  ┃
+┃ time             7m23s                                         ┃
+┃ report           submission/click/REPORT.md                    ┃
+┃ dashboard        submission/click/dashboard.svg                ┃
+┃ full log         workdir/logs/track1-click-20261201-202349.log ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛

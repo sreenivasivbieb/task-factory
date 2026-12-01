@@ -1,0 +1,39 @@
+# Track 1 submission, pallets/click: the whole pipeline in one command (Linux/WSL, Docker running):
+#
+#   bash scripts/track1.sh click                  # live dashboard: pipeline + Harbor matrix + evidence
+#   uv run factory pipeline configs/pipeline-click.toml        # the same pipeline without the dashboard
+#
+# clone + pin cf19179 (click 8.5.1, full suite passes = G0) -> build the environment -> every draft in
+# examples/click/drafts through gates G0-G7 (mutation score 1.0) -> gate self-test on known-bad click
+# drafts (examples/click/selftest) -> publish native + Harbor 0.25 packages -> oracle 100 % / noop 0 %
+# -> benchmark (optional) -> REPORT.md + evidence. Harbor's own nop/oracle matrix:
+#   uv run factory harbor-check submission/click/harbor --out submission/click/harbor-check
+#
+# Resumable: finished steps are skipped (--force redoes them); --only / --skip pick steps.
+
+[pipeline]
+out = "submission/click"
+root = "workdir/pipeline-click"
+config = "configs/click-hackathon.toml"
+harbor = true
+sanity = true
+parallel_repos = false
+harness_workers = 2
+
+[[pipeline.repos]]
+name = "click"
+source = "https://github.com/pallets/click"
+commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"   # tag 8.5.1; 2434 tests pass (G0)
+drafts = ["examples/click/drafts/*"]
+selftest = "examples/click/selftest"                 # 1 good + 7 known-bad click drafts, one per reject code
+
+# AI under test. "agent:provider/model"; agents are defined in configs/click-hackathon.toml.
+# bash scripts/track1.sh click --benchmark AGENT:MODEL runs them too, after the Harbor matrix.
+[pipeline.benchmark]
+k = 1
+timeout_s = 900
+workers = 1
+agents = [
+  # "mini-gemini:gemini/gemini-3.5-flash-lite",   # needs GEMINI_API_KEY (free tier: 500 requests/day)
+  # "opencode:opencode/<model>",                   # OpenCode Zen; free models are throttled, use a Zen key
+]

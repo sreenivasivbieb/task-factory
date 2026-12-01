@@ -1,0 +1,344 @@
+[verifier] regression run (existing tests)
+[cpp_junit_runner] compile failed for tests/test_flatten.cpp:
+tests/test_flatten.cpp: In function ‘void test_flatten_nested_objects()’:
+tests/test_flatten.cpp:50:18: error: ‘flatten’ is not a member of ‘Json’
+   50 |   CHECK_EQ(Json::flatten(J(R"({"a":{"b":{"c":1},"d":"x"},"e":true})")),
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_arrays_use_indices()’:
+tests/test_flatten.cpp:55:18: error: ‘flatten’ is not a member of ‘Json’
+   55 |   CHECK_EQ(Json::flatten(J(R"({"a":{"b":[10,{"c":true}]}})")), J(R"({"a.b.0":10,"a.b.1.c":true})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:56:34: error: ‘flatten’ is not a member of ‘Json’
+   56 |   const Json::Value flat = Json::flatten(J(R"({"l":[0,1,2,3,4,5,6,7,8,9,10,11]})"));
+      |                                  ^~~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_root_array()’:
+tests/test_flatten.cpp:64:18: error: ‘flatten’ is not a member of ‘Json’
+   64 |   CHECK_EQ(Json::flatten(J(R"([1,[2,3],{"k":4}])")), J(R"({"0":1,"1.0":2,"1.1":3,"2.k":4})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_empty_containers_are_leaves()’:
+tests/test_flatten.cpp:68:18: error: ‘flatten’ is not a member of ‘Json’
+   68 |   CHECK_EQ(Json::flatten(J(R"({"a":[],"b":{},"c":{"d":[]}})")), J(R"({"a":[],"b":{},"c.d":[]})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_null_and_scalars_kept()’:
+tests/test_flatten.cpp:72:34: error: ‘flatten’ is not a member of ‘Json’
+   72 |   const Json::Value flat = Json::flatten(J(R"({"n":null,"f":1.5,"s":"","z":0,"b":false})"));
+      |                                  ^~~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_root_leaf_cases()’:
+tests/test_flatten.cpp:79:18: error: ‘flatten’ is not a member of ‘Json’
+   79 |   CHECK_EQ(Json::flatten(J("{}")), J("{}"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:80:18: error: ‘flatten’ is not a member of ‘Json’
+   80 |   CHECK_EQ(Json::flatten(J("{}")).size(), 0u);
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:81:18: error: ‘flatten’ is not a member of ‘Json’
+   81 |   CHECK_EQ(Json::flatten(Json::Value(7)), J(R"({"":7})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:82:18: error: ‘flatten’ is not a member of ‘Json’
+   82 |   CHECK_EQ(Json::flatten(Json::Value()), J(R"({"":null})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:83:18: error: ‘flatten’ is not a member of ‘Json’
+   83 |   CHECK_EQ(Json::flatten(J("[]")), J(R"({"":[]})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:84:18: error: ‘flatten’ is not a member of ‘Json’
+   84 |   CHECK_EQ(Json::flatten(Json::Value("s")), J(R"({"":"s"})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_custom_separators()’:
+tests/test_flatten.cpp:89:18: error: ‘flatten’ is not a member of ‘Json’
+   89 |   CHECK_EQ(Json::flatten(doc, "/"), J(R"({"a/b/0":1,"a/b/1/c":2})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:90:18: error: ‘flatten’ is not a member of ‘Json’
+   90 |   CHECK_EQ(Json::flatten(doc, "::"), J(R"({"a::b::0":1,"a::b::1::c":2})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:91:18: error: ‘flatten’ is not a member of ‘Json’
+   91 |   CHECK_EQ(Json::flatten(J(R"({"x.y":{"z":1}})"), "/"), J(R"({"x.y/z":1})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_empty_member_name()’:
+tests/test_flatten.cpp:95:18: error: ‘flatten’ is not a member of ‘Json’
+   95 |   CHECK_EQ(Json::flatten(J(R"({"":{"x":1},"y":{"":2}})")), J(R"({".x":1,"y.":2})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_key_with_separator_throws()’:
+tests/test_flatten.cpp:99:42: error: ‘flatten’ is not a member of ‘Json’
+   99 |   CHECK_THROWS(Json::RuntimeError, Json::flatten(J(R"({"a.b":1})")));
+      |                                          ^~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:100:42: error: ‘flatten’ is not a member of ‘Json’
+  100 |   CHECK_THROWS(Json::RuntimeError, Json::flatten(J(R"({"ok":{"deep":{"x.y":1}}})")));
+      |                                          ^~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:101:42: error: ‘flatten’ is not a member of ‘Json’
+  101 |   CHECK_THROWS(Json::RuntimeError, Json::flatten(J(R"({"a::b":1})"), "::"));
+      |                                          ^~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:102:18: error: ‘flatten’ is not a member of ‘Json’
+  102 |   CHECK_EQ(Json::flatten(J(R"({"a:b":1})"), "::"), J(R"({"a:b":1})"));
+      |                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_empty_separator_logic_error()’:
+tests/test_flatten.cpp:106:40: error: ‘flatten’ is not a member of ‘Json’
+  106 |   CHECK_THROWS(Json::LogicError, Json::flatten(J(R"({"a":1})"), ""));
+      |                                        ^~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:107:40: error: ‘flatten’ is not a member of ‘Json’
+  107 |   CHECK_THROWS(Json::LogicError, Json::flatten(J("{}"), ""));
+      |                                        ^~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:108:40: error: ‘flatten’ is not a member of ‘Json’
+  108 |   CHECK_THROWS(Json::LogicError, Json::flatten(Json::Value(1), ""));
+      |                                        ^~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp: In function ‘void test_split_flat_path()’:
+tests/test_flatten.cpp:112:18: error: ‘splitFlatPath’ is not a member of ‘Json’
+  112 |   CHECK_EQ(Json::splitFlatPath("a.b.c", "."), (std::vector<std::string>{"a", "b", "c"}));
+      |                  ^~~~~~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:113:18: error: ‘splitFlatPath’ is not a member of ‘Json’
+  113 |   CHECK_EQ(Json::splitFlatPath("a::b::", "::"), (std::vector<std::string>{"a", "b", ""}));
+      |                  ^~~~~~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:114:18: error: ‘splitFlatPath’ is not a member of ‘Json’
+  114 |   CHECK_EQ(Json::splitFlatPath("plain", "."), (std::vector<std::string>{"plain"}));
+      |                  ^~~~~~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:115:18: error: ‘splitFlatPath’ is not a member of ‘Json’
+  115 |   CHECK_EQ(Json::splitFlatPath("a..b", "."), (std::vector<std::string>{"a", "", "b"}));
+      |                  ^~~~~~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:116:18: error: ‘splitFlatPath’ is not a member of ‘Json’
+  116 |   CHECK_EQ(Json::splitFlatPath(".x", "."), (std::vector<std::string>{"", "x"}));
+      |                  ^~~~~~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:117:18: error: ‘splitFlatPath’ is not a member of ‘Json’
+  117 |   CHECK_EQ(Json::splitFlatPath("", "."), (std::vector<std::string>{""}));
+      |                  ^~~~~~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_unflatten_basic()’:
+tests/test_flatten.cpp:121:18: error: ‘unflatten’ is not a member of ‘Json’
+  121 |   CHECK_EQ(Json::unflatten(J(R"({"a.b.c":1,"a.d":"x","e":true})")), J(R"({"a":{"b":{"c":1},"d":"x"},"e":true})"));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_unflatten_numeric_segments_are_keys()’:
+tests/test_flatten.cpp:125:18: error: ‘unflatten’ is not a member of ‘Json’
+  125 |   CHECK_EQ(Json::unflatten(J(R"({"l.0":"a","l.1":"b"})")), J(R"({"l":{"0":"a","1":"b"}})"));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_unflatten_custom_separator_and_empty_segments()’:
+tests/test_flatten.cpp:129:18: error: ‘unflatten’ is not a member of ‘Json’
+  129 |   CHECK_EQ(Json::unflatten(J(R"({"a::b":1,"a::c::d":2})"), "::"), J(R"({"a":{"b":1,"c":{"d":2}}})"));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:130:18: error: ‘unflatten’ is not a member of ‘Json’
+  130 |   CHECK_EQ(Json::unflatten(J(R"({"a..b":1})")), J(R"({"a":{"":{"b":1}}})"));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:131:18: error: ‘unflatten’ is not a member of ‘Json’
+  131 |   CHECK_EQ(Json::unflatten(J(R"({"a.b":1})"), "/"), J(R"({"a.b":1})"));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_unflatten_root_key()’:
+tests/test_flatten.cpp:135:18: error: ‘unflatten’ is not a member of ‘Json’
+  135 |   CHECK_EQ(Json::unflatten(J(R"({"":5})")), Json::Value(5));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:136:18: error: ‘unflatten’ is not a member of ‘Json’
+  136 |   CHECK_EQ(Json::unflatten(J(R"({"":[1,2]})")), J("[1,2]"));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:137:42: error: ‘unflatten’ is not a member of ‘Json’
+  137 |   CHECK_THROWS(Json::RuntimeError, Json::unflatten(J(R"({"":1,"a":2})")));
+      |                                          ^~~~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:138:18: error: ‘unflatten’ is not a member of ‘Json’
+  138 |   CHECK_EQ(Json::unflatten(J("{}")), J("{}"));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_unflatten_errors()’:
+tests/test_flatten.cpp:142:40: error: ‘unflatten’ is not a member of ‘Json’
+  142 |   CHECK_THROWS(Json::LogicError, Json::unflatten(J("[1]")));
+      |                                        ^~~~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:143:40: error: ‘unflatten’ is not a member of ‘Json’
+  143 |   CHECK_THROWS(Json::LogicError, Json::unflatten(Json::Value(3)));
+      |                                        ^~~~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:144:40: error: ‘unflatten’ is not a member of ‘Json’
+  144 |   CHECK_THROWS(Json::LogicError, Json::unflatten(J(R"({"a":1})"), ""));
+      |                                        ^~~~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp: In function ‘void test_unflatten_conflicts()’:
+tests/test_flatten.cpp:148:42: error: ‘unflatten’ is not a member of ‘Json’
+  148 |   CHECK_THROWS(Json::RuntimeError, Json::unflatten(J(R"({"a":1,"a.b":2})")));
+      |                                          ^~~~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:149:42: error: ‘unflatten’ is not a member of ‘Json’
+  149 |   CHECK_THROWS(Json::RuntimeError, Json::unflatten(J(R"({"a":null,"a.b":2})")));
+      |                                          ^~~~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:150:42: error: ‘unflatten’ is not a member of ‘Json’
+  150 |   CHECK_THROWS(Json::RuntimeError, Json::unflatten(J(R"({"a.b":1,"a.b.c":2})")));
+      |                                          ^~~~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp:151:42: error: ‘unflatten’ is not a member of ‘Json’
+  151 |   CHECK_THROWS(Json::RuntimeError, Json::unflatten(J(R"({"a":[1],"a.b":2})")));
+      |                                          ^~~~~~~~~
+tests/test_flatten.cpp:29:14: note: in definition of macro ‘CHECK_THROWS’
+   29 |       (void)(expr);                                                            \
+      |              ^~~~
+tests/test_flatten.cpp: In function ‘void test_unflatten_extends_empty_object_leaf()’:
+tests/test_flatten.cpp:155:18: error: ‘unflatten’ is not a member of ‘Json’
+  155 |   CHECK_EQ(Json::unflatten(J(R"({"a":{},"a.b":1})")), J(R"({"a":{"b":1}})"));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_roundtrip_object_documents()’:
+tests/test_flatten.cpp:166:20: error: ‘unflatten’ is not a member of ‘Json’
+  166 |     CHECK_EQ(Json::unflatten(Json::flatten(doc)), doc);
+      |                    ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:166:36: error: ‘flatten’ is not a member of ‘Json’
+  166 |     CHECK_EQ(Json::unflatten(Json::flatten(doc)), doc);
+      |                                    ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:167:20: error: ‘unflatten’ is not a member of ‘Json’
+  167 |     CHECK_EQ(Json::unflatten(Json::flatten(doc, "/"), "/"), doc);
+      |                    ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:167:36: error: ‘flatten’ is not a member of ‘Json’
+  167 |     CHECK_EQ(Json::unflatten(Json::flatten(doc, "/"), "/"), doc);
+      |                                    ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:169:18: error: ‘unflatten’ is not a member of ‘Json’
+  169 |   CHECK_EQ(Json::unflatten(Json::flatten(Json::Value(9))), Json::Value(9));
+      |                  ^~~~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp:169:34: error: ‘flatten’ is not a member of ‘Json’
+  169 |   CHECK_EQ(Json::unflatten(Json::flatten(Json::Value(9))), Json::Value(9));
+      |                                  ^~~~~~~
+tests/test_flatten.cpp:19:12: note: in definition of macro ‘CHECK_EQ’
+   19 |     if (!((actual) == (expected)))                                             \
+      |            ^~~~~~
+tests/test_flatten.cpp: In function ‘void test_flatten_does_not_modify_input()’:
+tests/test_flatten.cpp:175:15: error: ‘flatten’ is not a member of ‘Json’
+  175 |   (void)Json::flatten(doc);
+      |               ^~~~~~~
+Internal ctest changing into directory: /repo/build
+Test project /repo/build
+    Start 1: jsoncpp_readerwriter
+1/3 Test #1: jsoncpp_readerwriter ................   Passed    0.51 sec
+    Start 2: jsoncpp_readerwriter_json_checker
+2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    0.73 sec
+    Start 3: jsoncpp_test
+3/3 Test #3: jsoncpp_test ........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   1.24 sec
+[verifier] reward 0 (an existing test failed)

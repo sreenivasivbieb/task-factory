@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/zod/harbor/zod-d40c329-zodarray-unique-reject-duplicate-001"
+    },
+    "trial_name": "zod-d40c329-zodarray-unique-reje__jBH9S3T",
+    "trials_dir": "submission/zod/harbor-check/oracle/zod-d40c329-zodarray-unique-reject-duplicate-001/2026-11-29__10-02-40",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e66d06dd-d327-4b86-ae33-ca08e097f092"
+}

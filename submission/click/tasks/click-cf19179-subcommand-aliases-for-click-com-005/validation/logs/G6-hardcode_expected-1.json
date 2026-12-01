@@ -1,0 +1,172 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_command_aliases.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_command_aliases.py"
+    ],
+    "exit_code": 1,
+    "stdout": "........F.F..FFF....F..                                                  [100%]\n=================================== FAILURES ===================================\n_______________________ test_invoke_via_registered_name ________________________\n\nrunner = <click.testing.CliRunner object at 0x759d16310f50>\n\n    def test_invoke_via_registered_name(runner):\n        result = runner.invoke(_make_cli(), [\"remove\"])\n>       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result AttributeError(\"'int' object has no attribute 'make_context'\")>.exit_code\n\ntests/test_command_aliases.py:60: AssertionError\n______________________ test_get_command_and_resolve_alias ______________________\n\n    def test_get_command_and_resolve_alias():\n        cli = _make_cli()\n        ctx = click.Context(cli)\n        assert cli.get_command(ctx, \"rm\") is cli.commands[\"remove\"]\n        assert cli.get_command(ctx, \"delete\") is cli.commands[\"remove\"]\n>       assert cli.get_command(ctx, \"remove\") is cli.commands[\"remove\"]\nE       AssertionError: assert 0 is <Command remove>\nE        +  where 0 = get_command(<click.core.Context object at 0x759d16133250>, 'remove')\nE        +    where get_command = <Group cli>.get_command\n\ntests/test_command_aliases.py:75: AssertionError\n___________________________ test_help_lists_aliases ____________________________\n\nrunner = <click.testing.CliRunner object at 0x759d162e0ad0>\n\n    def test_help_lists_aliases(runner):\n        result = runner.invoke(_make_cli(), [\"--help\"])\n>       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result AttributeError(\"'int' object has no attribute 'hidden'\")>.exit_code\n\ntests/test_command_aliases.py:107: AssertionError\n_______________________ test_hidden_command_alias_hidden _______________________\n\nrunner = <click.testing.CliRunner object at 0x759d16311450>\n\n    def test_hidden_command_alias_hidden(runner):\n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command(aliases=[\"sec\"], hidden=True)\n        def secret():\n            click.echo(\"secret\")\n    \n        result = runner.invoke(cli, [\"--help\"])\n        assert \"sec\" not in result.output\n        assert runner.invoke(cli, [\"sec\"]).output == \"secret\\n\"\n    \n        comp = ShellComplete(cli, {}, \"cli\", \"_CLI_COMPLETE\")\n>       assert [c.value for c in comp.get_completions([], \"s\")] == []\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_command_aliases.py:131: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/shell_completion.py:365: in get_completions\n    return obj.shell_complete(ctx, incomplete)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/core.py:2208: in shell_complete\n    results = [\nsrc/click/core.py:2208: in <listcomp>\n    results = [\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nctx = <click.core.Context object at 0x759d16310dd0>, incomplete = 's'\n\n    def _complete_visible_commands(\n        ctx: Context, incomplete: str\n    ) -> cabc.Iterator[tuple[str, Command]]:\n        \"\"\"List all the subcommands of a group that start with the\n        incomplete value and aren't hidden.\n    \n        :param ctx: Invocation context for the group.\n        :param incomplete: Value being completed. May be empty.\n        \"\"\"\n        multi = t.cast(Group, ctx.command)\n    \n        for name in multi.list_commands(ctx):\n            if name.startswith(incomplete):\n                command = multi.get_command(ctx, name)\n    \n>               if command is not None and not command.hidden:\n                                               ^^^^^^^^^^^^^^\nE               AttributeError: 'int' object has no attribute 'hidden'\n\nsrc/click/core.py:78: AttributeError\n________________________ test_completion_offers_aliases ________________________\n\n    def test_completion_offers_aliases():\n        cli = _make_cli()\n        comp = ShellComplete(cli, {}, \"cli\", \"_CLI_COMPLETE\")\n>       values = [c.value for c in comp.get_completions([], \"r\")]\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_command_aliases.py:137: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/shell_completion.py:365: in get_completions\n    return obj.shell_complete(ctx, incomplete)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/core.py:2208: in shell_complete\n    results = [\nsrc/click/core.py:2208: in <listcomp>\n    results = [\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nctx = <click.core.Context object at 0x759d16469650>, incomplete = 'r'\n\n    def _complete_visible_commands(\n        ctx: Context, incomplete: str\n    ) -> cabc.Iterator[tuple[str, Command]]:\n        \"\"\"List all the subcommands of a group that start with the\n        incomplete value and aren't hidden.\n    \n        :param ctx: Invocation context for the group.\n        :param incomplete: Value being completed. May be empty.\n        \"\"\"\n        multi = t.cast(Group, ctx.command)\n    \n        for name in multi.list_commands(ctx):\n            if name.startswith(incomplete):\n                command = multi.get_command(ctx, name)\n    \n>               if command is not None and not command.hidden:\n                                               ^^^^^^^^^^^^^^\nE               AttributeError: 'int' object has no attribute 'hidden'\n\nsrc/click/core.py:78: AttributeError\n__________________________ test_alias_in_chain_group ___________________________\n\nrunner = <click.testing.CliRunner object at 0x759d162c8650>\n\n    def test_alias_in_chain_group(runner):\n        @click.group(chain=True)\n        @click.pass_context\n        def cli(ctx):\n            pass\n    \n        @cli.command(aliases=[\"a\"])\n        @click.pass_context\n        def alpha(ctx):\n            click.echo(f\"alpha:{ctx.info_name}\")\n    \n        @cli.command(aliases=[\"b\"])\n        def beta():\n            click.echo(\"beta\")\n    \n        result = runner.invoke(cli, [\"a\", \"b\", \"alpha\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: \nE       assert 1 == 0\nE        +  where 1 = <Result AttributeError(\"'int' object has no attribute 'make_context'\")>.exit_code\n\ntests/test_command_aliases.py:211: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_command_aliases.py::test_invoke_via_registered_name - assert 1 == 0\n +  where 1 = <Result AttributeError(\"'int' object has no attribute 'make_context'\")>.exit_code\nFAILED tests/test_command_aliases.py::test_get_command_and_resolve_alias - AssertionError: assert 0 is <Command remove>\n +  where 0 = get_command(<click.core.Context object at 0x759d16133250>, 'remove')\n +    where get_command = <Group cli>.get_command\nFAILED tests/test_command_aliases.py::test_help_lists_aliases - assert 1 == 0\n +  where 1 = <Result AttributeError(\"'int' object has no attribute 'hidden'\")>.exit_code\nFAILED tests/test_command_aliases.py::test_hidden_command_alias_hidden - AttributeError: 'int' object has no attribute 'hidden'\nFAILED tests/test_command_aliases.py::test_completion_offers_aliases - AttributeError: 'int' object has no attribute 'hidden'\nFAILED tests/test_command_aliases.py::test_alias_in_chain_group - AssertionError: \nassert 1 == 0\n +  where 1 = <Result AttributeError(\"'int' object has no attribute 'make_context'\")>.exit_code\n6 failed, 17 passed in 0.18s\n",
+    "stderr": "",
+    "duration_s": 0.952,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"6\" skipped=\"0\" tests=\"23\" time=\"0.181\" timestamp=\"2026-12-01T19:43:12.226024+00:00\" hostname=\"81a0f2a4ec06\"><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_default_is_empty_list\" file=\"tests/test_command_aliases.py\" line=\"25\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_order_kept_and_deduplicated\" file=\"tests/test_command_aliases.py\" line=\"31\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_string_rejected\" file=\"tests/test_command_aliases.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_invalid_items_rejected[bad0]\" file=\"tests/test_command_aliases.py\" line=\"43\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_invalid_items_rejected[bad1]\" file=\"tests/test_command_aliases.py\" line=\"43\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_invalid_items_rejected[bad2]\" file=\"tests/test_command_aliases.py\" line=\"43\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_invoke_via_alias_uses_registered_name[rm]\" file=\"tests/test_command_aliases.py\" line=\"49\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_invoke_via_alias_uses_registered_name[delete]\" file=\"tests/test_command_aliases.py\" line=\"49\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_invoke_via_registered_name\" file=\"tests/test_command_aliases.py\" line=\"57\" time=\"0.001\"><failure message=\"assert 1 == 0&#10; +  where 1 = &lt;Result AttributeError(&quot;'int' object has no attribute 'make_context'&quot;)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x759d16310f50&gt;\n\n    def test_invoke_via_registered_name(runner):\n        result = runner.invoke(_make_cli(), [\"remove\"])\n&gt;       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = &lt;Result AttributeError(\"'int' object has no attribute 'make_context'\")&gt;.exit_code\n\ntests/test_command_aliases.py:60: AssertionError</failure></testcase><testcase classname=\"tests.test_command_aliases\" name=\"test_unknown_name_still_fails\" file=\"tests/test_command_aliases.py\" line=\"63\" time=\"0.002\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_get_command_and_resolve_alias\" file=\"tests/test_command_aliases.py\" line=\"69\" time=\"0.000\"><failure message=\"AssertionError: assert 0 is &lt;Command remove&gt;&#10; +  where 0 = get_command(&lt;click.core.Context object at 0x759d16133250&gt;, 'remove')&#10; +    where get_command = &lt;Group cli&gt;.get_command\">def test_get_command_and_resolve_alias():\n        cli = _make_cli()\n        ctx = click.Context(cli)\n        assert cli.get_command(ctx, \"rm\") is cli.commands[\"remove\"]\n        assert cli.get_command(ctx, \"delete\") is cli.commands[\"remove\"]\n&gt;       assert cli.get_command(ctx, \"remove\") is cli.commands[\"remove\"]\nE       AssertionError: assert 0 is &lt;Command remove&gt;\nE        +  where 0 = get_command(&lt;click.core.Context object at 0x759d16133250&gt;, 'remove')\nE        +    where get_command = &lt;Group cli&gt;.get_command\n\ntests/test_command_aliases.py:75: AssertionError</failure></testcase><testcase classname=\"tests.test_command_aliases\" name=\"test_list_commands_excludes_aliases\" file=\"tests/test_command_aliases.py\" line=\"83\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_registered_under_custom_name\" file=\"tests/test_command_aliases.py\" line=\"88\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_help_lists_aliases\" file=\"tests/test_command_aliases.py\" line=\"104\" time=\"0.001\"><failure message=\"assert 1 == 0&#10; +  where 1 = &lt;Result AttributeError(&quot;'int' object has no attribute 'hidden'&quot;)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x759d162e0ad0&gt;\n\n    def test_help_lists_aliases(runner):\n        result = runner.invoke(_make_cli(), [\"--help\"])\n&gt;       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = &lt;Result AttributeError(\"'int' object has no attribute 'hidden'\")&gt;.exit_code\n\ntests/test_command_aliases.py:107: AssertionError</failure></testcase><testcase classname=\"tests.test_command_aliases\" name=\"test_hidden_command_alias_hidden\" file=\"tests/test_command_aliases.py\" line=\"116\" time=\"0.001\"><failure message=\"AttributeError: 'int' object has no attribute 'hidden'\">runner = &lt;click.testing.CliRunner object at 0x759d16311450&gt;\n\n    def test_hidden_command_alias_hidden(runner):\n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command(aliases=[\"sec\"], hidden=True)\n        def secret():\n            click.echo(\"secret\")\n    \n        result = runner.invoke(cli, [\"--help\"])\n        assert \"sec\" not in result.output\n        assert runner.invoke(cli, [\"sec\"]).output == \"secret\\n\"\n    \n        comp = ShellComplete(cli, {}, \"cli\", \"_CLI_COMPLETE\")\n&gt;       assert [c.value for c in comp.get_completions([], \"s\")] == []\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_command_aliases.py:131: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/shell_completion.py:365: in get_completions\n    return obj.shell_complete(ctx, incomplete)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/core.py:2208: in shell_complete\n    results = [\nsrc/click/core.py:2208: in &lt;listcomp&gt;\n    results = [\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nctx = &lt;click.core.Context object at 0x759d16310dd0&gt;, incomplete = 's'\n\n    def _complete_visible_commands(\n        ctx: Context, incomplete: str\n    ) -&gt; cabc.Iterator[tuple[str, Command]]:\n        \"\"\"List all the subcommands of a group that start with the\n        incomplete value and aren't hidden.\n    \n        :param ctx: Invocation context for the group.\n        :param incomplete: Value being completed. May be empty.\n        \"\"\"\n        multi = t.cast(Group, ctx.command)\n    \n        for name in multi.list_commands(ctx):\n            if name.startswith(incomplete):\n                command = multi.get_command(ctx, name)\n    \n&gt;               if command is not None and not command.hidden:\n                                               ^^^^^^^^^^^^^^\nE               AttributeError: 'int' object has no attribute 'hidden'\n\nsrc/click/core.py:78: AttributeError</failure></testcase><testcase classname=\"tests.test_command_aliases\" name=\"test_completion_offers_aliases\" file=\"tests/test_command_aliases.py\" line=\"133\" time=\"0.001\"><failure message=\"AttributeError: 'int' object has no attribute 'hidden'\">def test_completion_offers_aliases():\n        cli = _make_cli()\n        comp = ShellComplete(cli, {}, \"cli\", \"_CLI_COMPLETE\")\n&gt;       values = [c.value for c in comp.get_completions([], \"r\")]\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_command_aliases.py:137: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/shell_completion.py:365: in get_completions\n    return obj.shell_complete(ctx, incomplete)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/core.py:2208: in shell_complete\n    results = [\nsrc/click/core.py:2208: in &lt;listcomp&gt;\n    results = [\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nctx = &lt;click.core.Context object at 0x759d16469650&gt;, incomplete = 'r'\n\n    def _complete_visible_commands(\n        ctx: Context, incomplete: str\n    ) -&gt; cabc.Iterator[tuple[str, Command]]:\n        \"\"\"List all the subcommands of a group that start with the\n        incomplete value and aren't hidden.\n    \n        :param ctx: Invocation context for the group.\n        :param incomplete: Value being completed. May be empty.\n        \"\"\"\n        multi = t.cast(Group, ctx.command)\n    \n        for name in multi.list_commands(ctx):\n            if name.startswith(incomplete):\n                command = multi.get_command(ctx, name)\n    \n&gt;               if command is not None and not command.hidden:\n                                               ^^^^^^^^^^^^^^\nE               AttributeError: 'int' object has no attribute 'hidden'\n\nsrc/click/core.py:78: AttributeError</failure></testcase><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_conflicts_with_existing_command\" file=\"tests/test_command_aliases.py\" line=\"145\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_conflicts_with_existing_alias\" file=\"tests/test_command_aliases.py\" line=\"160\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_name_conflicts_with_existing_alias\" file=\"tests/test_command_aliases.py\" line=\"171\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_replacing_same_name_is_allowed\" file=\"tests/test_command_aliases.py\" line=\"182\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_in_chain_group\" file=\"tests/test_command_aliases.py\" line=\"194\" time=\"0.001\"><failure message=\"AssertionError: &#10;assert 1 == 0&#10; +  where 1 = &lt;Result AttributeError(&quot;'int' object has no attribute 'make_context'&quot;)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x759d162c8650&gt;\n\n    def test_alias_in_chain_group(runner):\n        @click.group(chain=True)\n        @click.pass_context\n        def cli(ctx):\n            pass\n    \n        @cli.command(aliases=[\"a\"])\n        @click.pass_context\n        def alpha(ctx):\n            click.echo(f\"alpha:{ctx.info_name}\")\n    \n        @cli.command(aliases=[\"b\"])\n        def beta():\n            click.echo(\"beta\")\n    \n        result = runner.invoke(cli, [\"a\", \"b\", \"alpha\"])\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: \nE       assert 1 == 0\nE        +  where 1 = &lt;Result AttributeError(\"'int' object has no attribute 'make_context'\")&gt;.exit_code\n\ntests/test_command_aliases.py:211: AssertionError</failure></testcase><testcase classname=\"tests.test_command_aliases\" name=\"test_nested_group_alias\" file=\"tests/test_command_aliases.py\" line=\"214\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_with_token_normalize_func\" file=\"tests/test_command_aliases.py\" line=\"232\" time=\"0.001\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_default_is_empty_list",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_order_kept_and_deduplicated",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_string_rejected",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad0]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad2]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_invoke_via_alias_uses_registered_name[rm]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_invoke_via_alias_uses_registered_name[delete]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_invoke_via_registered_name",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_unknown_name_still_fails",
+        "status": "passed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_get_command_and_resolve_alias",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_list_commands_excludes_aliases",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_registered_under_custom_name",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_help_lists_aliases",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_hidden_command_alias_hidden",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_completion_offers_aliases",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_conflicts_with_existing_command",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_conflicts_with_existing_alias",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_name_conflicts_with_existing_alias",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_replacing_same_name_is_allowed",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_in_chain_group",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_nested_group_alias",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_with_token_normalize_func",
+        "status": "passed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 17,
+      "failed": 6,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

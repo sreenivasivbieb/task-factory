@@ -1,0 +1,5 @@
+[
+  "jsoncpp_readerwriter::jsoncpp_readerwriter",
+  "jsoncpp_readerwriter_json_checker::jsoncpp_readerwriter_json_checker",
+  "jsoncpp_test::jsoncpp_test"
+]

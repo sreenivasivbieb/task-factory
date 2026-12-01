@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/click/harbor/click-cf19179-mutually-exclusive-option-groups-003"
+    },
+    "trial_name": "click-cf19179-mutually-exclusive__ZrmyCBn",
+    "trials_dir": "submission/click/harbor-check/nop/click-cf19179-mutually-exclusive-option-groups-003/2026-12-01__19-48-47",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "553c9608-2621-45f6-b599-c26654ebc36f"
+}

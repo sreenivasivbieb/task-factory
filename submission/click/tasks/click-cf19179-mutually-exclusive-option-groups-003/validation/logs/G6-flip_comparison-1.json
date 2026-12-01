@@ -1,0 +1,208 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_mutually_exclusive.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_mutually_exclusive.py"
+    ],
+    "exit_code": 1,
+    "stdout": ".........FFF...FFF.F.F.FF...F                                            [100%]\n=================================== FAILURES ===================================\n__ test_single_or_none_ok[args1-json=True yaml=False csv=None verbose=False] ___\n\nrunner = <click.testing.CliRunner object at 0x7888102ffe90>, args = ['--json']\nexpected = 'json=True yaml=False csv=None verbose=False'\n\n    @pytest.mark.parametrize(\n        \"args, expected\",\n        [\n            ([], \"json=False yaml=False csv=None verbose=False\"),\n            ([\"--json\"], \"json=True yaml=False csv=None verbose=False\"),\n            ([\"--yaml\", \"--verbose\"], \"json=False yaml=True csv=None verbose=True\"),\n            ([\"--csv\", \"x\"], \"json=False yaml=False csv=x verbose=False\"),\n        ],\n    )\n    def test_single_or_none_ok(runner, args, expected):\n        result = runner.invoke(_make_cmd(), args)\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and -j are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:63: AssertionError\n___ test_single_or_none_ok[args2-json=False yaml=True csv=None verbose=True] ___\n\nrunner = <click.testing.CliRunner object at 0x78881012e6d0>\nargs = ['--yaml', '--verbose']\nexpected = 'json=False yaml=True csv=None verbose=True'\n\n    @pytest.mark.parametrize(\n        \"args, expected\",\n        [\n            ([], \"json=False yaml=False csv=None verbose=False\"),\n            ([\"--json\"], \"json=True yaml=False csv=None verbose=False\"),\n            ([\"--yaml\", \"--verbose\"], \"json=False yaml=True csv=None verbose=True\"),\n            ([\"--csv\", \"x\"], \"json=False yaml=False csv=x verbose=False\"),\n        ],\n    )\n    def test_single_or_none_ok(runner, args, expected):\n        result = runner.invoke(_make_cmd(), args)\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --yaml are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:63: AssertionError\n___ test_single_or_none_ok[args3-json=False yaml=False csv=x verbose=False] ____\n\nrunner = <click.testing.CliRunner object at 0x7888102d9c50>\nargs = ['--csv', 'x'], expected = 'json=False yaml=False csv=x verbose=False'\n\n    @pytest.mark.parametrize(\n        \"args, expected\",\n        [\n            ([], \"json=False yaml=False csv=None verbose=False\"),\n            ([\"--json\"], \"json=True yaml=False csv=None verbose=False\"),\n            ([\"--yaml\", \"--verbose\"], \"json=False yaml=True csv=None verbose=True\"),\n            ([\"--csv\", \"x\"], \"json=False yaml=False csv=x verbose=False\"),\n        ],\n    )\n    def test_single_or_none_ok(runner, args, expected):\n        result = runner.invoke(_make_cmd(), args)\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --csv are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:63: AssertionError\n_____________________________ test_envvar_alone_ok _____________________________\n\nrunner = <click.testing.CliRunner object at 0x7888102b5510>\n\n    def test_envvar_alone_ok(runner):\n        result = runner.invoke(_make_cmd(), [], env={\"MX_CSV\": \"z\"})\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --csv are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:90: AssertionError\n_________________________ test_default_does_not_count __________________________\n\nrunner = <click.testing.CliRunner object at 0x7888104e2990>\n\n    def test_default_does_not_count(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--a\", default=\"1\", mutually_exclusive=group)\n        @click.option(\"--b\", default=\"2\", mutually_exclusive=group)\n        def cli(a, b):\n            click.echo(f\"{a}{b}\")\n    \n        result = runner.invoke(cli, [\"--b\", \"3\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --b are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:104: AssertionError\n_______________________ test_default_map_does_not_count ________________________\n\nrunner = <click.testing.CliRunner object at 0x7888102d87d0>\n\n    def test_default_map_does_not_count(runner):\n        group = click.MutuallyExclusiveGroup(required=True)\n    \n        @click.command()\n        @click.option(\"--a\", mutually_exclusive=group)\n        @click.option(\"--b\", mutually_exclusive=group)\n        def cli(a, b):\n            click.echo(f\"{a}-{b}\")\n    \n        result = runner.invoke(cli, [\"--a\", \"x\"], default_map={\"b\": \"y\"})\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --a are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:118: AssertionError\n________________________ test_required_group_satisfied _________________________\n\nrunner = <click.testing.CliRunner object at 0x788810545050>\n\n    def test_required_group_satisfied(runner):\n        result = runner.invoke(_make_cmd(required=True), [\"--yaml\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --yaml are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:136: AssertionError\n_____________________ test_separate_groups_are_independent _____________________\n\nrunner = <click.testing.CliRunner object at 0x7888106e7dd0>\n\n    def test_separate_groups_are_independent(runner):\n        g1 = click.MutuallyExclusiveGroup()\n        g2 = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--a\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--b\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--c\", is_flag=True, mutually_exclusive=g2)\n        @click.option(\"--d\", is_flag=True, mutually_exclusive=g2)\n        def cli(a, b, c, d):\n            click.echo(\"ok\")\n    \n>       assert runner.invoke(cli, [\"--a\", \"--c\"]).exit_code == 0\nE       AssertionError: assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\nE        +    where <Result SystemExit(2)> = invoke(<Command cli>, ['--a', '--c'])\nE        +      where invoke = <click.testing.CliRunner object at 0x7888106e7dd0>.invoke\n\ntests/test_mutually_exclusive.py:158: AssertionError\n_____________________ test_equal_settings_distinct_groups ______________________\n\nrunner = <click.testing.CliRunner object at 0x7888102f1ad0>\n\n    def test_equal_settings_distinct_groups(runner):\n        @click.command()\n        @click.option(\"--a\", is_flag=True, mutually_exclusive=click.MutuallyExclusiveGroup())\n        @click.option(\"--b\", is_flag=True, mutually_exclusive=click.MutuallyExclusiveGroup())\n        def cli(a, b):\n            click.echo(\"ok\")\n    \n        result = runner.invoke(cli, [\"--a\", \"--b\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --a are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:188: AssertionError\n_________________________ test_repeated_same_option_ok _________________________\n\nrunner = <click.testing.CliRunner object at 0x7888104e1c10>\n\n    def test_repeated_same_option_ok(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--tag\", multiple=True, mutually_exclusive=group)\n        @click.option(\"--all\", \"all_\", is_flag=True, mutually_exclusive=group)\n        def cli(tag, all_):\n            click.echo(\",\".join(tag))\n    \n        result = runner.invoke(cli, [\"--tag\", \"a\", \"--tag\", \"b\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --tag are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:201: AssertionError\n______________________________ test_in_subcommand ______________________________\n\nrunner = <click.testing.CliRunner object at 0x7888102d8b90>\n\n    def test_in_subcommand(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command()\n        @click.option(\"--x\", is_flag=True, mutually_exclusive=group)\n        @click.option(\"--y\", is_flag=True, mutually_exclusive=group)\n        def sub(x, y):\n            click.echo(\"sub\")\n    \n        result = runner.invoke(cli, [\"sub\", \"--x\", \"--y\"])\n        assert result.exit_code == 2\n        assert \"Error: Options --x and --y are mutually exclusive.\" in result.output\n>       assert runner.invoke(cli, [\"sub\", \"--y\"]).output == \"sub\\n\"\nE       AssertionError: assert 'Usage: cli s... exclusive.\\n' == 'sub\\n'\nE         \nE         - sub\nE         + Usage: cli sub [OPTIONS]\nE         + Try 'cli sub --help' for help.\nE         + \nE         + Error: Options  and --y are mutually exclusive.\n\ntests/test_mutually_exclusive.py:245: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_mutually_exclusive.py::test_single_or_none_ok[args1-json=True yaml=False csv=None verbose=False] - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Options  and -j are mutually exclusive.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_single_or_none_ok[args2-json=False yaml=True csv=None verbose=True] - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Options  and --yaml are mutually exclusive.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_single_or_none_ok[args3-json=False yaml=False csv=x verbose=False] - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Options  and --csv are mutually exclusive.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_envvar_alone_ok - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Options  and --csv are mutually exclusive.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_default_does_not_count - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Options  and --b are mutually exclusive.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_default_map_does_not_count - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Options  and --a are mutually exclusive.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_required_group_satisfied - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Options  and --yaml are mutually exclusive.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_separate_groups_are_independent - AssertionError: assert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\n +    where <Result SystemExit(2)> = invoke(<Command cli>, ['--a', '--c'])\n +      where invoke = <click.testing.CliRunner object at 0x7888106e7dd0>.invoke\nFAILED tests/test_mutually_exclusive.py::test_equal_settings_distinct_groups - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Options  and --a are mutually exclusive.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_repeated_same_option_ok - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Options  and --tag are mutually exclusive.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_in_subcommand - AssertionError: assert 'Usage: cli s... exclusive.\\n' == 'sub\\n'\n  \n  - sub\n  + Usage: cli sub [OPTIONS]\n  + Try 'cli sub --help' for help.\n  + \n  + Error: Options  and --y are mutually exclusive.\n11 failed, 18 passed in 0.13s\n",
+    "stderr": "",
+    "duration_s": 0.743,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"11\" skipped=\"0\" tests=\"29\" time=\"0.129\" timestamp=\"2026-12-01T19:41:49.871573+00:00\" hostname=\"31b8fc5dc5d8\"><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_exported\" file=\"tests/test_mutually_exclusive.py\" line=\"19\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_group_attributes\" file=\"tests/test_mutually_exclusive.py\" line=\"25\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_option_attribute\" file=\"tests/test_mutually_exclusive.py\" line=\"30\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[fmt]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[bad1]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[True]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[bad3]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_argument_does_not_accept_keyword\" file=\"tests/test_mutually_exclusive.py\" line=\"45\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args0-json=False yaml=False csv=None verbose=False]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args1-json=True yaml=False csv=None verbose=False]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.002\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: Options  and -j are mutually exclusive.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7888102ffe90&gt;, args = ['--json']\nexpected = 'json=True yaml=False csv=None verbose=False'\n\n    @pytest.mark.parametrize(\n        \"args, expected\",\n        [\n            ([], \"json=False yaml=False csv=None verbose=False\"),\n            ([\"--json\"], \"json=True yaml=False csv=None verbose=False\"),\n            ([\"--yaml\", \"--verbose\"], \"json=False yaml=True csv=None verbose=True\"),\n            ([\"--csv\", \"x\"], \"json=False yaml=False csv=x verbose=False\"),\n        ],\n    )\n    def test_single_or_none_ok(runner, args, expected):\n        result = runner.invoke(_make_cmd(), args)\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and -j are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:63: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args2-json=False yaml=True csv=None verbose=True]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: Options  and --yaml are mutually exclusive.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x78881012e6d0&gt;\nargs = ['--yaml', '--verbose']\nexpected = 'json=False yaml=True csv=None verbose=True'\n\n    @pytest.mark.parametrize(\n        \"args, expected\",\n        [\n            ([], \"json=False yaml=False csv=None verbose=False\"),\n            ([\"--json\"], \"json=True yaml=False csv=None verbose=False\"),\n            ([\"--yaml\", \"--verbose\"], \"json=False yaml=True csv=None verbose=True\"),\n            ([\"--csv\", \"x\"], \"json=False yaml=False csv=x verbose=False\"),\n        ],\n    )\n    def test_single_or_none_ok(runner, args, expected):\n        result = runner.invoke(_make_cmd(), args)\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --yaml are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:63: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args3-json=False yaml=False csv=x verbose=False]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: Options  and --csv are mutually exclusive.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7888102d9c50&gt;\nargs = ['--csv', 'x'], expected = 'json=False yaml=False csv=x verbose=False'\n\n    @pytest.mark.parametrize(\n        \"args, expected\",\n        [\n            ([], \"json=False yaml=False csv=None verbose=False\"),\n            ([\"--json\"], \"json=True yaml=False csv=None verbose=False\"),\n            ([\"--yaml\", \"--verbose\"], \"json=False yaml=True csv=None verbose=True\"),\n            ([\"--csv\", \"x\"], \"json=False yaml=False csv=x verbose=False\"),\n        ],\n    )\n    def test_single_or_none_ok(runner, args, expected):\n        result = runner.invoke(_make_cmd(), args)\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --csv are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:63: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_two_options_conflict\" file=\"tests/test_mutually_exclusive.py\" line=\"66\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_three_options_conflict\" file=\"tests/test_mutually_exclusive.py\" line=\"73\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_envvar_counts_as_explicit\" file=\"tests/test_mutually_exclusive.py\" line=\"81\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_envvar_alone_ok\" file=\"tests/test_mutually_exclusive.py\" line=\"87\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: Options  and --csv are mutually exclusive.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7888102b5510&gt;\n\n    def test_envvar_alone_ok(runner):\n        result = runner.invoke(_make_cmd(), [], env={\"MX_CSV\": \"z\"})\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --csv are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:90: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_default_does_not_count\" file=\"tests/test_mutually_exclusive.py\" line=\"93\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: Options  and --b are mutually exclusive.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7888104e2990&gt;\n\n    def test_default_does_not_count(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--a\", default=\"1\", mutually_exclusive=group)\n        @click.option(\"--b\", default=\"2\", mutually_exclusive=group)\n        def cli(a, b):\n            click.echo(f\"{a}{b}\")\n    \n        result = runner.invoke(cli, [\"--b\", \"3\"])\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --b are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:104: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_default_map_does_not_count\" file=\"tests/test_mutually_exclusive.py\" line=\"107\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: Options  and --a are mutually exclusive.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7888102d87d0&gt;\n\n    def test_default_map_does_not_count(runner):\n        group = click.MutuallyExclusiveGroup(required=True)\n    \n        @click.command()\n        @click.option(\"--a\", mutually_exclusive=group)\n        @click.option(\"--b\", mutually_exclusive=group)\n        def cli(a, b):\n            click.echo(f\"{a}-{b}\")\n    \n        result = runner.invoke(cli, [\"--a\", \"x\"], default_map={\"b\": \"y\"})\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --a are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:118: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_required_group_missing\" file=\"tests/test_mutually_exclusive.py\" line=\"125\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_required_group_satisfied\" file=\"tests/test_mutually_exclusive.py\" line=\"133\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: Options  and --yaml are mutually exclusive.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x788810545050&gt;\n\n    def test_required_group_satisfied(runner):\n        result = runner.invoke(_make_cmd(required=True), [\"--yaml\"])\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --yaml are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:136: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_required_group_conflict_reported_first\" file=\"tests/test_mutually_exclusive.py\" line=\"138\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_separate_groups_are_independent\" file=\"tests/test_mutually_exclusive.py\" line=\"145\" time=\"0.001\"><failure message=\"AssertionError: assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code&#10; +    where &lt;Result SystemExit(2)&gt; = invoke(&lt;Command cli&gt;, ['--a', '--c'])&#10; +      where invoke = &lt;click.testing.CliRunner object at 0x7888106e7dd0&gt;.invoke\">runner = &lt;click.testing.CliRunner object at 0x7888106e7dd0&gt;\n\n    def test_separate_groups_are_independent(runner):\n        g1 = click.MutuallyExclusiveGroup()\n        g2 = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--a\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--b\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--c\", is_flag=True, mutually_exclusive=g2)\n        @click.option(\"--d\", is_flag=True, mutually_exclusive=g2)\n        def cli(a, b, c, d):\n            click.echo(\"ok\")\n    \n&gt;       assert runner.invoke(cli, [\"--a\", \"--c\"]).exit_code == 0\nE       AssertionError: assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\nE        +    where &lt;Result SystemExit(2)&gt; = invoke(&lt;Command cli&gt;, ['--a', '--c'])\nE        +      where invoke = &lt;click.testing.CliRunner object at 0x7888106e7dd0&gt;.invoke\n\ntests/test_mutually_exclusive.py:158: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_first_violated_group_in_declaration_order\" file=\"tests/test_mutually_exclusive.py\" line=\"163\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_equal_settings_distinct_groups\" file=\"tests/test_mutually_exclusive.py\" line=\"179\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: Options  and --a are mutually exclusive.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7888102f1ad0&gt;\n\n    def test_equal_settings_distinct_groups(runner):\n        @click.command()\n        @click.option(\"--a\", is_flag=True, mutually_exclusive=click.MutuallyExclusiveGroup())\n        @click.option(\"--b\", is_flag=True, mutually_exclusive=click.MutuallyExclusiveGroup())\n        def cli(a, b):\n            click.echo(\"ok\")\n    \n        result = runner.invoke(cli, [\"--a\", \"--b\"])\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --a are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:188: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_repeated_same_option_ok\" file=\"tests/test_mutually_exclusive.py\" line=\"190\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: Options  and --tag are mutually exclusive.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7888104e1c10&gt;\n\n    def test_repeated_same_option_ok(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--tag\", multiple=True, mutually_exclusive=group)\n        @click.option(\"--all\", \"all_\", is_flag=True, mutually_exclusive=group)\n        def cli(tag, all_):\n            click.echo(\",\".join(tag))\n    \n        result = runner.invoke(cli, [\"--tag\", \"a\", \"--tag\", \"b\"])\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: Options  and --tag are mutually exclusive.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:201: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_help_still_works\" file=\"tests/test_mutually_exclusive.py\" line=\"206\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_resilient_parsing_skips_check\" file=\"tests/test_mutually_exclusive.py\" line=\"212\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_make_context_raises_usage_error\" file=\"tests/test_mutually_exclusive.py\" line=\"221\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_in_subcommand\" file=\"tests/test_mutually_exclusive.py\" line=\"228\" time=\"0.001\"><failure message=\"AssertionError: assert 'Usage: cli s... exclusive.\\n' == 'sub\\n'&#10;  &#10;  - sub&#10;  + Usage: cli sub [OPTIONS]&#10;  + Try 'cli sub --help' for help.&#10;  + &#10;  + Error: Options  and --y are mutually exclusive.\">runner = &lt;click.testing.CliRunner object at 0x7888102d8b90&gt;\n\n    def test_in_subcommand(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command()\n        @click.option(\"--x\", is_flag=True, mutually_exclusive=group)\n        @click.option(\"--y\", is_flag=True, mutually_exclusive=group)\n        def sub(x, y):\n            click.echo(\"sub\")\n    \n        result = runner.invoke(cli, [\"sub\", \"--x\", \"--y\"])\n        assert result.exit_code == 2\n        assert \"Error: Options --x and --y are mutually exclusive.\" in result.output\n&gt;       assert runner.invoke(cli, [\"sub\", \"--y\"]).output == \"sub\\n\"\nE       AssertionError: assert 'Usage: cli s... exclusive.\\n' == 'sub\\n'\nE         \nE         - sub\nE         + Usage: cli sub [OPTIONS]\nE         + Try 'cli sub --help' for help.\nE         + \nE         + Error: Options  and --y are mutually exclusive.\n\ntests/test_mutually_exclusive.py:245: AssertionError</failure></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_exported",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_group_attributes",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_option_attribute",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[fmt]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[bad1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[True]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[bad3]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_argument_does_not_accept_keyword",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args0-json=False yaml=False csv=None verbose=False]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args1-json=True yaml=False csv=None verbose=False]",
+        "status": "failed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args2-json=False yaml=True csv=None verbose=True]",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args3-json=False yaml=False csv=x verbose=False]",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_two_options_conflict",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_three_options_conflict",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_envvar_counts_as_explicit",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_envvar_alone_ok",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_default_does_not_count",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_default_map_does_not_count",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_required_group_missing",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_required_group_satisfied",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_required_group_conflict_reported_first",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_separate_groups_are_independent",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_first_violated_group_in_declaration_order",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_equal_settings_distinct_groups",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_repeated_same_option_ok",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_help_still_works",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_resilient_parsing_skips_check",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_make_context_raises_usage_error",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_in_subcommand",
+        "status": "failed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 18,
+      "failed": 11,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/click/harbor/click-cf19179-parameter-callback-pipelines-001"
+    },
+    "trial_name": "click-cf19179-parameter-callback__Te9vyRW",
+    "trials_dir": "submission/click/harbor-check/nop/click-cf19179-parameter-callback-pipelines-001/2026-12-01__20-28-50",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d3728450-1b0b-42b7-a893-3422419a2ef7"
+}

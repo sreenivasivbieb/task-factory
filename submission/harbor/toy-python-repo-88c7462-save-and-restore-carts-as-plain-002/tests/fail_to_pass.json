@@ -1,8 +1,0 @@
-[
-  "tests/test_cart_snapshot.py::test_lines_follow_add_rules",
-  "tests/test_cart_snapshot.py::test_quantity_must_be_a_real_int",
-  "tests/test_cart_snapshot.py::test_repeated_skus_add_up_within_the_limit",
-  "tests/test_cart_snapshot.py::test_round_trip_through_json",
-  "tests/test_cart_snapshot.py::test_to_dict_sorted_and_versioned",
-  "tests/test_cart_snapshot.py::test_version_is_checked"
-]

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-29__10-58-00",
+    "jobs_dir": "submission/zod/harbor-check/oracle/zod-d40c329-zodnumber-decimals-limit-fractio-002",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/zod/harbor/zod-d40c329-zodnumber-decimals-limit-fractio-002"
+        }
+    ]
+}

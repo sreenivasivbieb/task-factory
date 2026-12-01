@@ -1,0 +1,11 @@
+{
+  "title": "ZodNumber.decimals(): limit fractional digits (weak tests)",
+  "kind": "feature",
+  "tags": [
+    "validation rule",
+    "edge-case handling"
+  ],
+  "expect": "NEG_CONTROL_PASSED",
+  "model": "claude-opus-5-5",
+  "author": "self-test fixture derived from a valid draft"
+}

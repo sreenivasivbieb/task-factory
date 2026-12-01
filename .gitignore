@@ -24,11 +24,14 @@ node_modules/
 .mcp.json
 .claude/
 
-# Logs & ephemeral Harbor trial artifacts (keep summary.md / summary.json)
+# Logs. The submission's Harbor trial folders (submission/click/harbor-check/{nop,oracle}/) are kept:
+# they hold the verifier output behind every reward in the Harbor matrix (validation evidence).
 *.log
-submission/*/harbor-check/nop/
-submission/*/harbor-check/oracle/
+!submission/click/harbor-check/**/*.log
 
 # OS
 .DS_Store
 Thumbs.db
+
+# local backups
+provenance-backup-*.tgz

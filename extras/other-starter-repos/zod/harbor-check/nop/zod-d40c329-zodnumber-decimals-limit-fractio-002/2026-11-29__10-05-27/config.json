@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "submission/zod/harbor-check/nop/zod-d40c329-zodnumber-decimals-limit-fractio-002",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "submission/zod/harbor/zod-d40c329-zodnumber-decimals-limit-fractio-002"
+        }
+    ]
+}

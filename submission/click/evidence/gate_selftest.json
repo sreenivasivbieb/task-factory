@@ -1,0 +1,82 @@
+[
+  {
+    "fixture": "bad_fails_with_patch",
+    "expected": "FEATURE_TESTS_FAIL_WITH_PATCH",
+    "got": "FEATURE_TESTS_FAIL_WITH_PATCH",
+    "ok": true,
+    "gate": "G2",
+    "reason": "feature tests fail with the reference patch: tests/test_command_aliases.py::test_aliases_order_kept_and_deduplicated",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_passes_without_patch",
+    "expected": "FEATURE_TESTS_PASS_WITHOUT_PATCH",
+    "got": "FEATURE_TESTS_PASS_WITHOUT_PATCH",
+    "ok": true,
+    "gate": "G3",
+    "reason": "not valid feature tests (they pass without the feature): tests/test_command_aliases.py::test_registered_name_still_works, tests/test_command_aliases.py::test_unknown_name_still_fails",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_patch_apply",
+    "expected": "PATCH_APPLY_FAIL",
+    "got": "PATCH_APPLY_FAIL",
+    "ok": true,
+    "gate": "G1",
+    "reason": "git apply --check failed: error: corrupt patch at line 9",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_regression",
+    "expected": "REGRESSION",
+    "got": "REGRESSION",
+    "ok": true,
+    "gate": "G4",
+    "reason": "existing tests broken by the patch: tests/test_basic.py::test_help_invalid_default, tests/test_context.py::test_propagate_show_default_setting, tests/test_defaults.py::test_flag_default_map, tests/test_formatting.py::test_global_show_default, tests/test_options.py::test_choice_default_rendering[Color-Color.GREEN-GREEN], tests/test_options.py::test_choice_default_rendering[Color-GREEN-GREEN], tests/test_options.py::test_choice_default_rendering[ColorInt-2-GREEN], tests/test_options.py::test_choice_default_rendering[ColorInt-GREEN-GREEN], tests/test_options.py::test_choice_default_rendering[HashType-HashType.SHA1-SHA1], tests/test_options.py::test_choice_default_rendering[HashType-HashType.SHA256-SHA256] (+33 more)",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_touches_protected",
+    "expected": "SOLUTION_TOUCHES_PROTECTED",
+    "got": "SOLUTION_TOUCHES_PROTECTED",
+    "ok": true,
+    "gate": "G1",
+    "reason": "reference patch changes test or test-config files: tests/conftest.py; put test changes in the hidden tests instead",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_underspecified",
+    "expected": "UNDERSPECIFIED",
+    "got": "UNDERSPECIFIED",
+    "ok": true,
+    "gate": "G7",
+    "reason": "the hidden tests use names the requirements never give, so a correct solver could not know them: tests/test_mutually_exclusive.py: MutuallyExclusiveGroup from click (not in the repository and never named in the requirements)",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "bad_weak_tests",
+    "expected": "NEG_CONTROL_PASSED",
+    "got": "NEG_CONTROL_PASSED",
+    "ok": true,
+    "gate": "G6",
+    "reason": "mutant flip_comparison#1 passes every feature test; the tests are too weak (caught 2/3; survivors: flip_comparison#1)",
+    "mutation_score": null,
+    "backend": "docker"
+  },
+  {
+    "fixture": "good_subcommand_aliases",
+    "expected": "valid",
+    "got": "valid",
+    "ok": true,
+    "gate": null,
+    "reason": null,
+    "mutation_score": 1.0,
+    "backend": "docker"
+  }
+]

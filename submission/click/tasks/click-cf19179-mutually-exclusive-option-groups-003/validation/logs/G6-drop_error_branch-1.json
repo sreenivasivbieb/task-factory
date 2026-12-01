@@ -1,0 +1,31 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_mutually_exclusive.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_mutually_exclusive.py"
+    ],
+    "exit_code": 4,
+    "stdout": "",
+    "stderr": "ImportError while loading conftest '/repo/tests/conftest.py'.\ntests/conftest.py:3: in <module>\n    from click.testing import CliRunner\nsrc/click/__init__.py:10: in <module>\n    from .core import Argument as Argument\nE     File \"/repo/src/click/core.py\", line 1429\nE       _(\"Options {names} are mutually exclusive.\").format(names=joined),\nE   IndentationError: unexpected indent\n",
+    "duration_s": 0.645,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [],
+  "summary": {
+    "schema_version": 1,
+    "results": [],
+    "counts": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 4,
+    "timed_out": false,
+    "error": "exit 4 with no parsed tests (build or collection failure): ImportError while loading conftest '/repo/tests/conftest.py'.\ntests/conftest.py:3: in <module>\n    from click.testing import CliRunner\nsrc/click/__init__.py:10: in <module>\n    from .core import Argument as Argument\nE     File \"/repo/src/click/core.py\", line 1429\nE       _(\"Options {names} are mutually exclusive.\").format(names=joined),\nE   IndentationError: unexpected indent"
+  }
+}

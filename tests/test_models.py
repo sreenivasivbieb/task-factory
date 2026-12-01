@@ -2,7 +2,7 @@ import pytest
 from pydantic import ValidationError
 
 from factory.models import (RepoSpec, RunSummary, TaskDraft, TestResult, ValidationReport,
-                            make_task_id, slugify)
+                            is_mcp_author, make_task_id, resolve_generated_model, slugify)
 
 SHA = "a" * 40
 
@@ -39,3 +39,12 @@ def test_task_id_deterministic():
     assert tid == "toy-shop-aaaaaaa-bulk-discount-10-off-007"
     assert tid == make_task_id("Toy Shop", SHA, "Bulk discount: 10% off!", 7)
     assert slugify("!!!") == "task"
+
+
+def test_resolve_generated_model_distinguishes_mcp_from_human():
+    assert is_mcp_author("claude-code (mcp)")
+    assert not is_mcp_author("Asha")
+    assert resolve_generated_model(None, "Asha") == "human"
+    assert resolve_generated_model("human", "claude-code (mcp)") == "claude-code (mcp)"
+    assert resolve_generated_model(None, "claude-code (mcp)") == "claude-code (mcp)"
+    assert resolve_generated_model("gemini/gemini-3.5-flash-lite", "claude-code (mcp)") == "gemini/gemini-3.5-flash-lite"

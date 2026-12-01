@@ -1,6 +1,0 @@
-[
-  "tests/test_tag_scaling.py::test_by_tag_does_not_look_at_every_product",
-  "tests/test_tag_scaling.py::test_by_tag_under_load_with_replacements",
-  "tests/test_tag_scaling.py::test_remove_and_replace_keep_tag_lookups_correct",
-  "tests/test_tag_scaling.py::test_returned_list_cannot_change_the_catalog"
-]

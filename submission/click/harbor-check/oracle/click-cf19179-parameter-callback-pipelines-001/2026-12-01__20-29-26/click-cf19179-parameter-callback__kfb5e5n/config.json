@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click/harbor/click-cf19179-parameter-callback-pipelines-001"
+    },
+    "trial_name": "click-cf19179-parameter-callback__kfb5e5n",
+    "trials_dir": "submission/click/harbor-check/oracle/click-cf19179-parameter-callback-pipelines-001/2026-12-01__20-29-26",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e649a3b7-107d-4505-a16a-9e667c60daa8"
+}

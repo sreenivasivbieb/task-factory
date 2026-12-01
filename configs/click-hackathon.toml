@@ -1,17 +1,14 @@
-# Innodata AI Hackathon (Track 1): automated reference-guided pipeline (`factory run`) on pallets/click.
+# Innodata AI Hackathon (Track 1): the factory configuration for pallets/click @ 8.5.1 (cf19179).
 #
-# Prerequisites (WSL):
-#   export TASK_FACTORY_MONGO_URI=mongodb://127.0.0.1:27017/task_factory
-#   export OPENROUTER_API_KEY="sk-or-..."
-#   export FACTORY_MODEL_URL="https://openrouter.ai/api/v1"
-#   export FACTORY_MODEL_KEY="$OPENROUTER_API_KEY"
-#   export TAVILY_API_KEY="tvly-..."
-#   export GH_TOKEN="$(gh auth token)"
+# The submission is built from it in one command (see configs/pipeline-click.toml):
 #
-# Run:
-#   uv run factory load    --repo https://github.com/pallets/click --commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 --config configs/click-hackathon.toml
-#   uv run factory inspect --config configs/click-hackathon.toml
-#   uv run factory run     --config configs/click-hackathon.toml --count 5 --once --wait
+#   bash scripts/track1.sh click                    # gates, self-test, packages, Harbor, evidence
+#   bash scripts/track1.sh click --benchmark mini-gemini:gemini/gemini-3.5-flash-lite
+#
+# It is also used by the MCP tools (workdir/click) and by the optional reference-guided pipeline:
+#   uv run factory run --config configs/click-hackathon.toml --count 5 --once --wait
+#   (every role uses gemini/gemini-3.5-flash-lite through GEMINI_API_KEY, see [reference.models];
+#    or any model through FACTORY_MODEL_URL / FACTORY_MODEL_KEY; writes to workdir/click/reference-out)
 
 seed = 0
 workdir = "workdir/click"
@@ -23,11 +20,12 @@ cpus = 2.0
 pin_base_image = true
 
 [env]
-# click's pager tests run `less`, which python:*-slim lacks.
+# click's pager tests run `less`, which python:*-slim lacks. pytest is pinned so that a later pytest
+# release cannot change a task's results (the base image is pinned by digest: [sandbox] pin_base_image).
 setup_commands = [
   "apt-get update -qq && apt-get install -y -qq --no-install-recommends less && rm -rf /var/lib/apt/lists/*",
   "pip install -q -e .",
-  "pip install -q pytest",
+  "pip install -q pytest==9.2.0",
 ]
 
 [gates]
@@ -58,15 +56,34 @@ allowed_hosts = [
   "generativelanguage.googleapis.com",
   "api.anthropic.com",
   "api.openai.com",
+  "opencode.ai",       # OpenCode Zen (free models, no key)
+  "*.opencode.ai",
 ]
 
-# Custom agent: mini-swe-agent with GEMINI_API_KEY support
+# Custom agent: mini-swe-agent with GEMINI_API_KEY support (LiteLLM model IDs such as gemini/gemini-3.5-flash-lite).
 [harness.agents.mini-gemini]
 install = ["pip install -q mini-swe-agent"]
 run = 'mini -t "$(cat {instruction_file})" -y --exit-immediately -l 0 {model_args}'
 model_flag = "-m {model}"
 secrets = ["GEMINI_API_KEY"]
-env = { MSWEA_CONFIGURED = "true", MSWEA_COST_TRACKING = "ignore_errors", MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT = "6", LITELLM_LOCAL_MODEL_COST_MAP = "True" }
+env = { MSWEA_CONFIGURED = "true", MSWEA_COST_TRACKING = "ignore_errors", MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT = "20", LITELLM_LOCAL_MODEL_COST_MAP = "True" }
+
+# Custom agent: the OpenCode CLI with OpenCode Zen models (opencode/<model>). Free Zen models need no key but
+# are throttled (in testing, routing stopped after ~10 requests); set OPENCODE_API_KEY for real runs.
+# Web tools are denied so the agent cannot look up an upstream fix; only the Zen API is reachable.
+[harness.agents.opencode]
+description = "OpenCode CLI (opencode run --auto) with OpenCode Zen models (opencode/<model>; OPENCODE_API_KEY)"
+secrets = ["OPENCODE_API_KEY"]
+install = [
+  "command -v npm >/dev/null 2>&1 || (apt-get update -qq && apt-get install -y -qq --no-install-recommends nodejs npm ca-certificates && rm -rf /var/lib/apt/lists/*)",
+  "npm install -g --silent @opencode/cli@2.0.32 && opencode --version",
+]
+# `opencode models` first: it loads the live model catalog (through the egress proxy) before the session
+# starts; without it a fresh sandbox can resolve the model before the catalog arrives ("Model unavailable").
+run = 'opencode models --standalone >/dev/null 2>&1; opencode run --auto --standalone --format json {model_args} "$(cat {instruction_file})"'
+model_flag = "-m {model}"
+secrets_optional = true
+env = { OPENCODE_DISABLE_AUTOUPDATE = "1", OPENCODE_CONFIG_CONTENT = '{"permissions": [{"action": "webfetch", "resource": "*", "effect": "deny"}, {"action": "websearch", "resource": "*", "effect": "deny"}]}' }
 
 [reference]
 target = 5
@@ -82,21 +99,19 @@ harbor = "required"
 harbor_repeats = 2
 similarity_flag = 0.5
 similarity_max = 0.8
-out = "submission/click/harbor"
+out = "workdir/click/reference-out"   # never the submission folder (submission/click is built by track1.sh)
 
 [reference.models]
-# ModelClient talks directly to OpenRouter's /chat/completions API (NO "openrouter/" prefix here).
-# Using verified working :free models across distinct families (nvidia, baidu).
-# Critic uses a DIFFERENT model family from drafter for cross-family bias control.
-# Multiple models in author/test_writer enable the blind Builder Panel.
-profiler    = ["baidu/ernie-5.5-flash-preview:free"]
-scout       = ["baidu/ernie-5.5-flash-preview:free"]
-miner       = ["baidu/ernie-5.5-flash-preview:free"]
-researcher  = ["nvidia/nemotron-3-ultra-550b-a55b:free"]
-drafter     = ["baidu/ernie-5.5-flash-preview:free"]
-critic      = ["nvidia/nemotron-3-ultra-550b-a55b:free"]
-author      = ["nvidia/nemotron-3-ultra-550b-a55b:free", "baidu/ernie-5.5-flash-preview:free"]
-test_writer = ["nvidia/nemotron-3-ultra-550b-a55b:free", "baidu/ernie-5.5-flash-preview:free"]
+# ModelClient supports Gemini natively via GEMINI_API_KEY ("gemini/<id>"), OpenRouter via
+# FACTORY_MODEL_URL/FACTORY_MODEL_KEY, or OpenCode CLI ("opencode/...").
+profiler    = ["gemini/gemini-3.5-flash-lite"]
+scout       = ["gemini/gemini-3.5-flash-lite"]
+miner       = ["gemini/gemini-3.5-flash-lite"]
+researcher  = ["gemini/gemini-3.5-flash-lite"]
+drafter     = ["gemini/gemini-3.5-flash-lite"]
+critic      = ["gemini/gemini-3.5-flash-lite"]
+author      = ["gemini/gemini-3.5-flash-lite"]
+test_writer = ["gemini/gemini-3.5-flash-lite"]
 
 [reference.benchmark]
 # Benchmark agents: mini-gemini uses GEMINI_API_KEY + LiteLLM's gemini/ prefix.

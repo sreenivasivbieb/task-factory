@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "submission/zod/harbor-check/nop/zod-d40c329-zodobject-exclusive-mutually-exc-003",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "submission/zod/harbor/zod-d40c329-zodobject-exclusive-mutually-exc-003"
+        }
+    ]
+}

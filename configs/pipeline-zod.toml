@@ -1,0 +1,37 @@
+# Track 1, colinhacks/zod: the whole pipeline in one command (run inside WSL / Linux, Docker running):
+#
+#   uv run factory pipeline configs/pipeline-zod.toml
+#
+# load + pin d40c329 -> inspect + baseline (vitest, Nub pinned by SHA-256) -> every draft in
+# examples/zod/drafts through gates G0-G7 (mutation score 1.0) -> publish native + Harbor
+# -> oracle 100 % / noop 0 % -> benchmark (optional) -> REPORT.md + evidence.
+# Then the Harbor 0.25 matrix:  uv run factory harbor-check submission/zod/pipeline/harbor
+# Or both, with a stage summary:  bash scripts/track1.sh zod
+#
+# Gates run one container at a time ([gates] workers = 1 in configs/zod-hackathon.toml): the vitest
+# type-check needs ~1.9 GB, and parallel containers ran WSL2 out of memory on an 8 GB machine.
+# Output goes to submission/zod/pipeline/ so the already-submitted packages are never overwritten.
+
+[pipeline]
+out = "workdir/other-repos/zod"
+root = "workdir/pipeline-zod"
+config = "configs/zod-hackathon.toml"
+harbor = true
+sanity = true
+parallel_repos = false
+harness_workers = 1
+
+[[pipeline.repos]]
+name = "zod"
+source = "https://github.com/colinhacks/zod"
+commit = "d40c329910436e528d3c26cb1b9179e05abebf05"
+drafts = ["examples/zod/drafts/*"]
+selftest = "examples/zod/selftest"                    # 1 good + known-bad zod drafts, one per reject code
+
+[pipeline.benchmark]
+k = 1
+timeout_s = 900
+workers = 1
+agents = [
+  # "mini-gemini:gemini/gemini-3.5-flash-lite",
+]

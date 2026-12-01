@@ -10,7 +10,7 @@ from factory import evidence
 from factory.pipeline import PipelineConfig
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = sorted(p for p in (ROOT / "submission").iterdir() if (p / "task.toml").exists())
+PACKAGES = sorted(p for p in (ROOT / "tests" / "fixtures" / "packages").iterdir() if (p / "task.toml").exists())
 
 
 def _attempt(task, agent, resolved, category, model=None, attempt=1, f2p=(3, 3), tampered=()):
@@ -91,3 +91,20 @@ def test_pipeline_configs_parse():
         assert pc.repos and all(r.drafts for r in pc.repos)
     with pytest.raises(ValueError):
         PipelineConfig.model_validate({"repos": [], "typo": 1})
+
+
+def test_mcp_author_reported_instead_of_human(tmp_path):
+    from factory.review.store import TaskStore
+
+    pkg = tmp_path / "store" / PACKAGES[0].name
+    shutil.copytree(PACKAGES[0], pkg)
+    toml = (pkg / "task.toml").read_text(encoding="utf-8")
+    toml = toml.replace('model = "human"', 'model = "human"\nauthor = "claude-code (mcp)"')
+    (pkg / "task.toml").write_text(toml, encoding="utf-8")
+    row = evidence.read_task(pkg)
+    assert row.author == "claude-code (mcp)"
+    div = evidence.diversity([row])
+    assert div["authors"] == {"claude-code (mcp)": 1}
+    summary = TaskStore(tmp_path / "store").summary()
+    assert summary["human_authored"] == []
+    assert summary["mcp_authored"] == [PACKAGES[0].name]

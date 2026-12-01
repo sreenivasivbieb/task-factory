@@ -1,0 +1,208 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_mutually_exclusive.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_mutually_exclusive.py"
+    ],
+    "exit_code": 1,
+    "stdout": "........F........F.F.........                                            [100%]\n=================================== FAILURES ===================================\n__ test_single_or_none_ok[args0-json=False yaml=False csv=None verbose=False] __\n\nrunner = <click.testing.CliRunner object at 0x7b7443378b90>, args = []\nexpected = 'json=False yaml=False csv=None verbose=False'\n\n    @pytest.mark.parametrize(\n        \"args, expected\",\n        [\n            ([], \"json=False yaml=False csv=None verbose=False\"),\n            ([\"--json\"], \"json=True yaml=False csv=None verbose=False\"),\n            ([\"--yaml\", \"--verbose\"], \"json=False yaml=True csv=None verbose=True\"),\n            ([\"--csv\", \"x\"], \"json=False yaml=False csv=x verbose=False\"),\n        ],\n    )\n    def test_single_or_none_ok(runner, args, expected):\n        result = runner.invoke(_make_cmd(), args)\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: One of the options -j, --yaml, --csv is required.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:63: AssertionError\n_______________________ test_default_map_does_not_count ________________________\n\nrunner = <click.testing.CliRunner object at 0x7b7443198bd0>\n\n    def test_default_map_does_not_count(runner):\n        group = click.MutuallyExclusiveGroup(required=True)\n    \n        @click.command()\n        @click.option(\"--a\", mutually_exclusive=group)\n        @click.option(\"--b\", mutually_exclusive=group)\n        def cli(a, b):\n            click.echo(f\"{a}-{b}\")\n    \n        result = runner.invoke(cli, [\"--a\", \"x\"], default_map={\"b\": \"y\"})\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: One of the options --a, --b is required.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:118: AssertionError\n________________________ test_required_group_satisfied _________________________\n\nrunner = <click.testing.CliRunner object at 0x7b7443199d10>\n\n    def test_required_group_satisfied(runner):\n        result = runner.invoke(_make_cmd(required=True), [\"--yaml\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: One of the options -j, --yaml, --csv is required.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\ntests/test_mutually_exclusive.py:136: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_mutually_exclusive.py::test_single_or_none_ok[args0-json=False yaml=False csv=None verbose=False] - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: One of the options -j, --yaml, --csv is required.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_default_map_does_not_count - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: One of the options --a, --b is required.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_required_group_satisfied - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: One of the options -j, --yaml, --csv is required.\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\n3 failed, 26 passed in 0.06s\n",
+    "stderr": "",
+    "duration_s": 0.555,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"3\" skipped=\"0\" tests=\"29\" time=\"0.069\" timestamp=\"2026-12-01T19:41:53.148170+00:00\" hostname=\"a44bd2449bd9\"><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_exported\" file=\"tests/test_mutually_exclusive.py\" line=\"19\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_group_attributes\" file=\"tests/test_mutually_exclusive.py\" line=\"25\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_option_attribute\" file=\"tests/test_mutually_exclusive.py\" line=\"30\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[fmt]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[bad1]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[True]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[bad3]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_argument_does_not_accept_keyword\" file=\"tests/test_mutually_exclusive.py\" line=\"45\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args0-json=False yaml=False csv=None verbose=False]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.002\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: One of the options -j, --yaml, --csv is required.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7b7443378b90&gt;, args = []\nexpected = 'json=False yaml=False csv=None verbose=False'\n\n    @pytest.mark.parametrize(\n        \"args, expected\",\n        [\n            ([], \"json=False yaml=False csv=None verbose=False\"),\n            ([\"--json\"], \"json=True yaml=False csv=None verbose=False\"),\n            ([\"--yaml\", \"--verbose\"], \"json=False yaml=True csv=None verbose=True\"),\n            ([\"--csv\", \"x\"], \"json=False yaml=False csv=x verbose=False\"),\n        ],\n    )\n    def test_single_or_none_ok(runner, args, expected):\n        result = runner.invoke(_make_cmd(), args)\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: One of the options -j, --yaml, --csv is required.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:63: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args1-json=True yaml=False csv=None verbose=False]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args2-json=False yaml=True csv=None verbose=True]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args3-json=False yaml=False csv=x verbose=False]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_two_options_conflict\" file=\"tests/test_mutually_exclusive.py\" line=\"66\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_three_options_conflict\" file=\"tests/test_mutually_exclusive.py\" line=\"73\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_envvar_counts_as_explicit\" file=\"tests/test_mutually_exclusive.py\" line=\"81\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_envvar_alone_ok\" file=\"tests/test_mutually_exclusive.py\" line=\"87\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_default_does_not_count\" file=\"tests/test_mutually_exclusive.py\" line=\"93\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_default_map_does_not_count\" file=\"tests/test_mutually_exclusive.py\" line=\"107\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: One of the options --a, --b is required.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7b7443198bd0&gt;\n\n    def test_default_map_does_not_count(runner):\n        group = click.MutuallyExclusiveGroup(required=True)\n    \n        @click.command()\n        @click.option(\"--a\", mutually_exclusive=group)\n        @click.option(\"--b\", mutually_exclusive=group)\n        def cli(a, b):\n            click.echo(f\"{a}-{b}\")\n    \n        result = runner.invoke(cli, [\"--a\", \"x\"], default_map={\"b\": \"y\"})\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: One of the options --a, --b is required.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:118: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_required_group_missing\" file=\"tests/test_mutually_exclusive.py\" line=\"125\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_required_group_satisfied\" file=\"tests/test_mutually_exclusive.py\" line=\"133\" time=\"0.001\"><failure message=\"AssertionError: Usage: cli [OPTIONS]&#10;  Try 'cli --help' for help.&#10;  &#10;  Error: One of the options -j, --yaml, --csv is required.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7b7443199d10&gt;\n\n    def test_required_group_satisfied(runner):\n        result = runner.invoke(_make_cmd(required=True), [\"--yaml\"])\n&gt;       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: cli [OPTIONS]\nE         Try 'cli --help' for help.\nE         \nE         Error: One of the options -j, --yaml, --csv is required.\nE         \nE       assert 2 == 0\nE        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code\n\ntests/test_mutually_exclusive.py:136: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_required_group_conflict_reported_first\" file=\"tests/test_mutually_exclusive.py\" line=\"138\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_separate_groups_are_independent\" file=\"tests/test_mutually_exclusive.py\" line=\"145\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_first_violated_group_in_declaration_order\" file=\"tests/test_mutually_exclusive.py\" line=\"163\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_equal_settings_distinct_groups\" file=\"tests/test_mutually_exclusive.py\" line=\"179\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_repeated_same_option_ok\" file=\"tests/test_mutually_exclusive.py\" line=\"190\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_help_still_works\" file=\"tests/test_mutually_exclusive.py\" line=\"206\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_resilient_parsing_skips_check\" file=\"tests/test_mutually_exclusive.py\" line=\"212\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_make_context_raises_usage_error\" file=\"tests/test_mutually_exclusive.py\" line=\"221\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_in_subcommand\" file=\"tests/test_mutually_exclusive.py\" line=\"228\" time=\"0.001\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_exported",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_group_attributes",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_option_attribute",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[fmt]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[bad1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[True]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[bad3]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_argument_does_not_accept_keyword",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args0-json=False yaml=False csv=None verbose=False]",
+        "status": "failed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args1-json=True yaml=False csv=None verbose=False]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args2-json=False yaml=True csv=None verbose=True]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args3-json=False yaml=False csv=x verbose=False]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_two_options_conflict",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_three_options_conflict",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_envvar_counts_as_explicit",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_envvar_alone_ok",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_default_does_not_count",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_default_map_does_not_count",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_required_group_missing",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_required_group_satisfied",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_required_group_conflict_reported_first",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_separate_groups_are_independent",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_first_violated_group_in_declaration_order",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_equal_settings_distinct_groups",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_repeated_same_option_ok",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_help_still_works",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_resilient_parsing_skips_check",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_make_context_raises_usage_error",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_in_subcommand",
+        "status": "passed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 26,
+      "failed": 3,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

@@ -317,6 +317,23 @@ class TaskPackage(Model):
 # --------------------------------------------------------------------------- helpers
 
 
+def is_mcp_author(value: str | None) -> bool:
+    """True when an author/model identifier names an MCP coding agent rather than a human."""
+    low = (value or "").lower()
+    return "claude-code" in low or "(mcp)" in low
+
+
+def resolve_generated_model(model: str | None, author: str | None = None) -> str:
+    """Resolve effective generator model, treating MCP-authored drafts/packages as agent-authored."""
+    m = (model or "").strip()
+    a = (author or "").strip()
+    if m and m != "human":
+        return m
+    if is_mcp_author(a):
+        return a
+    return m or "human"
+
+
 def slugify(text: str, max_len: int = 32) -> str:
     """Lower-case, dash-separated slug used in task IDs."""
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")

@@ -1,0 +1,172 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_command_aliases.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_command_aliases.py"
+    ],
+    "exit_code": 1,
+    "stdout": "................F...F..                                                  [100%]\n=================================== FAILURES ===================================\n__________________ test_alias_conflicts_with_existing_command __________________\n\n    def test_alias_conflicts_with_existing_command():\n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command()\n        def show():\n            pass\n    \n        bad = click.Command(\"display\", aliases=[\"show\"])\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE ValueError\n\ntests/test_command_aliases.py:156: Failed\n__________________________ test_alias_in_chain_group ___________________________\n\nrunner = <click.testing.CliRunner object at 0x72427b215950>\n\n    def test_alias_in_chain_group(runner):\n        @click.group(chain=True)\n        @click.pass_context\n        def cli(ctx):\n            pass\n    \n        @cli.command(aliases=[\"a\"])\n        @click.pass_context\n        def alpha(ctx):\n            click.echo(f\"alpha:{ctx.info_name}\")\n    \n>       @cli.command(aliases=[\"b\"])\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_command_aliases.py:206: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/core.py:1896: in decorator\n    self.add_command(cmd)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <Group cli>, cmd = <Command beta>, name = 'beta'\n\n    def add_command(self, cmd: Command, name: str | None = None) -> None:\n        \"\"\"Registers another :class:`Command` with this group.  If the name\n        is not provided, the name of the command is used.\n        \"\"\"\n        name = name or cmd.name\n        if name is None:\n            raise TypeError(\"Command has no name.\")\n        _check_nested_chain(self, name, cmd, register=True)\n    \n        for other_name, other in self.commands.items():\n            if other_name == name:\n                continue\n    \n            if name in other.aliases:\n                raise ValueError(\n                    f\"Command name {name!r} conflicts with an alias of command\"\n                    f\" {other_name!r}.\"\n                )\n    \n            for alias in cmd.aliases:\n                if alias != other_name or alias in other.aliases:\n>                   raise ValueError(\n                        f\"Alias {alias!r} of command {name!r} conflicts with\"\n                        f\" command {other_name!r}.\"\n                    )\nE                   ValueError: Alias 'b' of command 'beta' conflicts with command 'alpha'.\n\nsrc/click/core.py:1848: ValueError\n=========================== short test summary info ============================\nFAILED tests/test_command_aliases.py::test_alias_conflicts_with_existing_command - Failed: DID NOT RAISE ValueError\nFAILED tests/test_command_aliases.py::test_alias_in_chain_group - ValueError: Alias 'b' of command 'beta' conflicts with command 'alpha'.\n2 failed, 21 passed in 0.13s\n",
+    "stderr": "",
+    "duration_s": 0.878,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"2\" skipped=\"0\" tests=\"23\" time=\"0.142\" timestamp=\"2026-12-01T19:43:12.305354+00:00\" hostname=\"4f788b3e4255\"><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_default_is_empty_list\" file=\"tests/test_command_aliases.py\" line=\"25\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_order_kept_and_deduplicated\" file=\"tests/test_command_aliases.py\" line=\"31\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_string_rejected\" file=\"tests/test_command_aliases.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_invalid_items_rejected[bad0]\" file=\"tests/test_command_aliases.py\" line=\"43\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_invalid_items_rejected[bad1]\" file=\"tests/test_command_aliases.py\" line=\"43\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_aliases_invalid_items_rejected[bad2]\" file=\"tests/test_command_aliases.py\" line=\"43\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_invoke_via_alias_uses_registered_name[rm]\" file=\"tests/test_command_aliases.py\" line=\"49\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_invoke_via_alias_uses_registered_name[delete]\" file=\"tests/test_command_aliases.py\" line=\"49\" time=\"0.002\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_invoke_via_registered_name\" file=\"tests/test_command_aliases.py\" line=\"57\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_unknown_name_still_fails\" file=\"tests/test_command_aliases.py\" line=\"63\" time=\"0.002\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_get_command_and_resolve_alias\" file=\"tests/test_command_aliases.py\" line=\"69\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_list_commands_excludes_aliases\" file=\"tests/test_command_aliases.py\" line=\"83\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_registered_under_custom_name\" file=\"tests/test_command_aliases.py\" line=\"88\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_help_lists_aliases\" file=\"tests/test_command_aliases.py\" line=\"104\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_hidden_command_alias_hidden\" file=\"tests/test_command_aliases.py\" line=\"116\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_completion_offers_aliases\" file=\"tests/test_command_aliases.py\" line=\"133\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_conflicts_with_existing_command\" file=\"tests/test_command_aliases.py\" line=\"145\" time=\"0.000\"><failure message=\"Failed: DID NOT RAISE ValueError\">def test_alias_conflicts_with_existing_command():\n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command()\n        def show():\n            pass\n    \n        bad = click.Command(\"display\", aliases=[\"show\"])\n&gt;       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE ValueError\n\ntests/test_command_aliases.py:156: Failed</failure></testcase><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_conflicts_with_existing_alias\" file=\"tests/test_command_aliases.py\" line=\"160\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_name_conflicts_with_existing_alias\" file=\"tests/test_command_aliases.py\" line=\"171\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_replacing_same_name_is_allowed\" file=\"tests/test_command_aliases.py\" line=\"182\" time=\"0.000\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_in_chain_group\" file=\"tests/test_command_aliases.py\" line=\"194\" time=\"0.000\"><failure message=\"ValueError: Alias 'b' of command 'beta' conflicts with command 'alpha'.\">runner = &lt;click.testing.CliRunner object at 0x72427b215950&gt;\n\n    def test_alias_in_chain_group(runner):\n        @click.group(chain=True)\n        @click.pass_context\n        def cli(ctx):\n            pass\n    \n        @cli.command(aliases=[\"a\"])\n        @click.pass_context\n        def alpha(ctx):\n            click.echo(f\"alpha:{ctx.info_name}\")\n    \n&gt;       @cli.command(aliases=[\"b\"])\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_command_aliases.py:206: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/core.py:1896: in decorator\n    self.add_command(cmd)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;Group cli&gt;, cmd = &lt;Command beta&gt;, name = 'beta'\n\n    def add_command(self, cmd: Command, name: str | None = None) -&gt; None:\n        \"\"\"Registers another :class:`Command` with this group.  If the name\n        is not provided, the name of the command is used.\n        \"\"\"\n        name = name or cmd.name\n        if name is None:\n            raise TypeError(\"Command has no name.\")\n        _check_nested_chain(self, name, cmd, register=True)\n    \n        for other_name, other in self.commands.items():\n            if other_name == name:\n                continue\n    \n            if name in other.aliases:\n                raise ValueError(\n                    f\"Command name {name!r} conflicts with an alias of command\"\n                    f\" {other_name!r}.\"\n                )\n    \n            for alias in cmd.aliases:\n                if alias != other_name or alias in other.aliases:\n&gt;                   raise ValueError(\n                        f\"Alias {alias!r} of command {name!r} conflicts with\"\n                        f\" command {other_name!r}.\"\n                    )\nE                   ValueError: Alias 'b' of command 'beta' conflicts with command 'alpha'.\n\nsrc/click/core.py:1848: ValueError</failure></testcase><testcase classname=\"tests.test_command_aliases\" name=\"test_nested_group_alias\" file=\"tests/test_command_aliases.py\" line=\"214\" time=\"0.001\" /><testcase classname=\"tests.test_command_aliases\" name=\"test_alias_with_token_normalize_func\" file=\"tests/test_command_aliases.py\" line=\"232\" time=\"0.001\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_default_is_empty_list",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_order_kept_and_deduplicated",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_string_rejected",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad0]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_aliases_invalid_items_rejected[bad2]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_invoke_via_alias_uses_registered_name[rm]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_invoke_via_alias_uses_registered_name[delete]",
+        "status": "passed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_invoke_via_registered_name",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_unknown_name_still_fails",
+        "status": "passed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_get_command_and_resolve_alias",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_list_commands_excludes_aliases",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_registered_under_custom_name",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_help_lists_aliases",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_hidden_command_alias_hidden",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_completion_offers_aliases",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_conflicts_with_existing_command",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_conflicts_with_existing_alias",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_name_conflicts_with_existing_alias",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_replacing_same_name_is_allowed",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_in_chain_group",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_nested_group_alias",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_command_aliases.py::test_alias_with_token_normalize_func",
+        "status": "passed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 21,
+      "failed": 2,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

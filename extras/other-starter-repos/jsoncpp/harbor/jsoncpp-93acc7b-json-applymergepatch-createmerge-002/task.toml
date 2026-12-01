@@ -1,0 +1,56 @@
+schema_version = "1.4"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+
+[metadata]
+task_id = "jsoncpp-93acc7b-json-applymergepatch-createmerge-002"
+display_title = "JSON Merge Patch (RFC 7386) for jsoncpp"
+category = "feature"
+tags = ["data transformation", "cross-feature interaction", "error handling"]
+language = "cpp"
+repository = "jsoncpp"
+repository_url = "https://github.com/open-source-parsers/jsoncpp"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+base_commit_hash = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+license = "MIT OR Public-Domain"
+license_file = "LICENSE"
+generated_by = "task-factory"
+author = "Claude Code agent (claude-opus-5-5) via task-factory MCP tools"
+model = "claude-opus-5-5"
+test_framework = "ctest"
+fail_to_pass = [
+  "tests/test_merge_patch.cpp::apply_deep_nested_merge",
+  "tests/test_merge_patch.cpp::apply_empty_patch_keeps_target",
+  "tests/test_merge_patch.cpp::apply_nested_array_patch_keeps_nulls",
+  "tests/test_merge_patch.cpp::apply_remove_missing_is_noop",
+  "tests/test_merge_patch.cpp::apply_to_null_and_scalar_targets",
+  "tests/test_merge_patch.cpp::create_add_change_remove",
+  "tests/test_merge_patch.cpp::create_arrays_with_nulls_are_fine",
+  "tests/test_merge_patch.cpp::create_identical_is_empty",
+  "tests/test_merge_patch.cpp::create_keeps_existing_null",
+  "tests/test_merge_patch.cpp::create_nested_minimal",
+  "tests/test_merge_patch.cpp::create_nested_null_via_recursion_errors",
+  "tests/test_merge_patch.cpp::create_new_nested_object_member",
+  "tests/test_merge_patch.cpp::create_non_object_roots",
+  "tests/test_merge_patch.cpp::create_null_member_errors",
+  "tests/test_merge_patch.cpp::create_type_change_replaces",
+  "tests/test_merge_patch.cpp::has_null_member",
+  "tests/test_merge_patch.cpp::rfc_example_document",
+  "tests/test_merge_patch.cpp::rfc_member_cases",
+  "tests/test_merge_patch.cpp::rfc_replacement_cases",
+  "tests/test_merge_patch.cpp::roundtrip_many",
+]
+pass_to_pass_count = 3
+manual_edit = false
+
+[verifier]
+timeout_sec = 2700.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

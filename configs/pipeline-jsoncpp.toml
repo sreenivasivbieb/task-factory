@@ -1,0 +1,35 @@
+# Track 1, open-source-parsers/jsoncpp: the whole pipeline in one command (WSL / Linux, Docker running):
+#
+#   uv run factory pipeline configs/pipeline-jsoncpp.toml
+#
+# load + pin 93acc7b (1.10.0) -> inspect + CMake build + CTest baseline -> every draft in
+# examples/jsoncpp/drafts through gates G0-G7 (mutation score 1.0) -> publish native + Harbor
+# -> oracle 100 % / noop 0 % -> benchmark (optional) -> REPORT.md + evidence.
+# Then the Harbor 0.25 matrix:  uv run factory harbor-check submission/jsoncpp/pipeline/harbor
+# Or both, with a stage summary:  bash scripts/track1.sh jsoncpp
+#
+# Output goes to submission/jsoncpp/pipeline/ so the already-submitted packages are never overwritten.
+
+[pipeline]
+out = "workdir/other-repos/jsoncpp"
+root = "workdir/pipeline-jsoncpp"
+config = "configs/jsoncpp-hackathon.toml"
+harbor = true
+sanity = true
+parallel_repos = false
+harness_workers = 1
+
+[[pipeline.repos]]
+name = "jsoncpp"
+source = "https://github.com/open-source-parsers/jsoncpp"
+commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+drafts = ["examples/jsoncpp/drafts/*"]
+selftest = "examples/jsoncpp/selftest"                # 1 good + known-bad jsoncpp drafts, one per reject code
+
+[pipeline.benchmark]
+k = 1
+timeout_s = 900
+workers = 1
+agents = [
+  # "mini-gemini:gemini/gemini-3.5-flash-lite",
+]

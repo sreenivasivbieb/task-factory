@@ -28,6 +28,8 @@ from dataclasses import dataclass, field
 from itertools import combinations
 from pathlib import Path
 
+from .models import is_mcp_author, resolve_generated_model
+
 SANITY_AGENTS = {"oracle", "noop"}
 GATE_ORDER = ["G0", "G1", "G7", "G2", "G3", "G4", "G6", "G5"]
 GATE_NAMES = {
@@ -117,8 +119,12 @@ def read_task(pkg: Path) -> TaskRow:
     gates = {g["gate"]: g["passed"] for g in report.get("gates", [])}
     if not gates:  # older packages only list the gates that ran
         gates = {g: True for g in meta.get("validation", {}).get("gates", [])}
-    gen = meta.get("generated_by", {})
-    author = gen.get("model") or "human"
+    gen = meta.get("generated_by")
+    if isinstance(gen, dict):
+        author = resolve_generated_model(gen.get("model"), gen.get("author"))
+    else:
+        md = meta.get("metadata", {})
+        author = resolve_generated_model(md.get("model"), md.get("author"))
     v = meta.get("validation", {})
     row = TaskRow(
         task_id=meta["task_id"], repo=meta.get("repo_name", ""), language=meta.get("language") or "",
@@ -162,10 +168,17 @@ def diversity(rows: list[TaskRow], dup_threshold: float = 0.6) -> dict:
     def spread(values):
         return {"min": min(values), "median": statistics.median(values), "max": max(values)} if values else {}
 
+    def _author_bucket(author_val: str) -> str:
+        if author_val == "human":
+            return "human"
+        if is_mcp_author(author_val):
+            return author_val
+        return "model"
+
     return {
         "tasks": len(rows),
         "repos": dist(lambda r: r.repo), "languages": dist(lambda r: r.language), "kinds": dist(lambda r: r.kind),
-        "tiers": dist(lambda r: r.tier), "authors": dist(lambda r: "human" if r.author == "human" else "model"),
+        "tiers": dist(lambda r: r.tier), "authors": dist(lambda r: _author_bucket(r.author)),
         "tags": dict(all_tags.most_common()),
         "files_touched": spread([r.files_touched for r in rows]),
         "multi_file_tasks": sum(1 for r in rows if r.files_touched > 1),
