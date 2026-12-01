@@ -58,3 +58,14 @@ def test_background_job_runs_a_factory_command():
         match = next(j for j in jobs if j["job_id"] == job["job_id"])
         assert match["duration_s"] == status["duration_s"]
     asyncio.run(_session(check))
+
+
+def test_scaffold_task_sets_both_author_and_model(tmp_path):
+    async def check(session, _):
+        out = _json(await session.call_tool("scaffold_task", {
+            "name": "mcp-sample", "title": "Sample MCP task", "workdir": str(tmp_path),
+        }))
+        meta = json.loads((Path(out["draft"]) / "task.json").read_text(encoding="utf-8"))
+        assert meta["author"] == "claude-code (mcp)"
+        assert meta["model"] == "claude-code (mcp)"
+    asyncio.run(_session(check))

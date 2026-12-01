@@ -32,7 +32,7 @@ from typing import Literal
 from pydantic import Field
 
 from ..errors import ConfigError, PackageError
-from ..models import Model, TaskPackage
+from ..models import Model, TaskPackage, is_mcp_author, resolve_generated_model
 
 Status = Literal["pending", "approved", "deleted"]
 Action = Literal["add", "approve", "delete", "restore", "edit", "note", "assign", "unassign", "result"]
@@ -100,9 +100,10 @@ class TaskEntry:
     @property
     def author(self) -> str:
         gb = self.meta.generated_by
-        if gb.model == "human":
+        resolved = resolve_generated_model(gb.model, gb.author)
+        if resolved == "human":
             return f"human ({gb.author})" if gb.author else "human"
-        return gb.model
+        return resolved
 
     @property
     def last_reason(self) -> str | None:
@@ -278,9 +279,19 @@ class TaskStore:
         counts = {s: sum(1 for e in entries if e.status == s) for s in ("pending", "approved", "deleted")}
         deleted = [{"task_id": e.task_id, "reason": e.last_reason, "by": e.events[-1].reviewer if e.events else None}
                    for e in entries if e.status == "deleted"]
-        human = [e.task_id for e in entries if e.meta.generated_by.model == "human"]
+        human = [
+            e.task_id for e in entries
+            if resolve_generated_model(e.meta.generated_by.model, e.meta.generated_by.author) == "human"
+        ]
+        mcp = [
+            e.task_id for e in entries
+            if is_mcp_author(resolve_generated_model(e.meta.generated_by.model, e.meta.generated_by.author))
+        ]
         edited = [{"task_id": e.task_id, "reason": e.meta.manual_edit_reason} for e in entries if e.meta.manual_edit]
-        return {"counts": counts, "deleted": deleted, "human_authored": human, "manual_edits": edited}
+        out = {"counts": counts, "deleted": deleted, "human_authored": human, "manual_edits": edited}
+        if mcp:
+            out["mcp_authored"] = mcp
+        return out
 
     def write_summary(self, path: Path) -> Path:
         path.write_text(json.dumps(self.summary(), indent=2) + "\n", encoding="utf-8")

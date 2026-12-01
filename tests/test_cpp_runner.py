@@ -82,3 +82,19 @@ def test_cpp_junit_runner_crash_and_fallback_and_ctest_normalization():
     ctest_tc = ET.fromstring('<testcase name="jsoncpp_test" classname="jsoncpp_test" status="fail" time="0.5"/>')
     norm = cpp_junit_runner._normalize_ctest_case(ctest_tc)
     assert norm.find("failure") is not None
+
+
+def test_gemini_model_client_defaults_and_hackathon_configs(monkeypatch):
+    from factory.model_client import ModelClient
+
+    monkeypatch.delenv("FACTORY_MODEL_URL", raising=False)
+    monkeypatch.delenv("FACTORY_MODEL_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gem-key")
+    client = ModelClient("gemini/gemini-3.5-flash-lite")
+    assert client.base_url == "https://generativelanguage.googleapis.com/v1beta/openai"
+    assert client.key == "test-gem-key"
+    assert client._wire_model == "gemini-3.5-flash-lite"
+
+    for name in ("click-hackathon.toml", "zod-hackathon.toml", "jsoncpp-hackathon.toml"):
+        cfg = FactoryConfig.load(ROOT / "configs" / name)
+        assert cfg.reference.models.profiler == ["gemini/gemini-3.5-flash-lite"]

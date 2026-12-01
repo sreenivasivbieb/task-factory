@@ -99,9 +99,14 @@ includes Harbor 0.25.
     were skipped.
   - The drafts are committed, so the whole pipeline can be re-run from them with one command.
 - **Who decides validity:** only executed checks. The author's claims count for nothing.
-- **Unattended authoring paths:** the factory also has `factory produce` and `factory run`. Their free-tier
-  OpenRouter models ran out of requests during research (50 per day) before producing a package that passed
-  every gate, so authoring moved to the MCP loop. This is stated in [PROVENANCE.md](PROVENANCE.md).
+- **Unattended authoring paths:** the factory also has `factory produce` and `factory run`.
+  - **Why they were not used:** their free-tier OpenRouter models ran out of requests during research (50 per
+    day) before producing a package that passed every gate, so authoring moved to the MCP loop. This is
+    stated in [PROVENANCE.md](PROVENANCE.md).
+  - **Since 2026-12-02:** the model client talks to Gemini directly (`gemini/<id>` with `GEMINI_API_KEY`), and
+    `configs/click-hackathon.toml` runs every reference-pipeline role on `gemini/gemini-3.5-flash-lite`. The
+    unattended path therefore needs only that key:
+    `uv run factory produce --config configs/click-hackathon.toml --model gemini/gemini-3.5-flash-lite`.
 
 ## 3. The five tasks
 
@@ -221,7 +226,7 @@ How the gates run:
 | Role | Model | Why |
 |---|---|---|
 | Task author | `claude-opus-5-5` (Claude Code agent through the factory's MCP server) | Reads a large codebase and writes tests that survive mutation testing. It still had to pass every gate. |
-| Feature research | the factory's reference pipeline (`factory run`) with free OpenRouter models (`baidu/ernie-5.5-flash-preview:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`); a critic from a different model family than the drafter | Automated idea generation from peer projects; 14 proposals, 5 chosen |
+| Feature research | the factory's reference pipeline (`factory run`) with free OpenRouter models (`baidu/ernie-5.5-flash-preview:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`), and a critic from a different model family than the drafter. Now configured for `gemini/gemini-3.5-flash-lite` (native Gemini client). | Automated idea generation from peer projects; 14 proposals, 5 chosen |
 | Model under test | `gemini/gemini-3.5-flash-lite` through mini-swe-agent | Fits the event's free-tier limits; a small, fast model separates easy tasks from hard ones |
 | Model under test (available, not in the results) | free OpenCode Zen models (`opencode/beam-free`, …) through the OpenCode CLI (`[harness.agents.opencode]`) | Wired in and smoke-tested. The free tier stopped routing the model after about 10 requests (`Model unavailable` after a 10-minute stall), so a 5-task run is not reliable without a Zen key. |
 | Controls | `oracle` (applies the reference), `noop` (changes nothing) | Must score 100 % and 0 %, which shows the grader works |
