@@ -15,7 +15,7 @@ license = "BSD-3-Clause"
 license_file = "LICENSE.txt"
 generated_by = "task-factory"
 author = "claude-code (mcp)"
-model = "human"
+model = "claude-code (mcp)"
 test_framework = "pytest"
 fail_to_pass = [
   "tests/test_callback_pipeline.py::test_argument_pipeline",

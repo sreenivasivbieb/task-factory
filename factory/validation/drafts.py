@@ -22,7 +22,7 @@ from pathlib import Path
 
 from ..ecosystems import registry
 from ..errors import PackageError
-from ..models import GeneratedBy, RepoSpec, TaskDraft, make_task_id
+from ..models import GeneratedBy, RepoSpec, TaskDraft, make_task_id, resolve_generated_model
 from ..repo.loader import SYNTHETIC_GIT_ENV, export_clean
 
 
@@ -78,7 +78,10 @@ def load_draft_dir(path: Path, spec: RepoSpec, n: int = 1) -> TaskDraft:
         solution_patch=patch,
         test_files=_files_under(path / "tests", spec.language),
         touched_files=sorted(after) or _touched_from_patch(patch),
-        generated_by=GeneratedBy(model=meta.get("model", "human")),
+        generated_by=GeneratedBy(
+            model=resolve_generated_model(meta.get("model"), meta.get("author")),
+            author=meta.get("author"),
+        ),
         manual_edit=meta.get("manual_edit", False),
         manual_edit_reason=meta.get("manual_edit_reason"),
     )

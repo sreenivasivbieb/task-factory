@@ -52,6 +52,16 @@ similarity_flag = 0.5
 similarity_max = 0.8
 out = "submission/zod/harbor"
 
+[reference.models]
+profiler    = ["gemini/gemini-3.5-flash-lite"]
+scout       = ["gemini/gemini-3.5-flash-lite"]
+miner       = ["gemini/gemini-3.5-flash-lite"]
+researcher  = ["gemini/gemini-3.5-flash-lite"]
+drafter     = ["gemini/gemini-3.5-flash-lite"]
+critic      = ["gemini/gemini-3.5-flash-lite"]
+author      = ["gemini/gemini-3.5-flash-lite"]
+test_writer = ["gemini/gemini-3.5-flash-lite"]
+
 [reference.benchmark]
 agents = ["mini-gemini:gemini/gemini-3.5-flash-lite"]
 k = 1

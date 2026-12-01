@@ -33,6 +33,7 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field
 
 from .errors import ConfigError
+from .models import resolve_generated_model
 
 log = logging.getLogger("factory.pipeline")
 
@@ -230,8 +231,12 @@ def run(pipeline_file: Path, *, only: list[str] | None = None, skip: list[str] |
                     log.warning("%s: produce = %d but no models (set models or FACTORY_MODEL); skipped",
                                 job.name, job.produce)
                 else:
-                    made = sum(1 for p in (wd / "tasks").glob("*/task.toml")
-                               if 'model = "human"' not in p.read_text(encoding="utf-8"))
+                    def _is_model_task(toml_path: Path) -> bool:
+                        data = tomllib.loads(toml_path.read_text(encoding="utf-8"))
+                        gen = data.get("generated_by", {})
+                        return resolve_generated_model(gen.get("model"), gen.get("author")) != "human"
+
+                    made = sum(1 for p in (wd / "tasks").glob("*/task.toml") if _is_model_task(p))
                     if made < job.produce:
                         _factory(["produce", "--count", str(job.produce - made), "--approve",
                                   *[a for m in models for a in ("--model", m)], *common], ok=(0, 4), prefix=tag)

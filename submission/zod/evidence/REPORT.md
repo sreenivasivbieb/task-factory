@@ -41,7 +41,7 @@ oracle ✅ = the reference solution resolves the task in the harness; noop ✅ =
 | languages | {'node': 5} |
 | kinds | {'feature': 5} |
 | size tier (S/M/L) | {'L': 5} |
-| author | {'human': 5} |
+| author | {'claude-code (mcp)': 5} |
 | multi-file tasks | 1/5 |
 | files touched | {'min': 1, 'median': 1, 'max': 3} |
 | lines changed | {'min': 13, 'median': 25, 'max': 40} |

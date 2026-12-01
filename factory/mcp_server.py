@@ -265,7 +265,7 @@ def build_server():
 
     @mcp.tool()
     def scaffold_task(name: str, title: str, workdir: str = DEFAULT_WORKDIR, kind: str = "feature",
-                      tags: list[str] | None = None) -> dict:
+                      tags: list[str] | None = None, model: str = "claude-code (mcp)") -> dict:
         """Create an empty task draft folder. Then write, with your file tools:
         requirements.md (what the solver sees: name every new public API, defaults, errors),
         after/<repo path> (the complete changed or new source files = the reference solution),
@@ -273,10 +273,11 @@ def build_server():
         Finally call validate_draft(path)."""
         from .review.authoring import scaffold_draft
 
-        path = scaffold_draft(ROOT / workdir / "drafts" / name, title, kind, tags or [], "claude-code (mcp)")
+        path = scaffold_draft(ROOT / workdir / "drafts" / name, title, kind, tags or [], model)
         task_json = path / "task.json"
         meta = json.loads(task_json.read_text(encoding="utf-8"))
-        meta["author"] = "claude-code (mcp)"
+        meta["author"] = model
+        meta["model"] = model
         task_json.write_text(json.dumps(meta, indent=2), encoding="utf-8")
         return {"draft": str(path), "files": sorted(str(p.relative_to(path)) for p in path.rglob("*") if p.is_file()),
                 "how_to": (path / "HOW_TO.md").read_text(encoding="utf-8") if (path / "HOW_TO.md").exists() else ""}

@@ -11,13 +11,14 @@
       "by": "claude-code (mcp)"
     }
   ],
-  "human_authored": [
+  "human_authored": [],
+  "manual_edits": [],
+  "mcp_authored": [
     "zod-d40c329-z-issuesbypath-group-error-issue-004",
     "zod-d40c329-zodarray-unique-reject-duplicate-006",
     "zod-d40c329-zodnumber-decimals-limit-fractio-002",
     "zod-d40c329-zodobject-exclusive-mutually-exc-003",
     "zod-d40c329-zodobject-renamekeys-typed-outpu-005",
     "zod-d40c329-zodarray-unique-reject-duplicate-001"
-  ],
-  "manual_edits": []
+  ]
 }

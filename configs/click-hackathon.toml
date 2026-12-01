@@ -85,18 +85,16 @@ similarity_max = 0.8
 out = "submission/click/harbor"
 
 [reference.models]
-# ModelClient talks directly to OpenRouter's /chat/completions API (NO "openrouter/" prefix here).
-# Using verified working :free models across distinct families (nvidia, baidu).
-# Critic uses a DIFFERENT model family from drafter for cross-family bias control.
-# Multiple models in author/test_writer enable the blind Builder Panel.
-profiler    = ["baidu/ernie-5.5-flash-preview:free"]
-scout       = ["baidu/ernie-5.5-flash-preview:free"]
-miner       = ["baidu/ernie-5.5-flash-preview:free"]
-researcher  = ["nvidia/nemotron-3-ultra-550b-a55b:free"]
-drafter     = ["baidu/ernie-5.5-flash-preview:free"]
-critic      = ["nvidia/nemotron-3-ultra-550b-a55b:free"]
-author      = ["nvidia/nemotron-3-ultra-550b-a55b:free", "baidu/ernie-5.5-flash-preview:free"]
-test_writer = ["nvidia/nemotron-3-ultra-550b-a55b:free", "baidu/ernie-5.5-flash-preview:free"]
+# ModelClient supports Gemini natively via GEMINI_API_KEY ("gemini/<id>"), OpenRouter via
+# FACTORY_MODEL_URL/FACTORY_MODEL_KEY, or OpenCode CLI ("opencode/...").
+profiler    = ["gemini/gemini-3.5-flash-lite"]
+scout       = ["gemini/gemini-3.5-flash-lite"]
+miner       = ["gemini/gemini-3.5-flash-lite"]
+researcher  = ["gemini/gemini-3.5-flash-lite"]
+drafter     = ["gemini/gemini-3.5-flash-lite"]
+critic      = ["gemini/gemini-3.5-flash-lite"]
+author      = ["gemini/gemini-3.5-flash-lite"]
+test_writer = ["gemini/gemini-3.5-flash-lite"]
 
 [reference.benchmark]
 # Benchmark agents: mini-gemini uses GEMINI_API_KEY + LiteLLM's gemini/ prefix.

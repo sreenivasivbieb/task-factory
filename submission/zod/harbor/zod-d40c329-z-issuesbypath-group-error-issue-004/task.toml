@@ -15,7 +15,7 @@ license = "MIT"
 license_file = "LICENSE"
 generated_by = "task-factory"
 author = "claude-code (mcp)"
-model = "human"
+model = "claude-code (mcp)"
 test_framework = "vitest"
 fail_to_pass = [
   "packages/zod/src/v4/classic/tests/issues-by-path.test.ts::available from core and mini",

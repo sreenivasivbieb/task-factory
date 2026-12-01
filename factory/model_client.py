@@ -161,11 +161,18 @@ class BedrockConverse:
 
 
 class ModelClient:
+    _GEMINI_OPENAI_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+
     def __init__(self, model: str | None):
         self.model = model or os.environ.get("FACTORY_MODEL")
         self._bedrock = BedrockConverse(self.model.split("/", 1)[1]) if (self.model or "").startswith("bedrock/") else None
         self._cli = OpencodeCLI(self.model) if self._bedrock is None and uses_opencode_cli(self.model) else None
-        base = os.environ.get("FACTORY_MODEL_URL", "https://api.openai.com/v1").strip()
+        default_url = (
+            self._GEMINI_OPENAI_URL
+            if (self.model or "").startswith("gemini/") and not os.environ.get("FACTORY_MODEL_URL")
+            else "https://api.openai.com/v1"
+        )
+        base = os.environ.get("FACTORY_MODEL_URL", default_url).strip()
         url = urlsplit(base)
         if (not url.hostname or url.username or url.password or url.query or url.fragment
                 or (url.scheme != "https" and not (
@@ -176,7 +183,14 @@ class ModelClient:
         self.key = os.environ.get("FACTORY_MODEL_KEY")
         if self.key is None and url.hostname == "api.openai.com":
             self.key = os.environ.get("OPENAI_API_KEY")
+        elif self.key is None and url.hostname == "generativelanguage.googleapis.com":
+            self.key = os.environ.get("GEMINI_API_KEY")
         self.key = self.key.strip() if self.key else None
+        self._wire_model = (
+            self.model.split("/", 1)[1]
+            if (self.model or "").startswith("gemini/") and url.hostname == "generativelanguage.googleapis.com"
+            else self.model
+        )
 
     def _request(self, route: str, data: dict | None = None) -> dict:
         import time
@@ -214,7 +228,7 @@ class ModelClient:
     def complete(self, messages: list[dict], tools: list[dict] | None = None) -> dict:
         if not self.model:
             raise ConfigError("Select a model with /models, --model, or FACTORY_MODEL")
-        data = {"model": self.model, "messages": messages}
+        data = {"model": self._wire_model, "messages": messages}
         if tools:
             data["tools"] = tools
         try:
