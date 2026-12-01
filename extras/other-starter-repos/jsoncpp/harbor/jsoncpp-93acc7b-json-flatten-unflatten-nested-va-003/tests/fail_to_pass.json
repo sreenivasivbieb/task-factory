@@ -1,0 +1,22 @@
+[
+  "tests/test_flatten.cpp::flatten_arrays_use_indices",
+  "tests/test_flatten.cpp::flatten_custom_separators",
+  "tests/test_flatten.cpp::flatten_does_not_modify_input",
+  "tests/test_flatten.cpp::flatten_empty_containers_are_leaves",
+  "tests/test_flatten.cpp::flatten_empty_member_name",
+  "tests/test_flatten.cpp::flatten_empty_separator_logic_error",
+  "tests/test_flatten.cpp::flatten_key_with_separator_throws",
+  "tests/test_flatten.cpp::flatten_nested_objects",
+  "tests/test_flatten.cpp::flatten_null_and_scalars_kept",
+  "tests/test_flatten.cpp::flatten_root_array",
+  "tests/test_flatten.cpp::flatten_root_leaf_cases",
+  "tests/test_flatten.cpp::roundtrip_object_documents",
+  "tests/test_flatten.cpp::split_flat_path",
+  "tests/test_flatten.cpp::unflatten_basic",
+  "tests/test_flatten.cpp::unflatten_conflicts",
+  "tests/test_flatten.cpp::unflatten_custom_separator_and_empty_segments",
+  "tests/test_flatten.cpp::unflatten_errors",
+  "tests/test_flatten.cpp::unflatten_extends_empty_object_leaf",
+  "tests/test_flatten.cpp::unflatten_numeric_segments_are_keys",
+  "tests/test_flatten.cpp::unflatten_root_key"
+]

@@ -1,0 +1,55 @@
+[verifier] regression run (existing tests)
+Internal ctest changing into directory: /repo/build
+Test project /repo/build
+    Start 1: jsoncpp_readerwriter
+1/3 Test #1: jsoncpp_readerwriter ................   Passed    0.55 sec
+    Start 2: jsoncpp_readerwriter_json_checker
+2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed    0.75 sec
+    Start 3: jsoncpp_test
+3/3 Test #3: jsoncpp_test ........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   1.31 sec
+[PASS] flatten_nested_objects
+[PASS] flatten_arrays_use_indices
+[PASS] flatten_root_array
+[PASS] flatten_empty_containers_are_leaves
+[PASS] flatten_null_and_scalars_kept
+[PASS] flatten_root_leaf_cases
+[PASS] flatten_custom_separators
+[PASS] flatten_empty_member_name
+[PASS] flatten_key_with_separator_throws
+[PASS] flatten_empty_separator_logic_error
+[PASS] split_flat_path
+[PASS] unflatten_basic
+[PASS] unflatten_numeric_segments_are_keys
+[PASS] unflatten_custom_separator_and_empty_segments
+[PASS] unflatten_root_key
+[PASS] unflatten_errors
+[PASS] unflatten_conflicts
+[PASS] unflatten_extends_empty_object_leaf
+[PASS] roundtrip_object_documents
+[PASS] flatten_does_not_modify_input
+[verifier] feature run (hidden tests)
+[PASS] flatten_nested_objects
+[PASS] flatten_arrays_use_indices
+[PASS] flatten_root_array
+[PASS] flatten_empty_containers_are_leaves
+[PASS] flatten_null_and_scalars_kept
+[PASS] flatten_root_leaf_cases
+[PASS] flatten_custom_separators
+[PASS] flatten_empty_member_name
+[PASS] flatten_key_with_separator_throws
+[PASS] flatten_empty_separator_logic_error
+[PASS] split_flat_path
+[PASS] unflatten_basic
+[PASS] unflatten_numeric_segments_are_keys
+[PASS] unflatten_custom_separator_and_empty_segments
+[PASS] unflatten_root_key
+[PASS] unflatten_errors
+[PASS] unflatten_conflicts
+[PASS] unflatten_extends_empty_object_leaf
+[PASS] roundtrip_object_documents
+[PASS] flatten_does_not_modify_input
+[verifier] reward 1 (all 20 feature tests passed)

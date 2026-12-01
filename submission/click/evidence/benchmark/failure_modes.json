@@ -1,8 +1,0 @@
-{
-  "mini-gemini:gemini/gemini-3.5-flash-lite": {
-    "broke existing tests": 2,
-    "edited the tests (restored before grading)": 2,
-    "wrong_behaviour: partial": 1,
-    "build_error": 1
-  }
-}

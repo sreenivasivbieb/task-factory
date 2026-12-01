@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click/harbor/click-cf19179-default-factory-for-options-and-002"
+    },
+    "trial_name": "click-cf19179-default-factory-fo__a7EYaCQ",
+    "trials_dir": "submission/click/harbor-check/oracle/click-cf19179-default-factory-for-options-and-002/2026-12-01__20-25-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "45a0e389-72e8-4646-bfa2-b0dc47a2fa1d"
+}

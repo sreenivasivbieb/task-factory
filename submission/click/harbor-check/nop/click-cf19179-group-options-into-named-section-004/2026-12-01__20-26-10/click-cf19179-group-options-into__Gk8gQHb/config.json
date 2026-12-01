@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/click/harbor/click-cf19179-group-options-into-named-section-004"
+    },
+    "trial_name": "click-cf19179-group-options-into__Gk8gQHb",
+    "trials_dir": "submission/click/harbor-check/nop/click-cf19179-group-options-into-named-section-004/2026-12-01__20-26-10",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bcd01bcd-6579-4af5-b262-d47c716845fd"
+}

@@ -1,8 +1,37 @@
 # CLI reference
 
+- `bash scripts/track1.sh` — the Track 1 submission in one command, with a live dashboard (below).
 - `factory` — the Python CLI (also installed as `task-factory`).
 - `node swe/cli.ts` — the SWE miner (`swe` inside the container).
 - Generated from the argument parser; run `factory COMMAND --help` for the same text.
+
+## `scripts/track1.sh` (Track 1, one command)
+
+| Command | What it does |
+|---|---|
+| `bash scripts/track1.sh click` | preflight → `factory pipeline configs/pipeline-click.toml` → `factory harbor-check` → evidence; live dashboard with one row per task |
+| `bash scripts/track1.sh click --benchmark AGENT:MODEL` | also runs a model under test (repeatable), e.g. `opencode:opencode/beam-free`, `mini-gemini:gemini/gemini-3.5-flash-lite` |
+| `bash scripts/track1.sh status [click]` | the submission's task matrix and stages, read from the files on disk (nothing runs) |
+| `bash scripts/track1.sh status all` | every configured repository (the submission and the extras): valid tasks, mutants, self-test, oracle/noop, Harbor, models |
+| `bash scripts/track1.sh click --replay LOG` | replays a saved run log in the dashboard (for demos; nothing runs) |
+
+- **Other options:**
+  - `--k N`: attempts per task;
+  - `--timeout S`: seconds per attempt;
+  - `--skip-harbor`;
+  - `--force`: redo finished steps;
+  - `--plain`: streamed output instead of the dashboard, used automatically when output is not a terminal;
+  - `--no-preflight`.
+- **Exit codes:**
+  - `0`: every stage passed and Harbor passed for every task;
+  - `1`: a stage failed;
+  - `2`: preflight failed;
+  - `4`: Harbor passed for only some tasks;
+  - `130`: interrupted (a rerun resumes).
+- **Files written:**
+  - the full command log: `workdir/logs/track1-<repo>-<time>.log`;
+  - the final dashboard: `dashboard.svg` and `dashboard.txt` in the output folder;
+  - stage timings: `track1_run.json` in the output folder.
 
 ## Options on every `factory` command
 

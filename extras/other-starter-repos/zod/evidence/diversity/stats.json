@@ -1,0 +1,54 @@
+{
+  "tasks": 5,
+  "repos": {
+    "zod": 5
+  },
+  "languages": {
+    "node": 5
+  },
+  "kinds": {
+    "feature": 5
+  },
+  "tiers": {
+    "L": 5
+  },
+  "authors": {
+    "model": 5
+  },
+  "tags": {
+    "error handling": 3,
+    "api design": 3,
+    "validation rule": 3,
+    "data transformation": 2,
+    "edge-case handling": 2,
+    "cross-feature interaction": 1,
+    "config or flag": 1
+  },
+  "files_touched": {
+    "min": 1,
+    "median": 1,
+    "max": 3
+  },
+  "multi_file_tasks": 1,
+  "lines_changed": {
+    "min": 13,
+    "median": 25,
+    "max": 40
+  },
+  "fail_to_pass_tests": {
+    "min": 27,
+    "median": 36,
+    "max": 42
+  },
+  "instruction_words": {
+    "min": 274,
+    "median": 387,
+    "max": 529
+  },
+  "instruction_similarity": {
+    "mean": 0.233,
+    "max": 0.333,
+    "near_duplicates": [],
+    "threshold": 0.6
+  }
+}

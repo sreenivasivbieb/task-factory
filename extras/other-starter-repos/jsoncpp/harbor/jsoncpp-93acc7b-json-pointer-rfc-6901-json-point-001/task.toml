@@ -1,0 +1,58 @@
+schema_version = "1.4"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+
+[metadata]
+task_id = "jsoncpp-93acc7b-json-pointer-rfc-6901-json-point-001"
+display_title = "`Json::Pointer`: RFC 6901 JSON Pointer support"
+category = "feature"
+tags = ["new endpoint or command", "edge-case handling", "error handling"]
+language = "cpp"
+repository = "jsoncpp"
+repository_url = "https://github.com/open-source-parsers/jsoncpp"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+base_commit_hash = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+license = "MIT OR Public-Domain"
+license_file = "LICENSE"
+generated_by = "task-factory"
+author = "Claude Code agent (claude-opus-5-5) via task-factory MCP tools"
+model = "claude-opus-5-5"
+test_framework = "ctest"
+fail_to_pass = [
+  "tests/test_json_pointer.cpp::escape_and_to_string_roundtrip",
+  "tests/test_json_pointer.cpp::find_array_index_boundaries",
+  "tests/test_json_pointer.cpp::find_missing_returns_null",
+  "tests/test_json_pointer.cpp::find_nested_and_root_identity",
+  "tests/test_json_pointer.cpp::find_on_scalar_root",
+  "tests/test_json_pointer.cpp::find_zero_index_and_large_array",
+  "tests/test_json_pointer.cpp::make_array_append_rules",
+  "tests/test_json_pointer.cpp::make_creates_objects_from_null",
+  "tests/test_json_pointer.cpp::make_errors",
+  "tests/test_json_pointer.cpp::make_existing_returns_same_value",
+  "tests/test_json_pointer.cpp::object_member_named_like_index",
+  "tests/test_json_pointer.cpp::parse_empty_and_default",
+  "tests/test_json_pointer.cpp::parse_error_messages",
+  "tests/test_json_pointer.cpp::parse_errors",
+  "tests/test_json_pointer.cpp::parse_escapes",
+  "tests/test_json_pointer.cpp::parse_tokens_and_empty_tokens",
+  "tests/test_json_pointer.cpp::remove_array_element_shifts",
+  "tests/test_json_pointer.cpp::remove_false_cases",
+  "tests/test_json_pointer.cpp::remove_object_member",
+  "tests/test_json_pointer.cpp::remove_root_throws_logic_error",
+  "tests/test_json_pointer.cpp::resolve_missing_throws",
+  "tests/test_json_pointer.cpp::rfc_examples_resolve",
+]
+pass_to_pass_count = 3
+manual_edit = false
+
+[verifier]
+timeout_sec = 2700.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

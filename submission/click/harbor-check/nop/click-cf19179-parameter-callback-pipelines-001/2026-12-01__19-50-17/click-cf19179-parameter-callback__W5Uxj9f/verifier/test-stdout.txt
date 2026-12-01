@@ -1,0 +1,445 @@
+[verifier] regression run (existing tests)
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31021 deselected, 1 xfailed in 3.41s
+[verifier] feature run (hidden tests)
+FFFFFFFFFFFFFFFFFFFFF                                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_argument_pipeline ____________________________
+
+runner = <click.testing.CliRunner object at 0x777e38ddd7d0>
+
+    def test_argument_pipeline(runner):
+        @click.command()
+        @click.argument("words", nargs=-1, callback=[lambda c, p, v: v[::-1], lambda c, p, v: "-".join(v)])
+        def cli(words):
+            click.echo(words)
+    
+>       assert runner.invoke(cli, ["a", "b", "c"]).output == "c-b-a\n"
+E       AssertionError: assert '' == 'c-b-a\n'
+E         
+E         - c-b-a
+
+tests/test_callback_pipeline.py:183: AssertionError
+___________________________ test_bool_flag_not_given ___________________________
+
+runner = <click.testing.CliRunner object at 0x777e38debc50>
+
+    def test_bool_flag_not_given(runner):
+        log = []
+    
+        @click.command()
+        @click.option("--flag", is_flag=True, callback=[record(log, "a"), lambda c, p, v: not v])
+        def cli(flag):
+            click.echo(repr(flag))
+    
+>       assert runner.invoke(cli, []).output == "True\n"
+E       AssertionError: assert '' == 'True\n'
+E         
+E         - True
+
+tests/test_callback_pipeline.py:172: AssertionError
+______________________ test_callbacks_attribute_variants _______________________
+
+    def test_callbacks_attribute_variants():
+        f = add(1)
+        g = mul(2)
+    
+        p = click.Option(["--a"])
+>       assert p.callbacks == ()
+               ^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'callbacks'
+
+tests/test_callback_pipeline.py:33: AttributeError
+_______________________ test_default_and_envvar_sources ________________________
+
+runner = <click.testing.CliRunner object at 0x777e38ca4110>
+
+    def test_default_and_envvar_sources(runner):
+        @click.command()
+        @click.option("--n", type=int, default=4, envvar="PIPE_N", callback=[add(1), mul(2)])
+        def cli(n):
+            click.echo(repr(n))
+    
+>       assert runner.invoke(cli, []).output == "10\n"
+E       AssertionError: assert '' == '10\n'
+E         
+E         - 10
+
+tests/test_callback_pipeline.py:147: AssertionError
+__________________ test_each_receives_previous_and_ctx_param ___________________
+
+runner = <click.testing.CliRunner object at 0x777e38cae690>
+
+    def test_each_receives_previous_and_ctx_param(runner):
+        log = []
+        seen = []
+    
+        def check(ctx, param, value):
+            seen.append((ctx.info_name, param.name, ctx.params.get("first")))
+            return value
+    
+        @click.command()
+        @click.option("--first", default="F")
+        @click.option(
+            "--path",
+            callback=[record(log, "a"), lambda c, p, v: v.upper(), record(log, "b"), check],
+        )
+        def cli(first, path):
+            click.echo(path)
+    
+        result = runner.invoke(cli, ["--first", "F", "--path", "abc"], prog_name="tool")
+>       assert result.output == "ABC\n"
+E       AssertionError: assert '' == 'ABC\n'
+E         
+E         - ABC
+
+tests/test_callback_pipeline.py:118: AssertionError
+__________________________ test_error_stops_pipeline ___________________________
+
+runner = <click.testing.CliRunner object at 0x777e38cb0bd0>
+
+    def test_error_stops_pipeline(runner):
+        log = []
+    
+        def fail(ctx, param, value):
+            raise click.BadParameter("nope")
+    
+        @click.command()
+        @click.option("--n", type=int, callback=[record(log, "a"), fail, record(log, "c")])
+        def cli(n):
+            click.echo("ran")
+    
+        result = runner.invoke(cli, ["--n", "1"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("'list' object is not callable")>.exit_code
+
+tests/test_callback_pipeline.py:135: AssertionError
+______________________ test_missing_value_first_gets_none ______________________
+
+runner = <click.testing.CliRunner object at 0x777e38df3a50>
+
+    def test_missing_value_first_gets_none(runner):
+        log = []
+    
+        @click.command()
+        @click.option("--name", callback=[record(log, "a"), lambda c, p, v: v or "anon"])
+        def cli(name):
+            click.echo(name)
+    
+>       assert runner.invoke(cli, []).output == "anon\n"
+E       AssertionError: assert '' == 'anon\n'
+E         
+E         - anon
+
+tests/test_callback_pipeline.py:160: AssertionError
+________________________ test_non_callable_callback[5] _________________________
+
+bad = 5
+
+    @pytest.mark.parametrize("bad", ["upper", 5, object()])
+    def test_non_callable_callback(bad):
+>       assert click.Option(["--ok"], callback=[add(1)]).callbacks
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'callbacks'
+
+tests/test_callback_pipeline.py:67: AttributeError
+_______________________ test_non_callable_callback[bad2] _______________________
+
+bad = <object object at 0x777e3a69d810>
+
+    @pytest.mark.parametrize("bad", ["upper", 5, object()])
+    def test_non_callable_callback(bad):
+>       assert click.Option(["--ok"], callback=[add(1)]).callbacks
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'callbacks'
+
+tests/test_callback_pipeline.py:67: AttributeError
+______________________ test_non_callable_callback[upper] _______________________
+
+bad = 'upper'
+
+    @pytest.mark.parametrize("bad", ["upper", 5, object()])
+    def test_non_callable_callback(bad):
+>       assert click.Option(["--ok"], callback=[add(1)]).callbacks
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'callbacks'
+
+tests/test_callback_pipeline.py:67: AttributeError
+_________________________ test_non_callable_item[bad0] _________________________
+
+bad = [<function add.<locals>.cb at 0x777e38e140e0>, 'x']
+
+    @pytest.mark.parametrize("bad", [[add(1), "x"], (None,), [add(1), 3, mul(2)]])
+    def test_non_callable_item(bad):
+>       assert click.Option(["--ok"], callback=[add(1)]).callbacks
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'callbacks'
+
+tests/test_callback_pipeline.py:74: AttributeError
+_________________________ test_non_callable_item[bad1] _________________________
+
+bad = (None,)
+
+    @pytest.mark.parametrize("bad", [[add(1), "x"], (None,), [add(1), 3, mul(2)]])
+    def test_non_callable_item(bad):
+>       assert click.Option(["--ok"], callback=[add(1)]).callbacks
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'callbacks'
+
+tests/test_callback_pipeline.py:74: AttributeError
+_________________________ test_non_callable_item[bad2] _________________________
+
+bad = [<function add.<locals>.cb at 0x777e38e14180>, 3, <function mul.<locals>.cb at 0x777e38e14220>]
+
+    @pytest.mark.parametrize("bad", [[add(1), "x"], (None,), [add(1), 3, mul(2)]])
+    def test_non_callable_item(bad):
+>       assert click.Option(["--ok"], callback=[add(1)]).callbacks
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'callbacks'
+
+tests/test_callback_pipeline.py:74: AttributeError
+_______________________ test_pipeline_callable_directly ________________________
+
+    def test_pipeline_callable_directly():
+        f, g = add(1), mul(5)
+        opt = click.Option(["--n"], callback=[f, g])
+        ctx = click.Context(click.Command("c", params=[opt]))
+>       assert opt.callback(ctx, opt, 1) == 10
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'list' object is not callable
+
+tests/test_callback_pipeline.py:204: TypeError
+______________________ test_pipeline_order[callbacks0-30] ______________________
+
+runner = <click.testing.CliRunner object at 0x777e38cc6d90>
+callbacks = [<function add.<locals>.cb at 0x777e38e14360>, <function mul.<locals>.cb at 0x777e38e14400>]
+expected = 30
+
+    @pytest.mark.parametrize(
+        "callbacks, expected",
+        [
+            ([add(1), mul(10)], 30),
+            ([mul(10), add(1)], 21),
+            ((add(1), add(2), mul(3)), 15),
+            ([add(5)], 7),
+            ([], 2),
+        ],
+    )
+    def test_pipeline_order(runner, callbacks, expected):
+        @click.command()
+        @click.option("--n", type=int, callback=callbacks)
+        def cli(n):
+            click.echo(repr(n))
+    
+        result = runner.invoke(cli, ["--n", "2"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("'list' object is not callable")>.exit_code
+
+tests/test_callback_pipeline.py:96: AssertionError
+______________________ test_pipeline_order[callbacks1-21] ______________________
+
+runner = <click.testing.CliRunner object at 0x777e38cba010>
+callbacks = [<function mul.<locals>.cb at 0x777e38e144a0>, <function add.<locals>.cb at 0x777e38e14540>]
+expected = 21
+
+    @pytest.mark.parametrize(
+        "callbacks, expected",
+        [
+            ([add(1), mul(10)], 30),
+            ([mul(10), add(1)], 21),
+            ((add(1), add(2), mul(3)), 15),
+            ([add(5)], 7),
+            ([], 2),
+        ],
+    )
+    def test_pipeline_order(runner, callbacks, expected):
+        @click.command()
+        @click.option("--n", type=int, callback=callbacks)
+        def cli(n):
+            click.echo(repr(n))
+    
+        result = runner.invoke(cli, ["--n", "2"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("'list' object is not callable")>.exit_code
+
+tests/test_callback_pipeline.py:96: AssertionError
+______________________ test_pipeline_order[callbacks2-15] ______________________
+
+runner = <click.testing.CliRunner object at 0x777e38cabe10>
+callbacks = (<function add.<locals>.cb at 0x777e38e145e0>, <function add.<locals>.cb at 0x777e38e14680>, <function mul.<locals>.cb at 0x777e38e14720>)
+expected = 15
+
+    @pytest.mark.parametrize(
+        "callbacks, expected",
+        [
+            ([add(1), mul(10)], 30),
+            ([mul(10), add(1)], 21),
+            ((add(1), add(2), mul(3)), 15),
+            ([add(5)], 7),
+            ([], 2),
+        ],
+    )
+    def test_pipeline_order(runner, callbacks, expected):
+        @click.command()
+        @click.option("--n", type=int, callback=callbacks)
+        def cli(n):
+            click.echo(repr(n))
+    
+        result = runner.invoke(cli, ["--n", "2"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("'tuple' object is not callable")>.exit_code
+
+tests/test_callback_pipeline.py:96: AssertionError
+______________________ test_pipeline_order[callbacks3-7] _______________________
+
+runner = <click.testing.CliRunner object at 0x777e38e0cdd0>
+callbacks = [<function add.<locals>.cb at 0x777e38e147c0>], expected = 7
+
+    @pytest.mark.parametrize(
+        "callbacks, expected",
+        [
+            ([add(1), mul(10)], 30),
+            ([mul(10), add(1)], 21),
+            ((add(1), add(2), mul(3)), 15),
+            ([add(5)], 7),
+            ([], 2),
+        ],
+    )
+    def test_pipeline_order(runner, callbacks, expected):
+        @click.command()
+        @click.option("--n", type=int, callback=callbacks)
+        def cli(n):
+            click.echo(repr(n))
+    
+        result = runner.invoke(cli, ["--n", "2"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("'list' object is not callable")>.exit_code
+
+tests/test_callback_pipeline.py:96: AssertionError
+______________________ test_pipeline_order[callbacks4-2] _______________________
+
+runner = <click.testing.CliRunner object at 0x777e38e21dd0>, callbacks = []
+expected = 2
+
+    @pytest.mark.parametrize(
+        "callbacks, expected",
+        [
+            ([add(1), mul(10)], 30),
+            ([mul(10), add(1)], 21),
+            ((add(1), add(2), mul(3)), 15),
+            ([add(5)], 7),
+            ([], 2),
+        ],
+    )
+    def test_pipeline_order(runner, callbacks, expected):
+        @click.command()
+        @click.option("--n", type=int, callback=callbacks)
+        def cli(n):
+            click.echo(repr(n))
+    
+        result = runner.invoke(cli, ["--n", "2"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("'list' object is not callable")>.exit_code
+
+tests/test_callback_pipeline.py:96: AssertionError
+_____________________________ test_sequence_copied _____________________________
+
+    def test_sequence_copied():
+        f = add(1)
+        items = [f, mul(2)]
+        p = click.Option(["--a"], callback=items)
+        items.append(add(100))
+        items[0] = mul(0)
+>       assert len(p.callbacks) == 2
+                   ^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'callbacks'
+
+tests/test_callback_pipeline.py:61: AttributeError
+________________________ test_single_callback_unchanged ________________________
+
+runner = <click.testing.CliRunner object at 0x777e38cb27d0>
+
+    def test_single_callback_unchanged(runner):
+        def cb(ctx, param, value):
+            return value * 2
+    
+        @click.command()
+        @click.option("--n", type=int, callback=cb)
+        def cli(n):
+            click.echo(repr(n))
+    
+        assert cli.params[0].callback is cb
+>       assert cli.params[0].callbacks == (cb,)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'callbacks'
+
+tests/test_callback_pipeline.py:196: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_callback_pipeline.py::test_argument_pipeline - AssertionErr...
+FAILED tests/test_callback_pipeline.py::test_bool_flag_not_given - AssertionE...
+FAILED tests/test_callback_pipeline.py::test_callbacks_attribute_variants - A...
+FAILED tests/test_callback_pipeline.py::test_default_and_envvar_sources - Ass...
+FAILED tests/test_callback_pipeline.py::test_each_receives_previous_and_ctx_param
+FAILED tests/test_callback_pipeline.py::test_error_stops_pipeline - assert 1 ...
+FAILED tests/test_callback_pipeline.py::test_missing_value_first_gets_none - ...
+FAILED tests/test_callback_pipeline.py::test_non_callable_callback[5] - Attri...
+FAILED tests/test_callback_pipeline.py::test_non_callable_callback[bad2] - At...
+FAILED tests/test_callback_pipeline.py::test_non_callable_callback[upper] - A...
+FAILED tests/test_callback_pipeline.py::test_non_callable_item[bad0] - Attrib...
+FAILED tests/test_callback_pipeline.py::test_non_callable_item[bad1] - Attrib...
+FAILED tests/test_callback_pipeline.py::test_non_callable_item[bad2] - Attrib...
+FAILED tests/test_callback_pipeline.py::test_pipeline_callable_directly - Typ...
+FAILED tests/test_callback_pipeline.py::test_pipeline_order[callbacks0-30] - ...
+FAILED tests/test_callback_pipeline.py::test_pipeline_order[callbacks1-21] - ...
+FAILED tests/test_callback_pipeline.py::test_pipeline_order[callbacks2-15] - ...
+FAILED tests/test_callback_pipeline.py::test_pipeline_order[callbacks3-7] - A...
+FAILED tests/test_callback_pipeline.py::test_pipeline_order[callbacks4-2] - A...
+FAILED tests/test_callback_pipeline.py::test_sequence_copied - AttributeError...
+FAILED tests/test_callback_pipeline.py::test_single_callback_unchanged - Attr...
+21 failed in 0.09s
+[verifier] reward 0 (0 of 21 feature tests passed)

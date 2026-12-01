@@ -1,0 +1,160 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_callback_pipeline.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_callback_pipeline.py"
+    ],
+    "exit_code": 0,
+    "stdout": ".....................                                                    [100%]\n21 passed in 0.04s\n",
+    "stderr": "",
+    "duration_s": 1.024,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"21\" time=\"0.046\" timestamp=\"2026-12-01T19:40:08.979733+00:00\" hostname=\"3cde583b2fd2\"><testcase classname=\"tests.test_callback_pipeline\" name=\"test_callbacks_attribute_variants\" file=\"tests/test_callback_pipeline.py\" line=\"27\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_sequence_copied\" file=\"tests/test_callback_pipeline.py\" line=\"54\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_callback[upper]\" file=\"tests/test_callback_pipeline.py\" line=\"64\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_callback[5]\" file=\"tests/test_callback_pipeline.py\" line=\"64\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_callback[bad2]\" file=\"tests/test_callback_pipeline.py\" line=\"64\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_item[bad0]\" file=\"tests/test_callback_pipeline.py\" line=\"71\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_item[bad1]\" file=\"tests/test_callback_pipeline.py\" line=\"71\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_non_callable_item[bad2]\" file=\"tests/test_callback_pipeline.py\" line=\"71\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks0-30]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.001\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks1-21]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.001\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks2-15]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks3-7]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_order[callbacks4-2]\" file=\"tests/test_callback_pipeline.py\" line=\"78\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_each_receives_previous_and_ctx_param\" file=\"tests/test_callback_pipeline.py\" line=\"99\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_error_stops_pipeline\" file=\"tests/test_callback_pipeline.py\" line=\"122\" time=\"0.001\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_default_and_envvar_sources\" file=\"tests/test_callback_pipeline.py\" line=\"140\" time=\"0.001\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_missing_value_first_gets_none\" file=\"tests/test_callback_pipeline.py\" line=\"151\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_bool_flag_not_given\" file=\"tests/test_callback_pipeline.py\" line=\"163\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_argument_pipeline\" file=\"tests/test_callback_pipeline.py\" line=\"176\" time=\"0.001\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_single_callback_unchanged\" file=\"tests/test_callback_pipeline.py\" line=\"185\" time=\"0.000\" /><testcase classname=\"tests.test_callback_pipeline\" name=\"test_pipeline_callable_directly\" file=\"tests/test_callback_pipeline.py\" line=\"199\" time=\"0.000\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_callbacks_attribute_variants",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_sequence_copied",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_callback[upper]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_callback[5]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_callback[bad2]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_item[bad0]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_item[bad1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_non_callable_item[bad2]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks0-30]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks1-21]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks2-15]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks3-7]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_order[callbacks4-2]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_each_receives_previous_and_ctx_param",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_error_stops_pipeline",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_default_and_envvar_sources",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_missing_value_first_gets_none",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_bool_flag_not_given",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_argument_pipeline",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_single_callback_unchanged",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_callback_pipeline.py::test_pipeline_callable_directly",
+        "status": "passed",
+        "duration_s": 0.0
+      }
+    ],
+    "counts": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 0,
+    "timed_out": false,
+    "error": null
+  }
+}

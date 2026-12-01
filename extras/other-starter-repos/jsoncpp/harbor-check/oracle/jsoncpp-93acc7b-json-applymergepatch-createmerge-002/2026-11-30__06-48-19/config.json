@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-30__06-48-19",
+    "jobs_dir": "submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-applymergepatch-createmerge-002",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/jsoncpp/harbor/jsoncpp-93acc7b-json-applymergepatch-createmerge-002"
+        }
+    ]
+}

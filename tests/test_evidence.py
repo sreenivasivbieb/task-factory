@@ -10,7 +10,7 @@ from factory import evidence
 from factory.pipeline import PipelineConfig
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = sorted(p for p in (ROOT / "submission").iterdir() if (p / "task.toml").exists())
+PACKAGES = sorted(p for p in (ROOT / "tests" / "fixtures" / "packages").iterdir() if (p / "task.toml").exists())
 
 
 def _attempt(task, agent, resolved, category, model=None, attempt=1, f2p=(3, 3), tampered=()):

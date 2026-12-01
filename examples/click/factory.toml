@@ -3,7 +3,9 @@
 #   uv run factory load    --repo https://github.com/pallets/click --commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 --config examples/click/factory.toml
 #   uv run factory inspect --config examples/click/factory.toml
 #   uv run factory produce --config examples/click/factory.toml --count 5 \
-#       --model opencode/beam-free --model opencode/hy4-flash-free --harbor submission/harbor
+#       --model opencode/beam-free --model opencode/hy4-flash-free --harbor workdir/click/produce-harbor
+#
+# (The submission itself is built by `bash scripts/track1.sh click` with configs/click-hackathon.toml.)
 #
 # cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 is the 8.5.1 release tag.
 seed = 0

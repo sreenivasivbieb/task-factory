@@ -1,6 +1,0 @@
-task_id,repo,language,kind,author,files_touched,lines_added,lines_removed,hunks,f2p,p2p,hidden_test_files,mutants_run,mutants_caught,mutation_score,backend,manual_edit,instruction_words,tier,tags,survivors,G0,G1,G7,G2,G3,G4,G6,G5,oracle_resolves,noop_resolves
-zod-d40c329-z-issuesbypath-group-error-issue-004,zod,node,feature,human,3,13,0,3,27,8472,1,5,5,1.0,docker,False,274,L,data transformation;error handling;api design,,pass,pass,pass,pass,pass,pass,pass,pass,yes,no
-zod-d40c329-zodarray-unique-reject-duplicate-006,zod,node,feature,human,1,25,0,3,42,8472,1,8,8,1.0,docker,False,387,L,validation rule;edge-case handling;api design,,pass,pass,pass,pass,pass,pass,pass,pass,yes,no
-zod-d40c329-zodnumber-decimals-limit-fractio-002,zod,node,feature,human,1,23,0,3,36,8472,1,12,12,1.0,docker,False,356,L,validation rule;edge-case handling;error handling,,pass,pass,pass,pass,pass,pass,pass,pass,yes,no
-zod-d40c329-zodobject-exclusive-mutually-exc-003,zod,node,feature,human,1,28,0,2,33,8472,1,13,13,1.0,docker,False,444,L,validation rule;cross-feature interaction;error handling,,pass,pass,pass,pass,pass,pass,pass,pass,yes,no
-zod-d40c329-zodobject-renamekeys-typed-outpu-005,zod,node,feature,human,1,40,0,2,36,8472,1,10,10,1.0,docker,False,529,L,data transformation;api design;config or flag,,pass,pass,pass,pass,pass,pass,pass,pass,yes,no

@@ -1,6 +1,0 @@
-[
-  "test/slug_options.test.js::bad separators are rejected",
-  "test/slug_options.test.js::maxLength must be a positive integer",
-  "test/slug_options.test.js::maxLength option and the number shorthand",
-  "test/slug_options.test.js::separator option"
-]

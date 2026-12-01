@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/zod/harbor/zod-d40c329-z-issuesbypath-group-error-issue-004"
+    },
+    "trial_name": "zod-d40c329-z-issuesbypath-group__RRdycFJ",
+    "trials_dir": "submission/zod/harbor-check/oracle/zod-d40c329-z-issuesbypath-group-error-issue-004/2026-11-29__10-46-29",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "fa287b95-8f4b-4ebf-bc17-3af0d6865ebc"
+}

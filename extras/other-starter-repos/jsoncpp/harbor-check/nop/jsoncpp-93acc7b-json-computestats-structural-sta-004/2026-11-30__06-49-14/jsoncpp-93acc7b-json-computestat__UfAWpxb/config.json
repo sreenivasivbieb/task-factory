@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/jsoncpp/harbor/jsoncpp-93acc7b-json-computestats-structural-sta-004"
+    },
+    "trial_name": "jsoncpp-93acc7b-json-computestat__UfAWpxb",
+    "trials_dir": "submission/jsoncpp/harbor-check/nop/jsoncpp-93acc7b-json-computestats-structural-sta-004/2026-11-30__06-49-14",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "64d3c39e-da03-4d7a-83ee-1f645a70c9e1"
+}

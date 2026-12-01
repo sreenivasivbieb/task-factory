@@ -1,0 +1,202 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_default_factory.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_default_factory.py"
+    ],
+    "exit_code": 1,
+    "stdout": "........F.FFF.FFFF.F.FF.F..F                                             [100%]\n=================================== FAILURES ===================================\n__________________________ test_called_per_invocation __________________________\n\nrunner = <click.testing.CliRunner object at 0x74619cf33210>\n\n    def test_called_per_invocation(runner):\n        f = Counter(start=10)\n    \n        @click.command()\n        @click.option(\"--n\", type=int, default_factory=f)\n        def cli(n):\n            click.echo(repr(n))\n    \n        assert f.calls == 0\n>       assert runner.invoke(cli, []).output == \"11\\n\"\nE       AssertionError: assert '0\\n' == '11\\n'\nE         \nE         - 11\nE         + 0\n\ntests/test_default_factory.py:57: AssertionError\n_______________________ test_callable_result_not_called ________________________\n\nrunner = <click.testing.CliRunner object at 0x74619cef4590>\n\n    def test_callable_result_not_called(runner):\n        class Thing:\n            pass\n    \n        @click.command()\n        @click.option(\"--cls\", type=click.UNPROCESSED, default_factory=lambda: Thing)\n        def cli(cls):\n            click.echo(cls is Thing)\n    \n        result = runner.invoke(cli, [])\n        assert result.exit_code == 0, result.output\n>       assert result.output == \"True\\n\"\nE       AssertionError: assert 'False\\n' == 'True\\n'\nE         \nE         - True\nE         + False\n\ntests/test_default_factory.py:87: AssertionError\n__________________________ test_get_default_call_flag __________________________\n\n    def test_get_default_call_flag():\n        def factory():\n            return [1, 2]\n    \n        opt = click.Option([\"--x\"], default_factory=factory)\n        ctx = click.Context(click.Command(\"c\", params=[opt]))\n>       assert opt.get_default(ctx, call=False) is factory\nE       assert 0 is <function test_get_default_call_flag.<locals>.factory at 0x74619cf6a340>\nE        +  where 0 = get_default(<click.core.Context object at 0x74619ceec3d0>, call=False)\nE        +    where get_default = <Option x>.get_default\n\ntests/test_default_factory.py:96: AssertionError\n_____________________ test_get_default_calls_factory_once ______________________\n\n    def test_get_default_calls_factory_once():\n        f = Counter()\n        opt = click.Option([\"--x\"], default_factory=f)\n        ctx = click.Context(click.Command(\"c\", params=[opt]))\n>       assert opt.get_default(ctx) == 1\nE       assert 0 == 1\nE        +  where 0 = get_default(<click.core.Context object at 0x74619cf4edd0>)\nE        +    where get_default = <Option x>.get_default\n\ntests/test_default_factory.py:109: AssertionError\n______________________ test_type_conversion_and_callback _______________________\n\nrunner = <click.testing.CliRunner object at 0x74619cee08d0>\n\n    def test_type_conversion_and_callback(runner):\n        @click.command()\n        @click.option(\n            \"--n\",\n            type=int,\n            default_factory=lambda: \"41\",\n            callback=lambda ctx, p, v: v + 1,\n        )\n        @click.pass_context\n        def cli(ctx, n):\n            click.echo(f\"{n!r} {ctx.get_parameter_source('n').name}\")\n    \n        result = runner.invoke(cli, [])\n>       assert result.output == \"42 DEFAULT\\n\"\nE       AssertionError: assert '1 DEFAULT\\n' == '42 DEFAULT\\n'\nE         \nE         - 42 DEFAULT\nE         ? ^^\nE         + 1 DEFAULT\nE         ? ^\n\ntests/test_default_factory.py:134: AssertionError\n_____________________________ test_multiple_option _____________________________\n\nrunner = <click.testing.CliRunner object at 0x74619d34d490>\n\n    def test_multiple_option(runner):\n        @click.command()\n        @click.option(\"--tag\", multiple=True, default_factory=lambda: [\"a\", \"b\"])\n        def cli(tag):\n            click.echo(repr(tag))\n    \n>       assert runner.invoke(cli, []).output == \"('a', 'b')\\n\"\nE       assert 'Usage: cli [...n iterable.\\n' == \"('a', 'b')\\n\"\nE         \nE         - ('a', 'b')\nE         + Usage: cli [OPTIONS]\nE         + Try 'cli --help' for help.\nE         + \nE         + Error: Invalid value for '--tag': Value must be an iterable.\n\ntests/test_default_factory.py:143: AssertionError\n______________________ test_factory_sees_current_context _______________________\n\nrunner = <click.testing.CliRunner object at 0x74619d34cd10>\n\n    def test_factory_sees_current_context(runner):\n        def factory():\n            return click.get_current_context().info_name\n    \n        @click.command()\n        @click.option(\"--who\", default_factory=factory)\n        def cli(who):\n            click.echo(who)\n    \n>       assert runner.invoke(cli, [], prog_name=\"tool\").output == \"tool\\n\"\nE       AssertionError: assert '0\\n' == 'tool\\n'\nE         \nE         - tool\nE         + 0\n\ntests/test_default_factory.py:156: AssertionError\n__________________________ test_argument_not_required __________________________\n\nrunner = <click.testing.CliRunner object at 0x74619d448810>\n\n    def test_argument_not_required(runner):\n        @click.command()\n        @click.argument(\"name\", default_factory=lambda: \"anon\")\n        def cli(name):\n            click.echo(name)\n    \n        param = cli.params[0]\n        assert param.required is False\n        assert click.Argument([\"plain\"]).required is True\n        assert click.Argument([\"plain\"], default_factory=None).required is True\n        assert click.Argument([\"many\"], nargs=-1, default_factory=tuple).required is False\n>       assert runner.invoke(cli, []).output == \"anon\\n\"\nE       AssertionError: assert '0\\n' == 'anon\\n'\nE         \nE         - anon\nE         + 0\n\ntests/test_default_factory.py:170: AssertionError\n___________________ test_help_shows_dynamic_without_calling ____________________\n\nrunner = <click.testing.CliRunner object at 0x74619d19ba50>\n\n    def test_help_shows_dynamic_without_calling(runner):\n        f = Counter()\n    \n        @click.command()\n        @click.option(\"--n\", default_factory=f, show_default=True)\n        @click.option(\"--m\", default_factory=f, show_default=\"computed\")\n        @click.option(\"--k\", default_factory=f)\n        def cli(n, m, k):\n            pass\n    \n        result = runner.invoke(cli, [\"--help\"])\n        assert result.exit_code == 0\n        lines = result.output.splitlines()\n        n_line = next(line for line in lines if \"--n\" in line)\n        m_line = next(line for line in lines if \"--m\" in line)\n        k_line = next(line for line in lines if \"--k\" in line)\n>       assert \"[default: (dynamic)]\" in n_line\nE       AssertionError: assert '[default: (dynamic)]' in '  --n TEXT  [default: 0]'\n\ntests/test_default_factory.py:201: AssertionError\n________________________ test_help_context_show_default ________________________\n\nrunner = <click.testing.CliRunner object at 0x74619cec4cd0>\n\n    def test_help_context_show_default(runner):\n        @click.command(context_settings={\"show_default\": True})\n        @click.option(\"--n\", default_factory=type)\n        def cli(n):\n            pass\n    \n        result = runner.invoke(cli, [\"--help\"])\n>       assert \"[default: (dynamic)]\" in result.output\nE       AssertionError: assert '[default: (dynamic)]' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: 0]\\n  --help    Show this message and exit.\\n'\nE        +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: 0]\\n  --help    Show this message and exit.\\n' = <Result okay>.output\n\ntests/test_default_factory.py:233: AssertionError\n_______________________ test_prompt_uses_factory_default _______________________\n\nrunner = <click.testing.CliRunner object at 0x74619d344990>\n\n    def test_prompt_uses_factory_default(runner):\n        @click.command()\n        @click.option(\"--name\", prompt=True, default_factory=lambda: \"guest\")\n        def cli(name):\n            click.echo(f\"hello {name}\")\n    \n        result = runner.invoke(cli, [], input=\"\\n\")\n        assert result.exit_code == 0, result.output\n>       assert \"Name [guest]:\" in result.output\nE       AssertionError: assert 'Name [guest]:' in 'Name [0]: \\nhello 0\\n'\nE        +  where 'Name [0]: \\nhello 0\\n' = <Result okay>.output\n\ntests/test_default_factory.py:244: AssertionError\n_____________ test_factory_default_wins_feature_switch[args0-'a'] ______________\n\nrunner = <click.testing.CliRunner object at 0x74619cf235d0>, args = []\nexpected = \"'a'\"\n\n    @pytest.mark.parametrize(\n        \"args, expected\", [([], \"'a'\"), ([\"--b\"], \"'b'\"), ([\"--a\"], \"'a'\")]\n    )\n    def test_factory_default_wins_feature_switch(runner, args, expected):\n        @click.command()\n        @click.option(\"--a\", \"fmt\", flag_value=\"a\", default_factory=lambda: \"a\")\n        @click.option(\"--b\", \"fmt\", flag_value=\"b\")\n        def cli(fmt):\n            click.echo(repr(fmt))\n    \n        result = runner.invoke(cli, args)\n        assert result.exit_code == 0, result.output\n>       assert result.output == f\"{expected}\\n\"\nE       assert \"'0'\\n\" == \"'a'\\n\"\nE         \nE         - 'a'\nE         ?  ^\nE         + '0'\nE         ?  ^\n\ntests/test_default_factory.py:268: AssertionError\n______________ test_factory_default_wins_feature_switch_reversed _______________\n\nrunner = <click.testing.CliRunner object at 0x74619ce94610>\n\n    def test_factory_default_wins_feature_switch_reversed(runner):\n        @click.command()\n        @click.option(\"--b\", \"fmt\", flag_value=\"b\")\n        @click.option(\"--a\", \"fmt\", flag_value=\"a\", default_factory=lambda: \"a\")\n        def cli(fmt):\n            click.echo(repr(fmt))\n    \n>       assert runner.invoke(cli, []).output == \"'a'\\n\"\nE       assert \"'0'\\n\" == \"'a'\\n\"\nE         \nE         - 'a'\nE         ?  ^\nE         + '0'\nE         ?  ^\n\ntests/test_default_factory.py:278: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_default_factory.py::test_called_per_invocation - AssertionError: assert '0\\n' == '11\\n'\n  \n  - 11\n  + 0\nFAILED tests/test_default_factory.py::test_callable_result_not_called - AssertionError: assert 'False\\n' == 'True\\n'\n  \n  - True\n  + False\nFAILED tests/test_default_factory.py::test_get_default_call_flag - assert 0 is <function test_get_default_call_flag.<locals>.factory at 0x74619cf6a340>\n +  where 0 = get_default(<click.core.Context object at 0x74619ceec3d0>, call=False)\n +    where get_default = <Option x>.get_default\nFAILED tests/test_default_factory.py::test_get_default_calls_factory_once - assert 0 == 1\n +  where 0 = get_default(<click.core.Context object at 0x74619cf4edd0>)\n +    where get_default = <Option x>.get_default\nFAILED tests/test_default_factory.py::test_type_conversion_and_callback - AssertionError: assert '1 DEFAULT\\n' == '42 DEFAULT\\n'\n  \n  - 42 DEFAULT\n  ? ^^\n  + 1 DEFAULT\n  ? ^\nFAILED tests/test_default_factory.py::test_multiple_option - assert 'Usage: cli [...n iterable.\\n' == \"('a', 'b')\\n\"\n  \n  - ('a', 'b')\n  + Usage: cli [OPTIONS]\n  + Try 'cli --help' for help.\n  + \n  + Error: Invalid value for '--tag': Value must be an iterable.\nFAILED tests/test_default_factory.py::test_factory_sees_current_context - AssertionError: assert '0\\n' == 'tool\\n'\n  \n  - tool\n  + 0\nFAILED tests/test_default_factory.py::test_argument_not_required - AssertionError: assert '0\\n' == 'anon\\n'\n  \n  - anon\n  + 0\nFAILED tests/test_default_factory.py::test_help_shows_dynamic_without_calling - AssertionError: assert '[default: (dynamic)]' in '  --n TEXT  [default: 0]'\nFAILED tests/test_default_factory.py::test_help_context_show_default - AssertionError: assert '[default: (dynamic)]' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: 0]\\n  --help    Show this message and exit.\\n'\n +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: 0]\\n  --help    Show this message and exit.\\n' = <Result okay>.output\nFAILED tests/test_default_factory.py::test_prompt_uses_factory_default - AssertionError: assert 'Name [guest]:' in 'Name [0]: \\nhello 0\\n'\n +  where 'Name [0]: \\nhello 0\\n' = <Result okay>.output\nFAILED tests/test_default_factory.py::test_factory_default_wins_feature_switch[args0-'a'] - assert \"'0'\\n\" == \"'a'\\n\"\n  \n  - 'a'\n  ?  ^\n  + '0'\n  ?  ^\nFAILED tests/test_default_factory.py::test_factory_default_wins_feature_switch_reversed - assert \"'0'\\n\" == \"'a'\\n\"\n  \n  - 'a'\n  ?  ^\n  + '0'\n  ?  ^\n13 failed, 15 passed in 0.22s\n",
+    "stderr": "",
+    "duration_s": 0.911,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"13\" skipped=\"0\" tests=\"28\" time=\"0.225\" timestamp=\"2026-12-01T19:41:00.824311+00:00\" hostname=\"f750675f37a8\"><testcase classname=\"tests.test_default_factory\" name=\"test_attribute\" file=\"tests/test_default_factory.py\" line=\"16\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_not_callable[1]\" file=\"tests/test_default_factory.py\" line=\"24\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_not_callable[abc]\" file=\"tests/test_default_factory.py\" line=\"24\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_not_callable[bad2]\" file=\"tests/test_default_factory.py\" line=\"24\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_default_and_factory_exclusive[1]\" file=\"tests/test_default_factory.py\" line=\"31\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_default_and_factory_exclusive[None]\" file=\"tests/test_default_factory.py\" line=\"31\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_default_and_factory_exclusive[]\" file=\"tests/test_default_factory.py\" line=\"31\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_default_with_none_factory_ok\" file=\"tests/test_default_factory.py\" line=\"40\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_called_per_invocation\" file=\"tests/test_default_factory.py\" line=\"47\" time=\"0.002\"><failure message=\"AssertionError: assert '0\\n' == '11\\n'&#10;  &#10;  - 11&#10;  + 0\">runner = &lt;click.testing.CliRunner object at 0x74619cf33210&gt;\n\n    def test_called_per_invocation(runner):\n        f = Counter(start=10)\n    \n        @click.command()\n        @click.option(\"--n\", type=int, default_factory=f)\n        def cli(n):\n            click.echo(repr(n))\n    \n        assert f.calls == 0\n&gt;       assert runner.invoke(cli, []).output == \"11\\n\"\nE       AssertionError: assert '0\\n' == '11\\n'\nE         \nE         - 11\nE         + 0\n\ntests/test_default_factory.py:57: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_not_called_when_value_given\" file=\"tests/test_default_factory.py\" line=\"61\" time=\"0.002\" /><testcase classname=\"tests.test_default_factory\" name=\"test_callable_result_not_called\" file=\"tests/test_default_factory.py\" line=\"75\" time=\"0.002\"><failure message=\"AssertionError: assert 'False\\n' == 'True\\n'&#10;  &#10;  - True&#10;  + False\">runner = &lt;click.testing.CliRunner object at 0x74619cef4590&gt;\n\n    def test_callable_result_not_called(runner):\n        class Thing:\n            pass\n    \n        @click.command()\n        @click.option(\"--cls\", type=click.UNPROCESSED, default_factory=lambda: Thing)\n        def cli(cls):\n            click.echo(cls is Thing)\n    \n        result = runner.invoke(cli, [])\n        assert result.exit_code == 0, result.output\n&gt;       assert result.output == \"True\\n\"\nE       AssertionError: assert 'False\\n' == 'True\\n'\nE         \nE         - True\nE         + False\n\ntests/test_default_factory.py:87: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_get_default_call_flag\" file=\"tests/test_default_factory.py\" line=\"89\" time=\"0.001\"><failure message=\"assert 0 is &lt;function test_get_default_call_flag.&lt;locals&gt;.factory at 0x74619cf6a340&gt;&#10; +  where 0 = get_default(&lt;click.core.Context object at 0x74619ceec3d0&gt;, call=False)&#10; +    where get_default = &lt;Option x&gt;.get_default\">def test_get_default_call_flag():\n        def factory():\n            return [1, 2]\n    \n        opt = click.Option([\"--x\"], default_factory=factory)\n        ctx = click.Context(click.Command(\"c\", params=[opt]))\n&gt;       assert opt.get_default(ctx, call=False) is factory\nE       assert 0 is &lt;function test_get_default_call_flag.&lt;locals&gt;.factory at 0x74619cf6a340&gt;\nE        +  where 0 = get_default(&lt;click.core.Context object at 0x74619ceec3d0&gt;, call=False)\nE        +    where get_default = &lt;Option x&gt;.get_default\n\ntests/test_default_factory.py:96: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_get_default_calls_factory_once\" file=\"tests/test_default_factory.py\" line=\"104\" time=\"0.000\"><failure message=\"assert 0 == 1&#10; +  where 0 = get_default(&lt;click.core.Context object at 0x74619cf4edd0&gt;)&#10; +    where get_default = &lt;Option x&gt;.get_default\">def test_get_default_calls_factory_once():\n        f = Counter()\n        opt = click.Option([\"--x\"], default_factory=f)\n        ctx = click.Context(click.Command(\"c\", params=[opt]))\n&gt;       assert opt.get_default(ctx) == 1\nE       assert 0 == 1\nE        +  where 0 = get_default(&lt;click.core.Context object at 0x74619cf4edd0&gt;)\nE        +    where get_default = &lt;Option x&gt;.get_default\n\ntests/test_default_factory.py:109: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_get_default_respects_default_map\" file=\"tests/test_default_factory.py\" line=\"112\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_type_conversion_and_callback\" file=\"tests/test_default_factory.py\" line=\"120\" time=\"0.001\"><failure message=\"AssertionError: assert '1 DEFAULT\\n' == '42 DEFAULT\\n'&#10;  &#10;  - 42 DEFAULT&#10;  ? ^^&#10;  + 1 DEFAULT&#10;  ? ^\">runner = &lt;click.testing.CliRunner object at 0x74619cee08d0&gt;\n\n    def test_type_conversion_and_callback(runner):\n        @click.command()\n        @click.option(\n            \"--n\",\n            type=int,\n            default_factory=lambda: \"41\",\n            callback=lambda ctx, p, v: v + 1,\n        )\n        @click.pass_context\n        def cli(ctx, n):\n            click.echo(f\"{n!r} {ctx.get_parameter_source('n').name}\")\n    \n        result = runner.invoke(cli, [])\n&gt;       assert result.output == \"42 DEFAULT\\n\"\nE       AssertionError: assert '1 DEFAULT\\n' == '42 DEFAULT\\n'\nE         \nE         - 42 DEFAULT\nE         ? ^^\nE         + 1 DEFAULT\nE         ? ^\n\ntests/test_default_factory.py:134: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_multiple_option\" file=\"tests/test_default_factory.py\" line=\"136\" time=\"0.004\"><failure message=\"assert 'Usage: cli [...n iterable.\\n' == &quot;('a', 'b')\\n&quot;&#10;  &#10;  - ('a', 'b')&#10;  + Usage: cli [OPTIONS]&#10;  + Try 'cli --help' for help.&#10;  + &#10;  + Error: Invalid value for '--tag': Value must be an iterable.\">runner = &lt;click.testing.CliRunner object at 0x74619d34d490&gt;\n\n    def test_multiple_option(runner):\n        @click.command()\n        @click.option(\"--tag\", multiple=True, default_factory=lambda: [\"a\", \"b\"])\n        def cli(tag):\n            click.echo(repr(tag))\n    \n&gt;       assert runner.invoke(cli, []).output == \"('a', 'b')\\n\"\nE       assert 'Usage: cli [...n iterable.\\n' == \"('a', 'b')\\n\"\nE         \nE         - ('a', 'b')\nE         + Usage: cli [OPTIONS]\nE         + Try 'cli --help' for help.\nE         + \nE         + Error: Invalid value for '--tag': Value must be an iterable.\n\ntests/test_default_factory.py:143: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_factory_sees_current_context\" file=\"tests/test_default_factory.py\" line=\"146\" time=\"0.002\"><failure message=\"AssertionError: assert '0\\n' == 'tool\\n'&#10;  &#10;  - tool&#10;  + 0\">runner = &lt;click.testing.CliRunner object at 0x74619d34cd10&gt;\n\n    def test_factory_sees_current_context(runner):\n        def factory():\n            return click.get_current_context().info_name\n    \n        @click.command()\n        @click.option(\"--who\", default_factory=factory)\n        def cli(who):\n            click.echo(who)\n    \n&gt;       assert runner.invoke(cli, [], prog_name=\"tool\").output == \"tool\\n\"\nE       AssertionError: assert '0\\n' == 'tool\\n'\nE         \nE         - tool\nE         + 0\n\ntests/test_default_factory.py:156: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_argument_not_required\" file=\"tests/test_default_factory.py\" line=\"158\" time=\"0.001\"><failure message=\"AssertionError: assert '0\\n' == 'anon\\n'&#10;  &#10;  - anon&#10;  + 0\">runner = &lt;click.testing.CliRunner object at 0x74619d448810&gt;\n\n    def test_argument_not_required(runner):\n        @click.command()\n        @click.argument(\"name\", default_factory=lambda: \"anon\")\n        def cli(name):\n            click.echo(name)\n    \n        param = cli.params[0]\n        assert param.required is False\n        assert click.Argument([\"plain\"]).required is True\n        assert click.Argument([\"plain\"], default_factory=None).required is True\n        assert click.Argument([\"many\"], nargs=-1, default_factory=tuple).required is False\n&gt;       assert runner.invoke(cli, []).output == \"anon\\n\"\nE       AssertionError: assert '0\\n' == 'anon\\n'\nE         \nE         - anon\nE         + 0\n\ntests/test_default_factory.py:170: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_argument_explicit_required\" file=\"tests/test_default_factory.py\" line=\"175\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_help_shows_dynamic_without_calling\" file=\"tests/test_default_factory.py\" line=\"184\" time=\"0.001\"><failure message=\"AssertionError: assert '[default: (dynamic)]' in '  --n TEXT  [default: 0]'\">runner = &lt;click.testing.CliRunner object at 0x74619d19ba50&gt;\n\n    def test_help_shows_dynamic_without_calling(runner):\n        f = Counter()\n    \n        @click.command()\n        @click.option(\"--n\", default_factory=f, show_default=True)\n        @click.option(\"--m\", default_factory=f, show_default=\"computed\")\n        @click.option(\"--k\", default_factory=f)\n        def cli(n, m, k):\n            pass\n    \n        result = runner.invoke(cli, [\"--help\"])\n        assert result.exit_code == 0\n        lines = result.output.splitlines()\n        n_line = next(line for line in lines if \"--n\" in line)\n        m_line = next(line for line in lines if \"--m\" in line)\n        k_line = next(line for line in lines if \"--k\" in line)\n&gt;       assert \"[default: (dynamic)]\" in n_line\nE       AssertionError: assert '[default: (dynamic)]' in '  --n TEXT  [default: 0]'\n\ntests/test_default_factory.py:201: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_help_default_map_overrides_factory\" file=\"tests/test_default_factory.py\" line=\"206\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_help_context_show_default\" file=\"tests/test_default_factory.py\" line=\"225\" time=\"0.001\"><failure message=\"AssertionError: assert '[default: (dynamic)]' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: 0]\\n  --help    Show this message and exit.\\n'&#10; +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: 0]\\n  --help    Show this message and exit.\\n' = &lt;Result okay&gt;.output\">runner = &lt;click.testing.CliRunner object at 0x74619cec4cd0&gt;\n\n    def test_help_context_show_default(runner):\n        @click.command(context_settings={\"show_default\": True})\n        @click.option(\"--n\", default_factory=type)\n        def cli(n):\n            pass\n    \n        result = runner.invoke(cli, [\"--help\"])\n&gt;       assert \"[default: (dynamic)]\" in result.output\nE       AssertionError: assert '[default: (dynamic)]' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: 0]\\n  --help    Show this message and exit.\\n'\nE        +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: 0]\\n  --help    Show this message and exit.\\n' = &lt;Result okay&gt;.output\n\ntests/test_default_factory.py:233: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_prompt_uses_factory_default\" file=\"tests/test_default_factory.py\" line=\"235\" time=\"0.002\"><failure message=\"AssertionError: assert 'Name [guest]:' in 'Name [0]: \\nhello 0\\n'&#10; +  where 'Name [0]: \\nhello 0\\n' = &lt;Result okay&gt;.output\">runner = &lt;click.testing.CliRunner object at 0x74619d344990&gt;\n\n    def test_prompt_uses_factory_default(runner):\n        @click.command()\n        @click.option(\"--name\", prompt=True, default_factory=lambda: \"guest\")\n        def cli(name):\n            click.echo(f\"hello {name}\")\n    \n        result = runner.invoke(cli, [], input=\"\\n\")\n        assert result.exit_code == 0, result.output\n&gt;       assert \"Name [guest]:\" in result.output\nE       AssertionError: assert 'Name [guest]:' in 'Name [0]: \\nhello 0\\n'\nE        +  where 'Name [0]: \\nhello 0\\n' = &lt;Result okay&gt;.output\n\ntests/test_default_factory.py:244: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_info_dict_default_none\" file=\"tests/test_default_factory.py\" line=\"247\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_factory_default_wins_feature_switch[args0-'a']\" file=\"tests/test_default_factory.py\" line=\"255\" time=\"0.001\"><failure message=\"assert &quot;'0'\\n&quot; == &quot;'a'\\n&quot;&#10;  &#10;  - 'a'&#10;  ?  ^&#10;  + '0'&#10;  ?  ^\">runner = &lt;click.testing.CliRunner object at 0x74619cf235d0&gt;, args = []\nexpected = \"'a'\"\n\n    @pytest.mark.parametrize(\n        \"args, expected\", [([], \"'a'\"), ([\"--b\"], \"'b'\"), ([\"--a\"], \"'a'\")]\n    )\n    def test_factory_default_wins_feature_switch(runner, args, expected):\n        @click.command()\n        @click.option(\"--a\", \"fmt\", flag_value=\"a\", default_factory=lambda: \"a\")\n        @click.option(\"--b\", \"fmt\", flag_value=\"b\")\n        def cli(fmt):\n            click.echo(repr(fmt))\n    \n        result = runner.invoke(cli, args)\n        assert result.exit_code == 0, result.output\n&gt;       assert result.output == f\"{expected}\\n\"\nE       assert \"'0'\\n\" == \"'a'\\n\"\nE         \nE         - 'a'\nE         ?  ^\nE         + '0'\nE         ?  ^\n\ntests/test_default_factory.py:268: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_factory_default_wins_feature_switch[args1-'b']\" file=\"tests/test_default_factory.py\" line=\"255\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_factory_default_wins_feature_switch[args2-'a']\" file=\"tests/test_default_factory.py\" line=\"255\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_factory_default_wins_feature_switch_reversed\" file=\"tests/test_default_factory.py\" line=\"270\" time=\"0.001\"><failure message=\"assert &quot;'0'\\n&quot; == &quot;'a'\\n&quot;&#10;  &#10;  - 'a'&#10;  ?  ^&#10;  + '0'&#10;  ?  ^\">runner = &lt;click.testing.CliRunner object at 0x74619ce94610&gt;\n\n    def test_factory_default_wins_feature_switch_reversed(runner):\n        @click.command()\n        @click.option(\"--b\", \"fmt\", flag_value=\"b\")\n        @click.option(\"--a\", \"fmt\", flag_value=\"a\", default_factory=lambda: \"a\")\n        def cli(fmt):\n            click.echo(repr(fmt))\n    \n&gt;       assert runner.invoke(cli, []).output == \"'a'\\n\"\nE       assert \"'0'\\n\" == \"'a'\\n\"\nE         \nE         - 'a'\nE         ?  ^\nE         + '0'\nE         ?  ^\n\ntests/test_default_factory.py:278: AssertionError</failure></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_attribute",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_not_callable[1]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_not_callable[abc]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_not_callable[bad2]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_default_and_factory_exclusive[1]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_default_and_factory_exclusive[None]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_default_and_factory_exclusive[]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_default_with_none_factory_ok",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_called_per_invocation",
+        "status": "failed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_not_called_when_value_given",
+        "status": "passed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_callable_result_not_called",
+        "status": "failed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_get_default_call_flag",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_get_default_calls_factory_once",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_get_default_respects_default_map",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_type_conversion_and_callback",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_multiple_option",
+        "status": "failed",
+        "duration_s": 0.004
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_sees_current_context",
+        "status": "failed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_argument_not_required",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_argument_explicit_required",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_help_shows_dynamic_without_calling",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_help_default_map_overrides_factory",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_help_context_show_default",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_prompt_uses_factory_default",
+        "status": "failed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_info_dict_default_none",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_default_wins_feature_switch[args0-'a']",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_default_wins_feature_switch[args1-'b']",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_default_wins_feature_switch[args2-'a']",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_default_wins_feature_switch_reversed",
+        "status": "failed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 15,
+      "failed": 13,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

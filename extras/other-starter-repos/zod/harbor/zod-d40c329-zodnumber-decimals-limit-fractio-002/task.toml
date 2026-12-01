@@ -1,0 +1,72 @@
+schema_version = "1.4"
+base_commit = "d40c329910436e528d3c26cb1b9179e05abebf05"
+
+[metadata]
+task_id = "zod-d40c329-zodnumber-decimals-limit-fractio-002"
+display_title = "`ZodNumber.decimals()`: limit fractional digits"
+category = "feature"
+tags = ["validation rule", "edge-case handling", "error handling"]
+language = "node"
+repository = "zod"
+repository_url = "https://github.com/colinhacks/zod"
+base_commit = "d40c329910436e528d3c26cb1b9179e05abebf05"
+base_commit_hash = "d40c329910436e528d3c26cb1b9179e05abebf05"
+license = "MIT"
+license_file = "LICENSE"
+generated_by = "task-factory"
+author = "Claude Code agent (claude-opus-5-5) via task-factory MCP tools"
+model = "claude-opus-5-5"
+test_framework = "vitest"
+fail_to_pass = [
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::accepts up to and including max decimal places",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::accepts up to and including max decimal places[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::accepts up to and including max decimal places[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::available on int, float64 and coerce.number",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::available on int, float64 and coerce.number[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::available on int, float64 and coerce.number[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::chains, is immutable, and keeps the type",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::chains, is immutable, and keeps the type[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::chains, is immutable, and keeps the type[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::counts exponent notation",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::counts exponent notation[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::counts exponent notation[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::counts floating point artefacts as written",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::counts floating point artefacts as written[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::counts floating point artefacts as written[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::custom message via string or object",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::custom message via string or object[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::custom message via string or object[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::decimals(0) accepts only whole numbers",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::decimals(0) accepts only whole numbers[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::decimals(0) accepts only whole numbers[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::invalid max throws RangeError eagerly",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::invalid max throws RangeError eagerly[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::invalid max throws RangeError eagerly[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::issue shape and default message",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::issue shape and default message[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::issue shape and default message[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::nested path",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::nested path[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::nested path[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::reportInput includes the value",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::reportInput includes the value[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::reportInput includes the value[3]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::works when detached",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::works when detached[2]",
+  "packages/zod/src/v4/classic/tests/number-decimals.test.ts::works when detached[3]",
+]
+pass_to_pass_count = 8472
+manual_edit = false
+
+[verifier]
+timeout_sec = 2700.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

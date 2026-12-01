@@ -1,0 +1,208 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_mutually_exclusive.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_mutually_exclusive.py"
+    ],
+    "exit_code": 1,
+    "stdout": "............FFF..FF.FFF.F..FF                                            [100%]\n=================================== FAILURES ===================================\n__________________________ test_two_options_conflict ___________________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf6ae690>\n\n    def test_two_options_conflict(runner):\n        result = runner.invoke(_make_cmd(), [\"--yaml\", \"--json\"])\n>       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\n\ntests/test_mutually_exclusive.py:69: AssertionError\n_________________________ test_three_options_conflict __________________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf2e3050>\n\n    def test_three_options_conflict(runner):\n        result = runner.invoke(_make_cmd(), [\"--csv\", \"a\", \"--yaml\", \"-j\"])\n>       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\n\ntests/test_mutually_exclusive.py:76: AssertionError\n________________________ test_envvar_counts_as_explicit ________________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf4a6990>\n\n    def test_envvar_counts_as_explicit(runner):\n        result = runner.invoke(_make_cmd(), [\"--json\"], env={\"MX_CSV\": \"z\"})\n>       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\n\ntests/test_mutually_exclusive.py:84: AssertionError\n_______________________ test_default_map_does_not_count ________________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf480c90>\n\n    def test_default_map_does_not_count(runner):\n        group = click.MutuallyExclusiveGroup(required=True)\n    \n        @click.command()\n        @click.option(\"--a\", mutually_exclusive=group)\n        @click.option(\"--b\", mutually_exclusive=group)\n        def cli(a, b):\n            click.echo(f\"{a}-{b}\")\n    \n        result = runner.invoke(cli, [\"--a\", \"x\"], default_map={\"b\": \"y\"})\n        assert result.exit_code == 0, result.output\n        assert result.output == \"x-y\\n\"\n    \n        result = runner.invoke(cli, [], default_map={\"b\": \"y\"})\n>       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\n\ntests/test_mutually_exclusive.py:122: AssertionError\n_________________________ test_required_group_missing __________________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf482090>\n\n    def test_required_group_missing(runner):\n        result = runner.invoke(_make_cmd(required=True), [\"--verbose\"])\n>       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\n\ntests/test_mutually_exclusive.py:128: AssertionError\n_________________ test_required_group_conflict_reported_first __________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf479190>\n\n    def test_required_group_conflict_reported_first(runner):\n        result = runner.invoke(_make_cmd(required=True), [\"--yaml\", \"--json\"])\n>       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\n\ntests/test_mutually_exclusive.py:141: AssertionError\n_____________________ test_separate_groups_are_independent _____________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf7a4b10>\n\n    def test_separate_groups_are_independent(runner):\n        g1 = click.MutuallyExclusiveGroup()\n        g2 = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--a\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--b\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--c\", is_flag=True, mutually_exclusive=g2)\n        @click.option(\"--d\", is_flag=True, mutually_exclusive=g2)\n        def cli(a, b, c, d):\n            click.echo(\"ok\")\n    \n        assert runner.invoke(cli, [\"--a\", \"--c\"]).exit_code == 0\n        result = runner.invoke(cli, [\"--a\", \"--c\", \"--d\"])\n>       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\n\ntests/test_mutually_exclusive.py:160: AssertionError\n________________ test_first_violated_group_in_declaration_order ________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf7b3f10>\n\n    def test_first_violated_group_in_declaration_order(runner):\n        g1 = click.MutuallyExclusiveGroup()\n        g2 = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--a\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--c\", is_flag=True, mutually_exclusive=g2)\n        @click.option(\"--b\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--d\", is_flag=True, mutually_exclusive=g2)\n        def cli(a, b, c, d):\n            pass\n    \n        result = runner.invoke(cli, [\"--d\", \"--c\", \"--b\", \"--a\"])\n>       assert \"Error: Options --a and --b are mutually exclusive.\" in result.output\nE       AssertionError: assert 'Error: Options --a and --b are mutually exclusive.' in ''\nE        +  where '' = <Result TypeError('sequence item 0: expected str instance, int found')>.output\n\ntests/test_mutually_exclusive.py:177: AssertionError\n_________________________ test_repeated_same_option_ok _________________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf603390>\n\n    def test_repeated_same_option_ok(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--tag\", multiple=True, mutually_exclusive=group)\n        @click.option(\"--all\", \"all_\", is_flag=True, mutually_exclusive=group)\n        def cli(tag, all_):\n            click.echo(\",\".join(tag))\n    \n        result = runner.invoke(cli, [\"--tag\", \"a\", \"--tag\", \"b\"])\n        assert result.exit_code == 0, result.output\n        assert result.output == \"a,b\\n\"\n        result = runner.invoke(cli, [\"--tag\", \"a\", \"--all\"])\n>       assert \"Error: Options --tag and --all are mutually exclusive.\" in result.output\nE       AssertionError: assert 'Error: Options --tag and --all are mutually exclusive.' in ''\nE        +  where '' = <Result TypeError('sequence item 0: expected str instance, int found')>.output\n\ntests/test_mutually_exclusive.py:204: AssertionError\n_____________________ test_make_context_raises_usage_error _____________________\n\n    def test_make_context_raises_usage_error():\n        cmd = _make_cmd()\n        with pytest.raises(click.UsageError) as exc_info:\n>           cmd.make_context(\"cli\", [\"--json\", \"--yaml\"])\n\ntests/test_mutually_exclusive.py:225: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/core.py:1364: in make_context\n    self.parse_args(ctx, args)\nsrc/click/core.py:1388: in parse_args\n    self._check_mutually_exclusive(ctx)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <Command cli>, ctx = <click.core.Context object at 0x7e58bf6ad1d0>\n\n    def _check_mutually_exclusive(self, ctx: Context) -> None:\n        \"\"\"Enforce every :class:`MutuallyExclusiveGroup` used by this command's\n        options once all parameters have been processed.\n        \"\"\"\n        groups: dict[int, tuple[MutuallyExclusiveGroup, list[Option]]] = {}\n    \n        for param in self.get_params(ctx):\n            if not isinstance(param, Option) or param.mutually_exclusive is None:\n                continue\n    \n            group = param.mutually_exclusive\n            groups.setdefault(id(group), (group, []))[1].append(param)\n    \n        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)\n    \n        for group, members in groups.values():\n            used = [\n                param\n                for param in members\n                if ctx.get_parameter_source(param.name) in explicit\n            ]\n    \n            if len(used) > 1:\n                names = [_mutex_display_name(param) for param in used]\n>               joined = f\"{', '.join(names[:-1])} and {names[-1]}\"\n                            ^^^^^^^^^^^^^^^^^^^^^\nE               TypeError: sequence item 0: expected str instance, int found\n\nsrc/click/core.py:1427: TypeError\n______________________________ test_in_subcommand ______________________________\n\nrunner = <click.testing.CliRunner object at 0x7e58bf41d150>\n\n    def test_in_subcommand(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command()\n        @click.option(\"--x\", is_flag=True, mutually_exclusive=group)\n        @click.option(\"--y\", is_flag=True, mutually_exclusive=group)\n        def sub(x, y):\n            click.echo(\"sub\")\n    \n        result = runner.invoke(cli, [\"sub\", \"--x\", \"--y\"])\n>       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\n\ntests/test_mutually_exclusive.py:243: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_mutually_exclusive.py::test_two_options_conflict - AssertionError: assert 1 == 2\n +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_three_options_conflict - AssertionError: assert 1 == 2\n +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_envvar_counts_as_explicit - AssertionError: assert 1 == 2\n +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_default_map_does_not_count - AssertionError: assert 1 == 2\n +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_required_group_missing - AssertionError: assert 1 == 2\n +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_required_group_conflict_reported_first - AssertionError: assert 1 == 2\n +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_separate_groups_are_independent - AssertionError: assert 1 == 2\n +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\nFAILED tests/test_mutually_exclusive.py::test_first_violated_group_in_declaration_order - AssertionError: assert 'Error: Options --a and --b are mutually exclusive.' in ''\n +  where '' = <Result TypeError('sequence item 0: expected str instance, int found')>.output\nFAILED tests/test_mutually_exclusive.py::test_repeated_same_option_ok - AssertionError: assert 'Error: Options --tag and --all are mutually exclusive.' in ''\n +  where '' = <Result TypeError('sequence item 0: expected str instance, int found')>.output\nFAILED tests/test_mutually_exclusive.py::test_make_context_raises_usage_error - TypeError: sequence item 0: expected str instance, int found\nFAILED tests/test_mutually_exclusive.py::test_in_subcommand - AssertionError: assert 1 == 2\n +  where 1 = <Result TypeError('sequence item 0: expected str instance, int found')>.exit_code\n11 failed, 18 passed in 0.14s\n",
+    "stderr": "",
+    "duration_s": 0.657,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"11\" skipped=\"0\" tests=\"29\" time=\"0.143\" timestamp=\"2026-12-01T19:41:50.009242+00:00\" hostname=\"97c45ad31e00\"><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_exported\" file=\"tests/test_mutually_exclusive.py\" line=\"19\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_group_attributes\" file=\"tests/test_mutually_exclusive.py\" line=\"25\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_option_attribute\" file=\"tests/test_mutually_exclusive.py\" line=\"30\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[fmt]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[bad1]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[True]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_invalid_group_type[bad3]\" file=\"tests/test_mutually_exclusive.py\" line=\"37\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_argument_does_not_accept_keyword\" file=\"tests/test_mutually_exclusive.py\" line=\"45\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args0-json=False yaml=False csv=None verbose=False]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args1-json=True yaml=False csv=None verbose=False]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.002\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args2-json=False yaml=True csv=None verbose=True]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_single_or_none_ok[args3-json=False yaml=False csv=x verbose=False]\" file=\"tests/test_mutually_exclusive.py\" line=\"51\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_two_options_conflict\" file=\"tests/test_mutually_exclusive.py\" line=\"66\" time=\"0.001\"><failure message=\"AssertionError: assert 1 == 2&#10; +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7e58bf6ae690&gt;\n\n    def test_two_options_conflict(runner):\n        result = runner.invoke(_make_cmd(), [\"--yaml\", \"--json\"])\n&gt;       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\n\ntests/test_mutually_exclusive.py:69: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_three_options_conflict\" file=\"tests/test_mutually_exclusive.py\" line=\"73\" time=\"0.001\"><failure message=\"AssertionError: assert 1 == 2&#10; +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7e58bf2e3050&gt;\n\n    def test_three_options_conflict(runner):\n        result = runner.invoke(_make_cmd(), [\"--csv\", \"a\", \"--yaml\", \"-j\"])\n&gt;       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\n\ntests/test_mutually_exclusive.py:76: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_envvar_counts_as_explicit\" file=\"tests/test_mutually_exclusive.py\" line=\"81\" time=\"0.001\"><failure message=\"AssertionError: assert 1 == 2&#10; +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7e58bf4a6990&gt;\n\n    def test_envvar_counts_as_explicit(runner):\n        result = runner.invoke(_make_cmd(), [\"--json\"], env={\"MX_CSV\": \"z\"})\n&gt;       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\n\ntests/test_mutually_exclusive.py:84: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_envvar_alone_ok\" file=\"tests/test_mutually_exclusive.py\" line=\"87\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_default_does_not_count\" file=\"tests/test_mutually_exclusive.py\" line=\"93\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_default_map_does_not_count\" file=\"tests/test_mutually_exclusive.py\" line=\"107\" time=\"0.001\"><failure message=\"AssertionError: assert 1 == 2&#10; +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7e58bf480c90&gt;\n\n    def test_default_map_does_not_count(runner):\n        group = click.MutuallyExclusiveGroup(required=True)\n    \n        @click.command()\n        @click.option(\"--a\", mutually_exclusive=group)\n        @click.option(\"--b\", mutually_exclusive=group)\n        def cli(a, b):\n            click.echo(f\"{a}-{b}\")\n    \n        result = runner.invoke(cli, [\"--a\", \"x\"], default_map={\"b\": \"y\"})\n        assert result.exit_code == 0, result.output\n        assert result.output == \"x-y\\n\"\n    \n        result = runner.invoke(cli, [], default_map={\"b\": \"y\"})\n&gt;       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\n\ntests/test_mutually_exclusive.py:122: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_required_group_missing\" file=\"tests/test_mutually_exclusive.py\" line=\"125\" time=\"0.001\"><failure message=\"AssertionError: assert 1 == 2&#10; +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7e58bf482090&gt;\n\n    def test_required_group_missing(runner):\n        result = runner.invoke(_make_cmd(required=True), [\"--verbose\"])\n&gt;       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\n\ntests/test_mutually_exclusive.py:128: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_required_group_satisfied\" file=\"tests/test_mutually_exclusive.py\" line=\"133\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_required_group_conflict_reported_first\" file=\"tests/test_mutually_exclusive.py\" line=\"138\" time=\"0.001\"><failure message=\"AssertionError: assert 1 == 2&#10; +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7e58bf479190&gt;\n\n    def test_required_group_conflict_reported_first(runner):\n        result = runner.invoke(_make_cmd(required=True), [\"--yaml\", \"--json\"])\n&gt;       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\n\ntests/test_mutually_exclusive.py:141: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_separate_groups_are_independent\" file=\"tests/test_mutually_exclusive.py\" line=\"145\" time=\"0.001\"><failure message=\"AssertionError: assert 1 == 2&#10; +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7e58bf7a4b10&gt;\n\n    def test_separate_groups_are_independent(runner):\n        g1 = click.MutuallyExclusiveGroup()\n        g2 = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--a\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--b\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--c\", is_flag=True, mutually_exclusive=g2)\n        @click.option(\"--d\", is_flag=True, mutually_exclusive=g2)\n        def cli(a, b, c, d):\n            click.echo(\"ok\")\n    \n        assert runner.invoke(cli, [\"--a\", \"--c\"]).exit_code == 0\n        result = runner.invoke(cli, [\"--a\", \"--c\", \"--d\"])\n&gt;       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\n\ntests/test_mutually_exclusive.py:160: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_first_violated_group_in_declaration_order\" file=\"tests/test_mutually_exclusive.py\" line=\"163\" time=\"0.001\"><failure message=\"AssertionError: assert 'Error: Options --a and --b are mutually exclusive.' in ''&#10; +  where '' = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.output\">runner = &lt;click.testing.CliRunner object at 0x7e58bf7b3f10&gt;\n\n    def test_first_violated_group_in_declaration_order(runner):\n        g1 = click.MutuallyExclusiveGroup()\n        g2 = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--a\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--c\", is_flag=True, mutually_exclusive=g2)\n        @click.option(\"--b\", is_flag=True, mutually_exclusive=g1)\n        @click.option(\"--d\", is_flag=True, mutually_exclusive=g2)\n        def cli(a, b, c, d):\n            pass\n    \n        result = runner.invoke(cli, [\"--d\", \"--c\", \"--b\", \"--a\"])\n&gt;       assert \"Error: Options --a and --b are mutually exclusive.\" in result.output\nE       AssertionError: assert 'Error: Options --a and --b are mutually exclusive.' in ''\nE        +  where '' = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.output\n\ntests/test_mutually_exclusive.py:177: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_equal_settings_distinct_groups\" file=\"tests/test_mutually_exclusive.py\" line=\"179\" time=\"0.001\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_repeated_same_option_ok\" file=\"tests/test_mutually_exclusive.py\" line=\"190\" time=\"0.001\"><failure message=\"AssertionError: assert 'Error: Options --tag and --all are mutually exclusive.' in ''&#10; +  where '' = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.output\">runner = &lt;click.testing.CliRunner object at 0x7e58bf603390&gt;\n\n    def test_repeated_same_option_ok(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.command()\n        @click.option(\"--tag\", multiple=True, mutually_exclusive=group)\n        @click.option(\"--all\", \"all_\", is_flag=True, mutually_exclusive=group)\n        def cli(tag, all_):\n            click.echo(\",\".join(tag))\n    \n        result = runner.invoke(cli, [\"--tag\", \"a\", \"--tag\", \"b\"])\n        assert result.exit_code == 0, result.output\n        assert result.output == \"a,b\\n\"\n        result = runner.invoke(cli, [\"--tag\", \"a\", \"--all\"])\n&gt;       assert \"Error: Options --tag and --all are mutually exclusive.\" in result.output\nE       AssertionError: assert 'Error: Options --tag and --all are mutually exclusive.' in ''\nE        +  where '' = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.output\n\ntests/test_mutually_exclusive.py:204: AssertionError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_help_still_works\" file=\"tests/test_mutually_exclusive.py\" line=\"206\" time=\"0.002\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_resilient_parsing_skips_check\" file=\"tests/test_mutually_exclusive.py\" line=\"212\" time=\"0.000\" /><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_make_context_raises_usage_error\" file=\"tests/test_mutually_exclusive.py\" line=\"221\" time=\"0.000\"><failure message=\"TypeError: sequence item 0: expected str instance, int found\">def test_make_context_raises_usage_error():\n        cmd = _make_cmd()\n        with pytest.raises(click.UsageError) as exc_info:\n&gt;           cmd.make_context(\"cli\", [\"--json\", \"--yaml\"])\n\ntests/test_mutually_exclusive.py:225: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/core.py:1364: in make_context\n    self.parse_args(ctx, args)\nsrc/click/core.py:1388: in parse_args\n    self._check_mutually_exclusive(ctx)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;Command cli&gt;, ctx = &lt;click.core.Context object at 0x7e58bf6ad1d0&gt;\n\n    def _check_mutually_exclusive(self, ctx: Context) -&gt; None:\n        \"\"\"Enforce every :class:`MutuallyExclusiveGroup` used by this command's\n        options once all parameters have been processed.\n        \"\"\"\n        groups: dict[int, tuple[MutuallyExclusiveGroup, list[Option]]] = {}\n    \n        for param in self.get_params(ctx):\n            if not isinstance(param, Option) or param.mutually_exclusive is None:\n                continue\n    \n            group = param.mutually_exclusive\n            groups.setdefault(id(group), (group, []))[1].append(param)\n    \n        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)\n    \n        for group, members in groups.values():\n            used = [\n                param\n                for param in members\n                if ctx.get_parameter_source(param.name) in explicit\n            ]\n    \n            if len(used) &gt; 1:\n                names = [_mutex_display_name(param) for param in used]\n&gt;               joined = f\"{', '.join(names[:-1])} and {names[-1]}\"\n                            ^^^^^^^^^^^^^^^^^^^^^\nE               TypeError: sequence item 0: expected str instance, int found\n\nsrc/click/core.py:1427: TypeError</failure></testcase><testcase classname=\"tests.test_mutually_exclusive\" name=\"test_in_subcommand\" file=\"tests/test_mutually_exclusive.py\" line=\"228\" time=\"0.001\"><failure message=\"AssertionError: assert 1 == 2&#10; +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\">runner = &lt;click.testing.CliRunner object at 0x7e58bf41d150&gt;\n\n    def test_in_subcommand(runner):\n        group = click.MutuallyExclusiveGroup()\n    \n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command()\n        @click.option(\"--x\", is_flag=True, mutually_exclusive=group)\n        @click.option(\"--y\", is_flag=True, mutually_exclusive=group)\n        def sub(x, y):\n            click.echo(\"sub\")\n    \n        result = runner.invoke(cli, [\"sub\", \"--x\", \"--y\"])\n&gt;       assert result.exit_code == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = &lt;Result TypeError('sequence item 0: expected str instance, int found')&gt;.exit_code\n\ntests/test_mutually_exclusive.py:243: AssertionError</failure></testcase></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_exported",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_group_attributes",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_option_attribute",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[fmt]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[bad1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[True]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_invalid_group_type[bad3]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_argument_does_not_accept_keyword",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args0-json=False yaml=False csv=None verbose=False]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args1-json=True yaml=False csv=None verbose=False]",
+        "status": "passed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args2-json=False yaml=True csv=None verbose=True]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_single_or_none_ok[args3-json=False yaml=False csv=x verbose=False]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_two_options_conflict",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_three_options_conflict",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_envvar_counts_as_explicit",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_envvar_alone_ok",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_default_does_not_count",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_default_map_does_not_count",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_required_group_missing",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_required_group_satisfied",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_required_group_conflict_reported_first",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_separate_groups_are_independent",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_first_violated_group_in_declaration_order",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_equal_settings_distinct_groups",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_repeated_same_option_ok",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_help_still_works",
+        "status": "passed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_resilient_parsing_skips_check",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_make_context_raises_usage_error",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_mutually_exclusive.py::test_in_subcommand",
+        "status": "failed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 18,
+      "failed": 11,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

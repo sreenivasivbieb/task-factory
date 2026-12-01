@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click/harbor/click-cf19179-subcommand-aliases-for-click-com-005"
+    },
+    "trial_name": "click-cf19179-subcommand-aliases__PYjcdvE",
+    "trials_dir": "submission/click/harbor-check/oracle/click-cf19179-subcommand-aliases-for-click-com-005/2026-12-01__20-30-37",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4d2d6448-ac7d-499d-8662-0c8e4db43233"
+}

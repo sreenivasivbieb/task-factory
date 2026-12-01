@@ -6,15 +6,17 @@
 
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB)](pyproject.toml)
 [![Docker](https://img.shields.io/badge/runs%20in-Docker-2496ED)](docs/deployment.md)
-[![Tests](https://img.shields.io/badge/tests-269%20passing-brightgreen)](docs/getting-started.md#install)
-[![Harbor](https://img.shields.io/badge/export-Harbor-6f42c1)](docs/harness.md#harbor-export)
+[![Tests](https://img.shields.io/badge/tests-291-brightgreen)](docs/getting-started.md#install)
+[![Harbor](https://img.shields.io/badge/Harbor%200.25-5%2F5%20nop%200.0%20·%20oracle%201.0-6f42c1)](submission/click/harbor-check/summary.md)
 
-Innodata AI Hackathon 2026 · Track 1: Coding Task Factory
+Innodata AI Hackathon 2026 · Track 1: Coding Task Factory · **submission: [pallets/click](submission/README.md)**
 
-**[Judges: one command → evidence](docs/hackathon.md)** ·
-[Getting started](docs/getting-started.md) ·
-[Documentation](docs/README.md) ·
-[CLI reference](docs/cli-reference.md)
+**[Run it in one command](#run-the-submission-in-one-command)** ·
+[Submission](submission/README.md) ·
+[Technical explanation](submission/click/TECHNICAL_EXPLANATION.md) ·
+[Evidence report](submission/click/REPORT.md) ·
+[Provenance](submission/click/PROVENANCE.md) ·
+[Documentation](docs/README.md)
 
 </div>
 
@@ -26,17 +28,52 @@ Innodata AI Hackathon 2026 · Track 1: Coding Task Factory
 - **Writing those tasks by hand is slow**, and a weak task (vague request, tests that pass anyway) gives a misleading score.
 - **Task Factory automates it** and **proves each task is valid by running code**, so a broken task never reaches a benchmark.
 
-## Run the whole Track 1 pipeline
+## Run the submission in one command
+
+**Requirements:**
+- Linux or WSL2 (Ubuntu), about 8 GB RAM;
+- Docker Engine with Compose v2;
+- git;
+- Python 3.11+ with [uv](https://docs.astral.sh/uv/);
+- Harbor 0.25 (`uv tool install "harbor==0.25.*"`).
 
 ```sh
+git clone https://github.com/sreenivasivbieb/task-factory && cd task-factory
 uv sync
-uv run factory pipeline configs/hackathon.toml     # Docker; add --backend local for a no-Docker smoke run
+bash scripts/track1.sh click                                  # ~15 min from scratch; writes submission/click/
+bash scripts/track1.sh click --benchmark mini-gemini:gemini/gemini-3.5-flash-lite   # + a model under test
+bash scripts/track1.sh status click                           # inspect the results without running anything
 ```
 
-- **Generate → Validate → Benchmark → Report** over two repositories (Python and JavaScript), from one file.
-- Writes `submission/REPORT.md` with the validity matrix, the gate self-test, task variation, the
-  leaderboard and failure modes, plus machine-readable evidence: [Track 1 guide](docs/hackathon.md).
-- Or drive it from Claude Code over MCP: [Claude Code (MCP server)](docs/mcp.md).
+![Track 1 dashboard](submission/click/dashboard.svg)
+
+**What the one command does**, shown live as one row per task:
+1. clones `pallets/click` and pins the 40-character commit `cf19179…` (release 8.5.1);
+2. builds the pinned environment and runs click's 2434 tests as the baseline;
+3. puts the 5 committed task drafts (`examples/click/drafts/`) through the eight executed gates G0–G7, which
+   include mutation testing at score 1.0;
+4. runs the gate self-test: 7 known-bad click drafts must each be rejected with their own code;
+5. publishes Harbor 0.25 packages;
+6. checks oracle 100 % and noop 0 % with the factory's grader;
+7. runs **Harbor's own** `nop` and `oracle` agents (expecting reward 0.0 and 1.0);
+8. benchmarks models (optional);
+9. writes `submission/click/REPORT.md`.
+
+**More detail:**
+- **Underneath:** it is plain `factory pipeline configs/pipeline-click.toml` plus `factory harbor-check`. The
+  full log of every command is kept, and a rerun is resumable.
+- **Submission documents:** [submission index](submission/README.md) ·
+  [technical explanation](submission/click/TECHNICAL_EXPLANATION.md) ·
+  [evidence report](submission/click/REPORT.md) · [provenance and manual fixes](submission/click/PROVENANCE.md) ·
+  [demo script](submission/click/DEMO.md).
+- **In the factory container:** `scripts/factory-docker bash scripts/track1.sh click`. The image includes
+  Harbor 0.25 and the Docker CLI.
+- **Other starter repositories:** the same pipeline runs on `zod` and `jsoncpp`
+  (`bash scripts/track1.sh zod|jsoncpp`). Those development outputs are in [`extras/`](extras/README.md) and
+  are not part of the submission.
+- **Toy-repo smoke test:** `uv run factory pipeline configs/hackathon.toml`. It needs no network and writes
+  `workdir/toy-smoke/`.
+- **Claude Code:** drive the factory over MCP, see [Claude Code (MCP server)](docs/mcp.md).
 
 ## Features
 
@@ -131,7 +168,9 @@ node swe/cli.ts mine https://github.com/pallets/click --max 5
 
 | Goal | Command |
 |---|---|
-| Everything: tasks, gates, self-test, publish, oracle/noop, benchmark, report | `factory pipeline configs/hackathon.toml` |
+| The submission: pallets/click end to end, with a live dashboard | `bash scripts/track1.sh click` |
+| Inspect the results without running anything | `bash scripts/track1.sh status click` |
+| Toy smoke test: tasks, gates, self-test, publish, oracle/noop, report | `factory pipeline configs/hackathon.toml` |
 | Rebuild the evidence report from the logs | `factory evidence --tasks DIR --out DIR` |
 | Prove the gates reject known-bad tasks | `factory selftest --fixtures tests/fixtures/tasks/python` |
 | Pin a repository and build its environment | `factory load --repo SRC` · `factory inspect` |
@@ -151,6 +190,7 @@ node swe/cli.ts mine https://github.com/pallets/click --max 5
 
 | Guide | What it covers |
 |---|---|
+| [Track 1 technical explanation](submission/click/TECHNICAL_EXPLANATION.md) | pallets/click: design decisions, assumptions, reused components, model choices, variation strategy, evidence map |
 | [Track 1 guide](docs/hackathon.md) | One command, the gates, where each judging criterion is answered |
 | [Claude Code (MCP server)](docs/mcp.md) | Drive the factory from Claude Code: pipeline, authoring, review |
 | [Getting started](docs/getting-started.md) | Install, first task, terminal, SWE miner, containers |
@@ -179,7 +219,9 @@ node swe/cli.ts mine https://github.com/pallets/click --max 5
 | Egress allowlist, MongoDB records, containers | ✅ Done |
 | SWE miner for other languages | 🔜 Planned |
 | Reference-guided pipeline: research lanes, critic, multi-model builder (`factory run`) | 🧪 Working; no click package past every gate yet |
-| Tasks across two repositories and two languages | ✅ Done (more repositories: add them to `configs/hackathon.toml`) |
+| Submission: pallets/click, 5 tasks, all 8 gates, self-test 8/8, Harbor 5/5 | ✅ Done (`bash scripts/track1.sh click`) |
+| Same pipeline on zod (TypeScript) and jsoncpp (C++) | 🧪 Development outputs in [`extras/`](extras/README.md) |
+| Toy repositories (smoke test, two languages) | ✅ Done (`factory pipeline configs/hackathon.toml`) |
 
 - Open issues and limitations: [docs/decisions.md](docs/decisions.md#limitations)
 

@@ -1,0 +1,130 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_option_help_groups.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_option_help_groups.py"
+    ],
+    "exit_code": 1,
+    "stdout": ".FFF............                                                         [100%]\n=================================== FAILURES ===================================\n______________________________ test_wrong_type[1] ______________________________\n\nbad = 1\n\n    @pytest.mark.parametrize(\"bad\", [1, [\"Network\"], b\"Network\"])\n    def test_wrong_type(bad):\n        assert click.Option([\"--ok\"], help_group=\"X\").help_group == \"X\"\n        with pytest.raises(TypeError):\n>           click.Option([\"--a\"], help_group=bad)\n\ntests/test_option_help_groups.py:29: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7d0c70868e10>\nparam_decls = ['--a'], show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False, help_group = 1\nattrs = {}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        help_group: str | None = None,\n        **attrs: t.Any,\n    ) -> None:\n        if help_group is not None:\n            if not isinstance(help_group, str):\n                pass\n    \n>           help_group = help_group.strip()\n                         ^^^^^^^^^^^^^^^^\nE           AttributeError: 'int' object has no attribute 'strip'\n\nsrc/click/core.py:3037: AttributeError\n____________________________ test_wrong_type[bad1] _____________________________\n\nbad = ['Network']\n\n    @pytest.mark.parametrize(\"bad\", [1, [\"Network\"], b\"Network\"])\n    def test_wrong_type(bad):\n        assert click.Option([\"--ok\"], help_group=\"X\").help_group == \"X\"\n        with pytest.raises(TypeError):\n>           click.Option([\"--a\"], help_group=bad)\n\ntests/test_option_help_groups.py:29: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7d0c70553290>\nparam_decls = ['--a'], show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nhelp_group = ['Network'], attrs = {}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        help_group: str | None = None,\n        **attrs: t.Any,\n    ) -> None:\n        if help_group is not None:\n            if not isinstance(help_group, str):\n                pass\n    \n>           help_group = help_group.strip()\n                         ^^^^^^^^^^^^^^^^\nE           AttributeError: 'list' object has no attribute 'strip'\n\nsrc/click/core.py:3037: AttributeError\n___________________________ test_wrong_type[Network] ___________________________\n\nbad = b'Network'\n\n    @pytest.mark.parametrize(\"bad\", [1, [\"Network\"], b\"Network\"])\n    def test_wrong_type(bad):\n        assert click.Option([\"--ok\"], help_group=\"X\").help_group == \"X\"\n>       with pytest.raises(TypeError):\nE       Failed: DID NOT RAISE TypeError\n\ntests/test_option_help_groups.py:28: Failed\n=========================== short test summary info ============================\nFAILED tests/test_option_help_groups.py::test_wrong_type[1] - AttributeError: 'int' object has no attribute 'strip'\nFAILED tests/test_option_help_groups.py::test_wrong_type[bad1] - AttributeError: 'list' object has no attribute 'strip'\nFAILED tests/test_option_help_groups.py::test_wrong_type[Network] - Failed: DID NOT RAISE TypeError\n3 failed, 13 passed in 0.12s\n",
+    "stderr": "",
+    "duration_s": 0.69,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"3\" skipped=\"0\" tests=\"16\" time=\"0.124\" timestamp=\"2026-12-01T19:42:31.865656+00:00\" hostname=\"82c84d6daece\"><testcase classname=\"tests.test_option_help_groups\" name=\"test_attribute_and_strip\" file=\"tests/test_option_help_groups.py\" line=\"18\" time=\"0.000\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_wrong_type[1]\" file=\"tests/test_option_help_groups.py\" line=\"24\" time=\"0.000\"><failure message=\"AttributeError: 'int' object has no attribute 'strip'\">bad = 1\n\n    @pytest.mark.parametrize(\"bad\", [1, [\"Network\"], b\"Network\"])\n    def test_wrong_type(bad):\n        assert click.Option([\"--ok\"], help_group=\"X\").help_group == \"X\"\n        with pytest.raises(TypeError):\n&gt;           click.Option([\"--a\"], help_group=bad)\n\ntests/test_option_help_groups.py:29: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7d0c70868e10&gt;\nparam_decls = ['--a'], show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False, help_group = 1\nattrs = {}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        help_group: str | None = None,\n        **attrs: t.Any,\n    ) -&gt; None:\n        if help_group is not None:\n            if not isinstance(help_group, str):\n                pass\n    \n&gt;           help_group = help_group.strip()\n                         ^^^^^^^^^^^^^^^^\nE           AttributeError: 'int' object has no attribute 'strip'\n\nsrc/click/core.py:3037: AttributeError</failure></testcase><testcase classname=\"tests.test_option_help_groups\" name=\"test_wrong_type[bad1]\" file=\"tests/test_option_help_groups.py\" line=\"24\" time=\"0.000\"><failure message=\"AttributeError: 'list' object has no attribute 'strip'\">bad = ['Network']\n\n    @pytest.mark.parametrize(\"bad\", [1, [\"Network\"], b\"Network\"])\n    def test_wrong_type(bad):\n        assert click.Option([\"--ok\"], help_group=\"X\").help_group == \"X\"\n        with pytest.raises(TypeError):\n&gt;           click.Option([\"--a\"], help_group=bad)\n\ntests/test_option_help_groups.py:29: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &lt;[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7d0c70553290&gt;\nparam_decls = ['--a'], show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nhelp_group = ['Network'], attrs = {}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        help_group: str | None = None,\n        **attrs: t.Any,\n    ) -&gt; None:\n        if help_group is not None:\n            if not isinstance(help_group, str):\n                pass\n    \n&gt;           help_group = help_group.strip()\n                         ^^^^^^^^^^^^^^^^\nE           AttributeError: 'list' object has no attribute 'strip'\n\nsrc/click/core.py:3037: AttributeError</failure></testcase><testcase classname=\"tests.test_option_help_groups\" name=\"test_wrong_type[Network]\" file=\"tests/test_option_help_groups.py\" line=\"24\" time=\"0.000\"><failure message=\"Failed: DID NOT RAISE TypeError\">bad = b'Network'\n\n    @pytest.mark.parametrize(\"bad\", [1, [\"Network\"], b\"Network\"])\n    def test_wrong_type(bad):\n        assert click.Option([\"--ok\"], help_group=\"X\").help_group == \"X\"\n&gt;       with pytest.raises(TypeError):\nE       Failed: DID NOT RAISE TypeError\n\ntests/test_option_help_groups.py:28: Failed</failure></testcase><testcase classname=\"tests.test_option_help_groups\" name=\"test_empty_rejected[]\" file=\"tests/test_option_help_groups.py\" line=\"31\" time=\"0.000\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_empty_rejected[   ]\" file=\"tests/test_option_help_groups.py\" line=\"31\" time=\"0.000\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_empty_rejected[\\t\\n]\" file=\"tests/test_option_help_groups.py\" line=\"31\" time=\"0.000\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_argument_rejects_keyword\" file=\"tests/test_option_help_groups.py\" line=\"38\" time=\"0.000\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_sections_order\" file=\"tests/test_option_help_groups.py\" line=\"44\" time=\"0.002\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_only_grouped_options\" file=\"tests/test_option_help_groups.py\" line=\"65\" time=\"0.001\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_case_sensitive_groups\" file=\"tests/test_option_help_groups.py\" line=\"79\" time=\"0.000\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_hidden_options\" file=\"tests/test_option_help_groups.py\" line=\"95\" time=\"0.001\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_group_commands_after_option_sections\" file=\"tests/test_option_help_groups.py\" line=\"114\" time=\"0.001\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_parsing_unaffected\" file=\"tests/test_option_help_groups.py\" line=\"132\" time=\"0.001\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_unchanged_without_groups\" file=\"tests/test_option_help_groups.py\" line=\"143\" time=\"0.001\" /><testcase classname=\"tests.test_option_help_groups\" name=\"test_show_default_and_required_in_group\" file=\"tests/test_option_help_groups.py\" line=\"155\" time=\"0.001\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_attribute_and_strip",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_wrong_type[1]",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_wrong_type[bad1]",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_wrong_type[Network]",
+        "status": "failed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_empty_rejected[]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_empty_rejected[   ]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_empty_rejected[\\t\\n]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_argument_rejects_keyword",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_sections_order",
+        "status": "passed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_only_grouped_options",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_case_sensitive_groups",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_hidden_options",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_group_commands_after_option_sections",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_parsing_unaffected",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_unchanged_without_groups",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_option_help_groups.py::test_show_default_and_required_in_group",
+        "status": "passed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 13,
+      "failed": 3,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}

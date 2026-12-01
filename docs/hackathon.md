@@ -1,58 +1,70 @@
 # Track 1 guide: one command, and where the evidence is
 
+The submission is **pallets/click** at release 8.5.1 (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). It has 5
+new-feature tasks in Harbor 0.25 format. The full write-up is
+[`submission/click/TECHNICAL_EXPLANATION.md`](../submission/click/TECHNICAL_EXPLANATION.md), and every
+manual fix is in [`submission/click/PROVENANCE.md`](../submission/click/PROVENANCE.md).
+
 ## Reproduce everything
 
 ```sh
 uv sync
-uv run factory pipeline configs/hackathon.toml
+bash scripts/track1.sh click                    # live dashboard; ~15 min from scratch; writes submission/click/
+bash scripts/track1.sh status click             # look at the results without running anything
 ```
 
-- Needs Docker (or Podman) and Node 22 for the JavaScript repository. No API key is needed to
-  build and validate tasks; benchmarking a model needs that model's key (see below).
-- The run is resumable: finished steps are skipped (`--force` redoes them). Pick steps with
-  `--only` / `--skip`: `tasks`, `selftest`, `publish`, `sanity`, `benchmark`, `evidence`.
-- Docker in WSL (Windows): `bash scripts/install-docker-wsl.sh` installs Docker Engine natively in Ubuntu
-  (no Docker Desktop) and pre-pulls the base images.
-- No Docker? A smoke run without isolation: `uv run factory pipeline configs/dev-local.toml --backend local`.
-- **Windows:** run everything inside WSL (Ubuntu). Never run `uv` for this folder from a Windows shell
-  (PowerShell, cmd, Git Bash): Windows `uv` replaces the Linux `.venv` and breaks any run in progress.
-  Use `wsl -d Ubuntu --cd /mnt/<drive>/<path>/task-factory -- ~/.local/bin/uv run factory …`.
+- **Requirements:**
+  - Linux or WSL2;
+  - Docker Engine with Compose v2;
+  - git;
+  - Python 3.11+ with uv;
+  - Harbor 0.25 on `PATH` (`uv tool install "harbor==0.25.*"`).
+  - The preflight step checks each of these and says what is missing.
+- **Model under test:** add `--benchmark mini-gemini:gemini/gemini-3.5-flash-lite` (`GEMINI_API_KEY`). Any
+  other agent works the same way: `factory harness agents`.
+- **Underneath:** the dashboard wraps `factory pipeline configs/pipeline-click.toml`,
+  `factory harbor-check submission/click/harbor` and `factory pipeline … --only evidence`. Each is a normal
+  command that can be run by hand. The full output of every command is kept in
+  `workdir/logs/track1-click-<time>.log`.
+- **Resuming:** finished steps are skipped, and `--force` redoes them.
+- **Windows:** run everything inside WSL (Ubuntu). Never run `uv` for this folder from a Windows shell: Windows
+  `uv` replaces the Linux `.venv`.
+- **Containers only:** `scripts/factory-docker bash scripts/track1.sh click` runs the factory in its own image,
+  which includes Harbor 0.25. Sandboxes are sibling containers on the host's Docker.
 
 ## What one run does
 
 ```mermaid
 flowchart LR
-    R[("repos in<br/>configs/hackathon.toml")] --> L[load + pin<br/>inspect + baseline]
-    D(["task drafts<br/>human or model"]) --> G{{"Gates G0–G7"}}
+    R[("pallets/click<br/>@ cf19179 (8.5.1)")] --> L[load + pin<br/>inspect + baseline G0]
+    D(["examples/click/drafts<br/>5 task drafts"]) --> G{{"Gates G0–G7<br/>mutation score 1.0"}}
     L --> G
-    M["factory produce<br/>(models, optional)"] --> G
-    G -- valid --> S[("store")]
-    G -- rejected --> X[("rejections.jsonl")]
-    F(["known-bad fixtures"]) --> ST{{"gate self-test"}}
-    S --> P["publish<br/>native + Harbor"]
+    G -- valid --> S[("task store")]
+    F(["examples/click/selftest<br/>7 known-bad + 1 good"]) --> ST{{"gate self-test"}}
+    S --> P["publish<br/>native + Harbor 0.25"]
     P --> O["oracle 100 %<br/>noop 0 %"]
-    P --> B["benchmark<br/>agents × k attempts"]
-    O & B & ST & X --> E["REPORT.md<br/>evidence/ · diversity/ · benchmark/"]
+    P --> H["Harbor nop 0.0<br/>oracle 1.0"]
+    P --> B["models under test"]
+    O & H & B & ST --> E["REPORT.md · evidence/<br/>diversity/ · benchmark/"]
 ```
 
-| Stage | Command it runs | Output |
+| Stage | Command it runs | Output (under `submission/click/`) |
 |---|---|---|
-| Generate | `factory load`, `inspect`, `tasks add` per draft, `produce` (optional) | `workdir/pipeline/<repo>/tasks/` |
-| Validate | the gates inside `tasks add`; `factory selftest` on known-bad drafts | `validation/` in each package, `selftest.json` |
-| Publish | `factory tasks publish` (native and Harbor) | `submission/tasks/`, `submission/harbor/` |
-| Sanity | `factory harness run --agent oracle` and `noop` | must be 100 % and 0 % |
-| Benchmark | `factory harness run --agent A --model M --k K` | `workdir/pipeline/_bench/harness/` |
-| Report | `factory evidence` | `submission/REPORT.md` and the folders below |
+| Generate | `factory load`, `factory inspect`, `factory tasks add` per draft | native packages in `tasks/` |
+| Validate | the gates inside `tasks add`; `factory selftest` on the known-bad drafts | `tasks/<id>/validation/`, `evidence/gate_selftest.json` |
+| Publish | `factory tasks publish` (native and Harbor) | `tasks/`, `harbor/` |
+| Sanity | `factory harness run --agent oracle` and `--agent noop` | must be 100 % and 0 % |
+| Harbor | `factory harbor-check` (Harbor's own `nop` and `oracle` agents) | `harbor-check/` |
+| Benchmark | `factory harness run --agent A --model M` | `benchmark/` |
+| Report | `factory pipeline … --only evidence` | `REPORT.md`, `evidence/`, `diversity/` |
 
 ## Where each judging criterion is answered
 
-| Criterion | Evidence | Mechanism |
+| Criterion (participant guide) | Evidence | Mechanism |
 |---|---|---|
-| Implementation and repeatability (25 %) | `configs/hackathon.toml`, `submission/pipeline_run.json` | One command; every step a file-to-file `factory` command; pinned commits and base images by digest; deterministic task IDs and checksums; 300+ automated tests |
-| Validity and validation evidence (25 %) | `submission/evidence/validation_matrix.csv`, `gate_selftest.json`, `rejections.jsonl`, each package's `validation/logs/` | Gates below; oracle/noop through the same grader the models use; known-bad drafts rejected with the expected code |
-| Meaningful variation (20 %) | `submission/diversity/stats.json`, section 2 of `REPORT.md` | Two repositories and two languages; feature, behaviour-change, security and scalability tasks; S/M/L size tiers; multi-file changes; near-duplicate check |
-| Original approach (15 %) | `docs/gated-pipeline.md`, `docs/reference-pipeline.md` | Mutation testing as a validity gate, a static spec-coverage gate, a self-testing validator, peer-repository research with a critic, a blind multi-model builder panel, egress allowlist |
-| Practical impact and communication (15 %) | `submission/REPORT.md`, `submission/benchmark/` | Leaderboard (resolved@k, pass@1, partial credit), per-task solve matrix, failure modes including test tampering |
+| Implementation and repeatability | `scripts/track1.sh`, `configs/pipeline-click.toml`, `submission/click/track1_run.json`, `dashboard.svg` | One command from committed inputs. Each step is a file-to-file `factory` command. Pinned commit, base image by digest and pinned pytest. Deterministic task IDs, checksums, and a resumable run. 291 automated tests of the factory itself. |
+| Validity and validation evidence | `submission/click/REPORT.md`, `harbor-check/`, `evidence/validation_matrix.csv`, `evidence/gate_selftest.json`, `tasks/<id>/validation/logs/` | Eight executed gates, including fail-to-pass per test, full pass-to-pass and mutation score 1.0. The self-test rejects 7 known-bad click drafts with their exact codes. oracle/noop run through the models' grader, plus Harbor's own nop/oracle. |
+| Task quality and novelty | `harbor/<id>/instruction.md`, `diversity/stats.json`, TECHNICAL_EXPLANATION.md §3 and §8 | Five features absent upstream, each in a different part of click. G7 makes each instruction name every API. Instruction similarity is 0.22 on average, with no near-duplicates. |
 
 ## The gates
 
@@ -60,7 +72,7 @@ flowchart LR
 |---|---|---|
 | G0 | The starting commit's whole suite passes | `BASELINE_FAIL` |
 | G1 | The reference applies and touches no test or test config | `PATCH_APPLY_FAIL`, `SOLUTION_TOUCHES_PROTECTED` |
-| **G7** | Every name the hidden tests import exists before the change or is named in the requirements (static, no container) | `UNDERSPECIFIED` |
+| **G7** | Every name the hidden tests use on an imported repository module exists before the change or is named in the requirements (static, no container) | `UNDERSPECIFIED` |
 | G2 | The hidden tests pass with the reference | `FEATURE_TESTS_FAIL_WITH_PATCH` |
 | G3 | **Every** hidden test fails without it (fail-to-pass) | `FEATURE_TESTS_PASS_WITHOUT_PATCH` |
 | G4 | No existing test breaks (pass-to-pass) | `REGRESSION` |
@@ -69,34 +81,55 @@ flowchart LR
 
 ### Anti-shortcut design
 
-- **Mutants model the mistakes coding models make:** off-by-one boundaries, a flipped comparison, an
-  operator swapped, a condition inverted, `and`/`or` swapped, an error branch dropped, a hard-coded
-  expected value, half the change missing, arguments swapped, no change at all. A task is kept only
-  when its tests catch all of them (`min_mutation_score = 1.0`).
-- **Mutants never touch docstrings, comments, strings, decorators or keyword flags**, so a surviving
-  mutant means weak tests, not an equivalent mutant.
-- **G7 stops ambiguous tasks:** a solver cannot be expected to guess `BULK_MIN_QTY` if the
-  requirements never name it.
-- **Grading cannot be gamed from the sandbox:** hidden tests and the reference never enter the
-  agent's sandbox; test files and test configs the agent edits are restored before grading and
-  reported as `tests_tampered`; the agent reaches only the model API.
+- **Mutants model the mistakes coding models make:**
+  - off-by-one boundaries;
+  - a flipped comparison;
+  - an arithmetic operator swapped;
+  - a condition negated;
+  - `and`/`or` (or `True`/`False`) swapped;
+  - an error branch dropped;
+  - a hard-coded expected value;
+  - half the change missing;
+  - arguments swapped;
+  - no change at all.
+  - A task is kept only when its tests catch all of them (`min_mutation_score = 1.0`).
+- **What mutants skip:** comment lines, definitions, and string literals on the same line.
+  - Limitation: a word inside a *multi-line* docstring is not masked.
+  - This happened once on click (`swap_boolean` changed an "or" in a docstring), and the draft was fixed by
+    rewording. A surviving mutant can therefore also mean an equivalent change, so each survivor is read
+    before the draft is fixed.
+- **G7 stops ambiguous tasks:** a solver cannot be expected to guess a name such as
+  `click.MutuallyExclusiveGroup` if the requirements never give it. The self-test fixture
+  `bad_underspecified` shows this rejection.
+- **Grading cannot be gamed from the sandbox:**
+  - hidden tests and the reference never enter the agent's sandbox;
+  - test files and test configs the agent adds or edits are removed or restored before grading, and
+    reported as `tests_tampered`;
+  - the agent can reach only the model API.
 
 ## Benchmark models
 
-Put agents in `configs/hackathon.toml`:
-
-```toml
-[pipeline.benchmark]
-k = 2
-agents = ["claude-code:anthropic/claude-sonnet-4-5", "task-factory:openrouter/qwen/qwen3-coder"]
+```sh
+bash scripts/track1.sh click --benchmark mini-gemini:gemini/gemini-3.5-flash-lite
+bash scripts/track1.sh click --benchmark claude-code:anthropic/claude-sonnet-4-5    # any agent, repeatable
 ```
 
-- Export the provider key (`ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, …), then
-  `uv run factory pipeline configs/hackathon.toml --only benchmark --only evidence`.
-- List agents: `uv run factory harness agents`. Details: [Coding harness](harness.md).
+- Agents are defined in `configs/click-hackathon.toml` (`[harness.agents.*]`), or are built in. List them
+  with `uv run factory harness agents`.
+- Export the provider key first (`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, …).
+  Details: [Coding harness](harness.md).
+- **OpenCode agent:** `[harness.agents.opencode]` runs the OpenCode CLI with OpenCode Zen models. The free Zen
+  models stopped routing after about 10 requests in testing, so use it with a Zen key.
+
+## Toy smoke test
+
+`uv run factory pipeline configs/hackathon.toml` builds tasks on two small bundled repositories (Python and
+JavaScript) and writes `workdir/toy-smoke/`.
+- It needs Docker, or add `--backend local` to run without isolation.
+- It needs no network and no API key.
 
 ## Drive it from Claude Code
 
-- `uv sync --extra mcp`, then `claude mcp add task-factory -- uv run --extra mcp factory-mcp`.
-- Claude Code then runs the pipeline, writes new tasks and fixes rejected drafts through the gates:
-  [Claude Code (MCP server)](mcp.md).
+- Run `uv sync --extra mcp`, then `claude mcp add task-factory -- uv run --extra mcp factory-mcp`.
+- Claude Code can then run the pipeline, write new tasks and fix rejected drafts through the gates. This is
+  how the five click drafts were written: [Claude Code (MCP server)](mcp.md).

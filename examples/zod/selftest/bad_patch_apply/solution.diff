@@ -1,0 +1,8 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1,3 +1,4 @@
+-this line is not in zod at d40c329
++this patch was written against another version
+ and so it cannot apply
+ to the pinned commit

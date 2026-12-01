@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/zod/harbor/zod-d40c329-zodobject-renamekeys-typed-outpu-005"
+    },
+    "trial_name": "zod-d40c329-zodobject-renamekeys__VWS24Au",
+    "trials_dir": "submission/zod/harbor-check/oracle/zod-d40c329-zodobject-renamekeys-typed-outpu-005/2026-11-29__10-18-42",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "62300ced-cd53-4467-a15a-de3c303e9d3c"
+}

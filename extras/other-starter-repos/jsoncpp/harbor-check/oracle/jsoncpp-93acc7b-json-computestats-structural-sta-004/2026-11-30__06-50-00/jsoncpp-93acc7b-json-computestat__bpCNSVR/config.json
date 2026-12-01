@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/jsoncpp/harbor/jsoncpp-93acc7b-json-computestats-structural-sta-004"
+    },
+    "trial_name": "jsoncpp-93acc7b-json-computestat__bpCNSVR",
+    "trials_dir": "submission/jsoncpp/harbor-check/oracle/jsoncpp-93acc7b-json-computestats-structural-sta-004/2026-11-30__06-50-00",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ac9cb2ca-6814-41e9-8574-0edbcf163bb1"
+}

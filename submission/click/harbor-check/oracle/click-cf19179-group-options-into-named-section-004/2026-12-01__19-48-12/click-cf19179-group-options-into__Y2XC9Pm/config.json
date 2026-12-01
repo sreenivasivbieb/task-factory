@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click/harbor/click-cf19179-group-options-into-named-section-004"
+    },
+    "trial_name": "click-cf19179-group-options-into__Y2XC9Pm",
+    "trials_dir": "submission/click/harbor-check/oracle/click-cf19179-group-options-into-named-section-004/2026-12-01__19-48-12",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0eb63bba-f9b0-44ec-b588-c485686d01b5"
+}

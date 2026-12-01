@@ -1,0 +1,57 @@
+schema_version = "1.4"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+
+[metadata]
+task_id = "jsoncpp-93acc7b-json-parsejsonlines-writejsonlin-005"
+display_title = "JSON Lines (NDJSON) support for jsoncpp"
+category = "feature"
+tags = ["new endpoint or command", "error handling", "validation rule"]
+language = "cpp"
+repository = "jsoncpp"
+repository_url = "https://github.com/open-source-parsers/jsoncpp"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+base_commit_hash = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+license = "MIT OR Public-Domain"
+license_file = "LICENSE"
+generated_by = "task-factory"
+author = "Claude Code agent (claude-opus-5-5) via task-factory MCP tools"
+model = "claude-opus-5-5"
+test_framework = "ctest"
+fail_to_pass = [
+  "tests/test_json_lines.cpp::blank_lines_skipped",
+  "tests/test_json_lines.cpp::comments_are_errors",
+  "tests/test_json_lines.cpp::crlf_line_endings",
+  "tests/test_json_lines.cpp::double_digit_line_numbers",
+  "tests/test_json_lines.cpp::empty_and_blank_only_text",
+  "tests/test_json_lines.cpp::error_line_number_counts_blank_lines",
+  "tests/test_json_lines.cpp::error_line_number_first_line",
+  "tests/test_json_lines.cpp::error_line_number_with_crlf",
+  "tests/test_json_lines.cpp::error_on_last_line_without_newline",
+  "tests/test_json_lines.cpp::errs_cleared_on_success",
+  "tests/test_json_lines.cpp::extra_value_on_line_is_error",
+  "tests/test_json_lines.cpp::is_blank_line",
+  "tests/test_json_lines.cpp::last_line_without_newline",
+  "tests/test_json_lines.cpp::null_errs_pointer_is_allowed",
+  "tests/test_json_lines.cpp::out_is_cleared_first",
+  "tests/test_json_lines.cpp::parse_basic_lines",
+  "tests/test_json_lines.cpp::roundtrip",
+  "tests/test_json_lines.cpp::value_split_across_lines_is_error",
+  "tests/test_json_lines.cpp::write_compact_format",
+  "tests/test_json_lines.cpp::write_empty_vector",
+  "tests/test_json_lines.cpp::write_escapes_newlines_and_drops_comments",
+]
+pass_to_pass_count = 3
+manual_edit = false
+
+[verifier]
+timeout_sec = 2700.0
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"

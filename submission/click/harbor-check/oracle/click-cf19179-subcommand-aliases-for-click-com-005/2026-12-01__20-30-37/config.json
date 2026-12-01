@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-01__20-30-37",
+    "jobs_dir": "submission/click/harbor-check/oracle/click-cf19179-subcommand-aliases-for-click-com-005",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/click/harbor/click-cf19179-subcommand-aliases-for-click-com-005"
+        }
+    ]
+}

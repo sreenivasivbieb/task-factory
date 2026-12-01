@@ -1,0 +1,202 @@
+{
+  "command": "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_default_factory.py",
+  "exec": {
+    "schema_version": 1,
+    "argv": [
+      "sh",
+      "-c",
+      "python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml=.factory/report.xml tests/test_default_factory.py"
+    ],
+    "exit_code": 1,
+    "stdout": "...................F.F..F...                                             [100%]\n=================================== FAILURES ===================================\n___________________ test_help_shows_dynamic_without_calling ____________________\n\nrunner = <click.testing.CliRunner object at 0x7ae9d990d1d0>\n\n    def test_help_shows_dynamic_without_calling(runner):\n        f = Counter()\n    \n        @click.command()\n        @click.option(\"--n\", default_factory=f, show_default=True)\n        @click.option(\"--m\", default_factory=f, show_default=\"computed\")\n        @click.option(\"--k\", default_factory=f)\n        def cli(n, m, k):\n            pass\n    \n        result = runner.invoke(cli, [\"--help\"])\n        assert result.exit_code == 0\n        lines = result.output.splitlines()\n        n_line = next(line for line in lines if \"--n\" in line)\n        m_line = next(line for line in lines if \"--m\" in line)\n        k_line = next(line for line in lines if \"--k\" in line)\n>       assert \"[default: (dynamic)]\" in n_line\nE       AssertionError: assert '[default: (dynamic)]' in '  --n TEXT  [default: <test_default_factory.Counter object at 0x7ae9d990d6d0>]'\n\ntests/test_default_factory.py:201: AssertionError\n________________________ test_help_context_show_default ________________________\n\nrunner = <click.testing.CliRunner object at 0x7ae9d9904a10>\n\n    def test_help_context_show_default(runner):\n        @click.command(context_settings={\"show_default\": True})\n        @click.option(\"--n\", default_factory=type)\n        def cli(n):\n            pass\n    \n        result = runner.invoke(cli, [\"--help\"])\n>       assert \"[default: (dynamic)]\" in result.output\nE       assert '[default: (dynamic)]' in \"Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: <class 'type'>]\\n  --help    Show this message and exit.\\n\"\nE        +  where \"Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: <class 'type'>]\\n  --help    Show this message and exit.\\n\" = <Result okay>.output\n\ntests/test_default_factory.py:233: AssertionError\n_____________ test_factory_default_wins_feature_switch[args0-'a'] ______________\n\nrunner = <click.testing.CliRunner object at 0x7ae9d991c410>, args = []\nexpected = \"'a'\"\n\n    @pytest.mark.parametrize(\n        \"args, expected\", [([], \"'a'\"), ([\"--b\"], \"'b'\"), ([\"--a\"], \"'a'\")]\n    )\n    def test_factory_default_wins_feature_switch(runner, args, expected):\n        @click.command()\n        @click.option(\"--a\", \"fmt\", flag_value=\"a\", default_factory=lambda: \"a\")\n        @click.option(\"--b\", \"fmt\", flag_value=\"b\")\n        def cli(fmt):\n            click.echo(repr(fmt))\n    \n        result = runner.invoke(cli, args)\n        assert result.exit_code == 0, result.output\n>       assert result.output == f\"{expected}\\n\"\nE       assert 'None\\n' == \"'a'\\n\"\nE         \nE         - 'a'\nE         + None\n\ntests/test_default_factory.py:268: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_default_factory.py::test_help_shows_dynamic_without_calling - AssertionError: assert '[default: (dynamic)]' in '  --n TEXT  [default: <test_default_factory.Counter object at 0x7ae9d990d6d0>]'\nFAILED tests/test_default_factory.py::test_help_context_show_default - assert '[default: (dynamic)]' in \"Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: <class 'type'>]\\n  --help    Show this message and exit.\\n\"\n +  where \"Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: <class 'type'>]\\n  --help    Show this message and exit.\\n\" = <Result okay>.output\nFAILED tests/test_default_factory.py::test_factory_default_wins_feature_switch[args0-'a'] - assert 'None\\n' == \"'a'\\n\"\n  \n  - 'a'\n  + None\n3 failed, 25 passed in 0.13s\n",
+    "stderr": "",
+    "duration_s": 0.777,
+    "timed_out": false,
+    "oom_killed": false
+  },
+  "reports": [
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"3\" skipped=\"0\" tests=\"28\" time=\"0.140\" timestamp=\"2026-12-01T19:41:00.694769+00:00\" hostname=\"c568431cb9e6\"><testcase classname=\"tests.test_default_factory\" name=\"test_attribute\" file=\"tests/test_default_factory.py\" line=\"16\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_not_callable[1]\" file=\"tests/test_default_factory.py\" line=\"24\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_not_callable[abc]\" file=\"tests/test_default_factory.py\" line=\"24\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_not_callable[bad2]\" file=\"tests/test_default_factory.py\" line=\"24\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_default_and_factory_exclusive[1]\" file=\"tests/test_default_factory.py\" line=\"31\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_default_and_factory_exclusive[None]\" file=\"tests/test_default_factory.py\" line=\"31\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_default_and_factory_exclusive[]\" file=\"tests/test_default_factory.py\" line=\"31\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_default_with_none_factory_ok\" file=\"tests/test_default_factory.py\" line=\"40\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_called_per_invocation\" file=\"tests/test_default_factory.py\" line=\"47\" time=\"0.002\" /><testcase classname=\"tests.test_default_factory\" name=\"test_not_called_when_value_given\" file=\"tests/test_default_factory.py\" line=\"61\" time=\"0.002\" /><testcase classname=\"tests.test_default_factory\" name=\"test_callable_result_not_called\" file=\"tests/test_default_factory.py\" line=\"75\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_get_default_call_flag\" file=\"tests/test_default_factory.py\" line=\"89\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_get_default_calls_factory_once\" file=\"tests/test_default_factory.py\" line=\"104\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_get_default_respects_default_map\" file=\"tests/test_default_factory.py\" line=\"112\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_type_conversion_and_callback\" file=\"tests/test_default_factory.py\" line=\"120\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_multiple_option\" file=\"tests/test_default_factory.py\" line=\"136\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_factory_sees_current_context\" file=\"tests/test_default_factory.py\" line=\"146\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_argument_not_required\" file=\"tests/test_default_factory.py\" line=\"158\" time=\"0.003\" /><testcase classname=\"tests.test_default_factory\" name=\"test_argument_explicit_required\" file=\"tests/test_default_factory.py\" line=\"175\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_help_shows_dynamic_without_calling\" file=\"tests/test_default_factory.py\" line=\"184\" time=\"0.001\"><failure message=\"AssertionError: assert '[default: (dynamic)]' in '  --n TEXT  [default: &lt;test_default_factory.Counter object at 0x7ae9d990d6d0&gt;]'\">runner = &lt;click.testing.CliRunner object at 0x7ae9d990d1d0&gt;\n\n    def test_help_shows_dynamic_without_calling(runner):\n        f = Counter()\n    \n        @click.command()\n        @click.option(\"--n\", default_factory=f, show_default=True)\n        @click.option(\"--m\", default_factory=f, show_default=\"computed\")\n        @click.option(\"--k\", default_factory=f)\n        def cli(n, m, k):\n            pass\n    \n        result = runner.invoke(cli, [\"--help\"])\n        assert result.exit_code == 0\n        lines = result.output.splitlines()\n        n_line = next(line for line in lines if \"--n\" in line)\n        m_line = next(line for line in lines if \"--m\" in line)\n        k_line = next(line for line in lines if \"--k\" in line)\n&gt;       assert \"[default: (dynamic)]\" in n_line\nE       AssertionError: assert '[default: (dynamic)]' in '  --n TEXT  [default: &lt;test_default_factory.Counter object at 0x7ae9d990d6d0&gt;]'\n\ntests/test_default_factory.py:201: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_help_default_map_overrides_factory\" file=\"tests/test_default_factory.py\" line=\"206\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_help_context_show_default\" file=\"tests/test_default_factory.py\" line=\"225\" time=\"0.001\"><failure message=\"assert '[default: (dynamic)]' in &quot;Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: &lt;class 'type'&gt;]\\n  --help    Show this message and exit.\\n&quot;&#10; +  where &quot;Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: &lt;class 'type'&gt;]\\n  --help    Show this message and exit.\\n&quot; = &lt;Result okay&gt;.output\">runner = &lt;click.testing.CliRunner object at 0x7ae9d9904a10&gt;\n\n    def test_help_context_show_default(runner):\n        @click.command(context_settings={\"show_default\": True})\n        @click.option(\"--n\", default_factory=type)\n        def cli(n):\n            pass\n    \n        result = runner.invoke(cli, [\"--help\"])\n&gt;       assert \"[default: (dynamic)]\" in result.output\nE       assert '[default: (dynamic)]' in \"Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: &lt;class 'type'&gt;]\\n  --help    Show this message and exit.\\n\"\nE        +  where \"Usage: cli [OPTIONS]\\n\\nOptions:\\n  --n TEXT  [default: &lt;class 'type'&gt;]\\n  --help    Show this message and exit.\\n\" = &lt;Result okay&gt;.output\n\ntests/test_default_factory.py:233: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_prompt_uses_factory_default\" file=\"tests/test_default_factory.py\" line=\"235\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_info_dict_default_none\" file=\"tests/test_default_factory.py\" line=\"247\" time=\"0.000\" /><testcase classname=\"tests.test_default_factory\" name=\"test_factory_default_wins_feature_switch[args0-'a']\" file=\"tests/test_default_factory.py\" line=\"255\" time=\"0.001\"><failure message=\"assert 'None\\n' == &quot;'a'\\n&quot;&#10;  &#10;  - 'a'&#10;  + None\">runner = &lt;click.testing.CliRunner object at 0x7ae9d991c410&gt;, args = []\nexpected = \"'a'\"\n\n    @pytest.mark.parametrize(\n        \"args, expected\", [([], \"'a'\"), ([\"--b\"], \"'b'\"), ([\"--a\"], \"'a'\")]\n    )\n    def test_factory_default_wins_feature_switch(runner, args, expected):\n        @click.command()\n        @click.option(\"--a\", \"fmt\", flag_value=\"a\", default_factory=lambda: \"a\")\n        @click.option(\"--b\", \"fmt\", flag_value=\"b\")\n        def cli(fmt):\n            click.echo(repr(fmt))\n    \n        result = runner.invoke(cli, args)\n        assert result.exit_code == 0, result.output\n&gt;       assert result.output == f\"{expected}\\n\"\nE       assert 'None\\n' == \"'a'\\n\"\nE         \nE         - 'a'\nE         + None\n\ntests/test_default_factory.py:268: AssertionError</failure></testcase><testcase classname=\"tests.test_default_factory\" name=\"test_factory_default_wins_feature_switch[args1-'b']\" file=\"tests/test_default_factory.py\" line=\"255\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_factory_default_wins_feature_switch[args2-'a']\" file=\"tests/test_default_factory.py\" line=\"255\" time=\"0.001\" /><testcase classname=\"tests.test_default_factory\" name=\"test_factory_default_wins_feature_switch_reversed\" file=\"tests/test_default_factory.py\" line=\"270\" time=\"0.001\" /></testsuite></testsuites>"
+  ],
+  "summary": {
+    "schema_version": 1,
+    "results": [
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_attribute",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_not_callable[1]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_not_callable[abc]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_not_callable[bad2]",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_default_and_factory_exclusive[1]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_default_and_factory_exclusive[None]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_default_and_factory_exclusive[]",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_default_with_none_factory_ok",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_called_per_invocation",
+        "status": "passed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_not_called_when_value_given",
+        "status": "passed",
+        "duration_s": 0.002
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_callable_result_not_called",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_get_default_call_flag",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_get_default_calls_factory_once",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_get_default_respects_default_map",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_type_conversion_and_callback",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_multiple_option",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_sees_current_context",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_argument_not_required",
+        "status": "passed",
+        "duration_s": 0.003
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_argument_explicit_required",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_help_shows_dynamic_without_calling",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_help_default_map_overrides_factory",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_help_context_show_default",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_prompt_uses_factory_default",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_info_dict_default_none",
+        "status": "passed",
+        "duration_s": 0.0
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_default_wins_feature_switch[args0-'a']",
+        "status": "failed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_default_wins_feature_switch[args1-'b']",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_default_wins_feature_switch[args2-'a']",
+        "status": "passed",
+        "duration_s": 0.001
+      },
+      {
+        "schema_version": 1,
+        "test_id": "tests/test_default_factory.py::test_factory_default_wins_feature_switch_reversed",
+        "status": "passed",
+        "duration_s": 0.001
+      }
+    ],
+    "counts": {
+      "passed": 25,
+      "failed": 3,
+      "skipped": 0,
+      "error": 0
+    },
+    "raw_exit_code": 1,
+    "timed_out": false,
+    "error": null
+  }
+}
