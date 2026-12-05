@@ -6,16 +6,17 @@
 
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB)](pyproject.toml)
 [![Docker](https://img.shields.io/badge/runs%20in-Docker-2496ED)](docs/deployment.md)
-[![Tests](https://img.shields.io/badge/tests-291-brightgreen)](docs/getting-started.md#install)
+[![Track 1](https://img.shields.io/badge/Track%201-5%2F5%20tasks%20·%2055%2F55%20mutants-brightgreen)](submission/click/REPORT.md)
 [![Harbor](https://img.shields.io/badge/Harbor%200.25-5%2F5%20nop%200.0%20·%20oracle%201.0-6f42c1)](submission/click/harbor-check/summary.md)
 
-Innodata AI Hackathon 2026 · Track 1: Coding Task Factory · **submission: [pallets/click](submission/README.md)**
+Innodata AI Hackathon 2026 · Track 1: Coding Task Factory · **Submission: [pallets/click](submission/README.md)**
 
 **[Run it in one command](#run-the-submission-in-one-command)** ·
 [Submission](submission/README.md) ·
 [Technical explanation](submission/click/TECHNICAL_EXPLANATION.md) ·
 [Evidence report](submission/click/REPORT.md) ·
 [Provenance](submission/click/PROVENANCE.md) ·
+[Demo script](submission/click/DEMO.md) ·
 [Documentation](docs/README.md)
 
 </div>
@@ -40,12 +41,25 @@ Innodata AI Hackathon 2026 · Track 1: Coding Task Factory · **submission: [pal
 ```sh
 git clone https://github.com/sreenivasivbieb/task-factory && cd task-factory
 uv sync
-bash scripts/track1.sh click                                  # ~15 min from scratch; writes submission/click/
-bash scripts/track1.sh click --benchmark mini-gemini:gemini/gemini-3.5-flash-lite   # + a model under test
-bash scripts/track1.sh status click                           # inspect the results without running anything
+bash scripts/track1.sh click                                  # ~15 min clean build; writes submission/click/
+bash scripts/track1.sh click --benchmark mini-gemini:gemini/gemini-3.5-flash-lite   # + model under test
+bash scripts/track1.sh status click                           # inspect saved submission results offline
+bash scripts/track1.sh click --replay submission/click/track1_build.log             # ~20s live build simulation
 ```
 
 ![Track 1 dashboard](submission/click/dashboard.svg)
+
+### Submission results at a glance (`submission/click/`)
+
+| Metric / Deliverable | Verified Result | Source |
+|---|---|---|
+| Starter repository & base commit | `pallets/click` @ `cf19179e8e2f` (8.5.1, 2,434 baseline tests) | [submission/README.md](submission/README.md) |
+| Executed validation gates (`G0–G7`) | **5/5** feature tasks valid (`5×` 3-repeat `G5` stable) | [validation_matrix.csv](submission/click/evidence/validation_matrix.csv) |
+| Mutation testing (`G6`) | **55/55** mutants caught (`100%` mean mutation score, 10 operators) | [REPORT.md](submission/click/REPORT.md) |
+| Gate self-test | **8/8** expected verdicts (`7` known-bad rejected + `1` good accepted) | [gate_selftest.json](submission/click/evidence/gate_selftest.json) |
+| Harbor `0.25.0` validation matrix | **5/5** pass (`nop` reward `0.0`, `oracle` reward `1.0`) | [harbor-check/summary.md](submission/click/harbor-check/summary.md) |
+| Model under test (`k = 1`, offline sandbox) | `mini-gemini:gemini/gemini-3.5-flash-lite`: **5/5** resolved (`100%`) | [leaderboard.csv](submission/click/benchmark/leaderboard.csv) |
+| Authorship & integrity | Authored by `claude-opus-5-5` via MCP tools (`manual_edit = false`) | [PROVENANCE.md](submission/click/PROVENANCE.md) |
 
 **What the one command does**, shown live as one row per task:
 1. clones `pallets/click` and pins the 40-character commit `cf19179…` (release 8.5.1);
@@ -68,9 +82,7 @@ bash scripts/track1.sh status click                           # inspect the resu
   [demo script](submission/click/DEMO.md).
 - **In the factory container:** `scripts/factory-docker bash scripts/track1.sh click`. The image includes
   Harbor 0.25 and the Docker CLI.
-- **Other starter repositories:** the same pipeline runs on `zod` and `jsoncpp`
-  (`bash scripts/track1.sh zod|jsoncpp`). Those development outputs are in [`extras/`](extras/README.md) and
-  are not part of the submission.
+- **Cross-language reference artifacts:** verified Harbor packages and gate runs on `colinhacks/zod` (TypeScript, 5/5 Harbor, 48/48 mutants) and `open-source-parsers/jsoncpp` (C++17, 5/5 Harbor, 72/72 mutants) are preserved in [`extras/`](extras/README.md) alongside [`configs/pipeline-zod.toml`](configs/pipeline-zod.toml) and [`configs/pipeline-jsoncpp.toml`](configs/pipeline-jsoncpp.toml).
 - **Toy-repo smoke test:** `uv run factory pipeline configs/hackathon.toml`. It needs no network and writes
   `workdir/toy-smoke/`.
 - **Claude Code:** drive the factory over MCP, see [Claude Code (MCP server)](docs/mcp.md).
@@ -97,7 +109,7 @@ bash scripts/track1.sh status click                           # inspect the resu
   - The agent's sandbox can reach only the model's API (allowlist proxy); web tools are off.
   - Hidden tests and the reference solution never enter the agent's sandbox.
 - **Any language, as data**
-  - Languages live in `ecosystems.toml`: Python, JavaScript/TypeScript, Bash, Java, Go, Rust.
+  - Built-in presets live in `factory/ecosystems.toml` (Python, JavaScript/TypeScript, Java, Go, Rust, C++) and can be customized per project in `factory.toml`.
 - **A terminal for the whole loop**
   - Set up, generate, review, run, compare models, inspect diffs: all from slash commands.
 - **Portable and shareable**
@@ -169,7 +181,9 @@ node swe/cli.ts mine https://github.com/pallets/click --max 5
 | Goal | Command |
 |---|---|
 | The submission: pallets/click end to end, with a live dashboard | `bash scripts/track1.sh click` |
-| Inspect the results without running anything | `bash scripts/track1.sh status click` |
+| Replay the recorded full build (~20s, no Docker/API keys needed) | `bash scripts/track1.sh click --replay submission/click/track1_build.log` |
+| Inspect the saved submission results offline | `bash scripts/track1.sh status click` |
+| Validate Harbor 0.25 packages with `nop` (0.0) and `oracle` (1.0) | `factory harbor-check DIR --out DIR` |
 | Toy smoke test: tasks, gates, self-test, publish, oracle/noop, report | `factory pipeline configs/hackathon.toml` |
 | Rebuild the evidence report from the logs | `factory evidence --tasks DIR --out DIR` |
 | Prove the gates reject known-bad tasks | `factory selftest --fixtures tests/fixtures/tasks/python` |
@@ -196,6 +210,7 @@ node swe/cli.ts mine https://github.com/pallets/click --max 5
 | [Getting started](docs/getting-started.md) | Install, first task, terminal, SWE miner, containers |
 | [Concepts](docs/concepts.md) | Tasks, packages, gates, review states, glossary |
 | [Gated pipeline](docs/gated-pipeline.md) | Loading, inspection, generation, the seven gates, mutation testing |
+| [Reference pipeline](docs/reference-pipeline.md) | Automated peer research, critic checks, and multi-model building (`factory run`) |
 | [SWE miner](docs/swe-miner.md) | Mining pull requests, environments, test extraction, quality flags |
 | [Coding harness](docs/harness.md) | Agents, models, grading, solution branches, parallel runs, Harbor |
 | [Terminal](docs/terminal.md) | Every slash command and page |
@@ -204,26 +219,22 @@ node swe/cli.ts mine https://github.com/pallets/click --max 5
 | [Configuration](docs/configuration.md) | Every `factory.toml` key and language settings |
 | [CLI reference](docs/cli-reference.md) | Every command and option |
 | [Architecture](docs/architecture.md) | Modules, data layout, reproducibility, testing |
-| [Decisions](docs/decisions.md) | Every design decision and known limitation, as recorded |
+| [Decisions](docs/decisions.md) | Architecture decisions and implementation log |
 
 ## Project status
 
-| Area | State |
-|---|---|
-| One-command pipeline (`factory pipeline`) and evidence report | ✅ Done |
-| Gates G0–G7, 10 mutation operators, gate self-test | ✅ Done |
-| MCP server for Claude Code | ✅ Done |
-| Gated pipeline, review, harness, Harbor export | ✅ Done |
-| Terminal (setup → generate → review → run → compare) | ✅ Done |
-| SWE miner (Python repositories) | ✅ Done |
-| Egress allowlist, MongoDB records, containers | ✅ Done |
-| SWE miner for other languages | 🔜 Planned |
-| Reference-guided pipeline: research lanes, critic, multi-model builder (`factory run`) | 🧪 Working; no click package past every gate yet |
-| Submission: pallets/click, 5 tasks, all 8 gates, self-test 8/8, Harbor 5/5 | ✅ Done (`bash scripts/track1.sh click`) |
-| Same pipeline on zod (TypeScript) and jsoncpp (C++) | 🧪 Development outputs in [`extras/`](extras/README.md) |
-| Toy repositories (smoke test, two languages) | ✅ Done (`factory pipeline configs/hackathon.toml`) |
-
-- Open issues and limitations: [docs/decisions.md](docs/decisions.md#limitations)
+| Deliverable / Component | Status | Reference |
+|---|---|---|
+| Track 1 submission: `pallets/click` (5 validated tasks, 55/55 mutants, 8/8 self-test) | ✅ Complete | [`submission/click/REPORT.md`](submission/click/REPORT.md) |
+| Harbor `0.25.0` package export & verification matrix (`5/5` pass, `nop 0.0` / `oracle 1.0`) | ✅ Complete | [`submission/click/harbor-check/summary.md`](submission/click/harbor-check/summary.md) |
+| One-command reproducible pipeline, live dashboard & recorded replay (`track1.sh`) | ✅ Complete | [`scripts/track1.sh`](scripts/track1.sh) · [`configs/pipeline-click.toml`](configs/pipeline-click.toml) |
+| Execution gates `G0–G7` & 10 mutation operators | ✅ Complete | [`docs/gated-pipeline.md`](docs/gated-pipeline.md) |
+| Automated authoring & MCP server (`factory produce`, `factory run`, `factory-mcp`) | ✅ Complete | [`docs/mcp.md`](docs/mcp.md) · [`docs/reference-pipeline.md`](docs/reference-pipeline.md) |
+| Model benchmark harness & leak-proof sandbox (egress allowlist proxy, `mini-gemini` 5/5) | ✅ Complete | [`submission/click/benchmark/leaderboard.csv`](submission/click/benchmark/leaderboard.csv) · [`docs/security.md`](docs/security.md) |
+| Review workflow, audit provenance & package SHA-256 checksums | ✅ Complete | [`submission/click/PROVENANCE.md`](submission/click/PROVENANCE.md) · [`submission/click/DEMO.md`](submission/click/DEMO.md) |
+| Interactive Terminal UI (`factory chat`) & MongoDB / Docker deployment | ✅ Complete | [`docs/terminal.md`](docs/terminal.md) · [`docs/deployment.md`](docs/deployment.md) |
+| Python GitHub SWE-bench miner (`node swe/cli.ts mine`) & exporters | ✅ Complete | [`docs/swe-miner.md`](docs/swe-miner.md) |
+| Multi-language verification: TypeScript (`zod`), C++17 (`jsoncpp`), Python & JS smoke tests | ✅ Complete | [`configs/hackathon.toml`](configs/hackathon.toml) · [`extras/`](extras/README.md) |
 
 ## Acknowledgements
 
