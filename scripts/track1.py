@@ -197,8 +197,12 @@ class Board:
     def row_for_task(self, task_id: str) -> TaskRow:
         row = next((r for r in self.rows if r.task_id == task_id), None)
         if row is None:
-            meta = self.store / task_id / "task.toml"
-            idea = tomllib.loads(meta.read_text(encoding="utf-8")).get("idea_id") if meta.exists() else None
+            idea = None
+            for store in (self.store, ROOT / self.out / "tasks"):
+                meta = store / task_id / "task.toml"
+                if meta.exists():
+                    idea = tomllib.loads(meta.read_text(encoding="utf-8")).get("idea_id")
+                    break
             row = self.row_for_draft(idea or task_id)
             row.task_id = task_id
         return row
@@ -217,8 +221,11 @@ class Board:
 
     def load_disk(self) -> None:
         """Fill in what earlier runs already proved (never overwrites what this run found)."""
-        if self.store.exists():
-            for toml_path in sorted(self.store.glob("*/task.toml")):
+        stores = [self.store] if self.live_mode else [self.store, ROOT / self.out / "tasks"]
+        for store in stores:
+            if not store.exists():
+                continue
+            for toml_path in sorted(store.glob("*/task.toml")):
                 meta = tomllib.loads(toml_path.read_text(encoding="utf-8"))
                 tid = meta.get("task_id", toml_path.parent.name)
                 row = next((r for r in self.rows if r.task_id == tid), None) or \
@@ -234,7 +241,10 @@ class Board:
             row = self.row_for_draft(Path(key).name, create=False)
             if row and row.state == "queued":
                 row.state, row.cached, row.code = "rejected", True, "rejected earlier"
-        for r in read_json(ROOT / self.root / self.repo / "selftest.json") or []:
+        selftest_rows = read_json(ROOT / self.root / self.repo / "selftest.json")
+        if selftest_rows is None and not self.live_mode:
+            selftest_rows = read_json(ROOT / self.out / "evidence" / "gate_selftest.json")
+        for r in selftest_rows or []:
             fx = next((f for f in self.fixtures if f.name == r.get("fixture")), None)
             if fx is None:
                 fx = Fixture(r.get("fixture", "?"), r.get("expected", "?"))
@@ -321,6 +331,8 @@ class Board:
             row = next((r for r in self.rows if r.task_id == m[1]), None)
             if row:
                 self._apply_report(row, ROOT / m[3] / "validation" / "report.json")
+                if not row.from_report:
+                    self._apply_report(row, ROOT / self.out / "tasks" / m[1] / "validation" / "report.json")
             return
         if m := RE_GATE.match(line):
             row = self._gate_row()
@@ -432,6 +444,8 @@ class Board:
             if row:
                 row.task_id, row.state, row.code, row.seconds = tid, verdict, code, secs
                 self._apply_report(row, self.runs / tid / "report.json")
+                if not row.from_report:
+                    self._apply_report(row, ROOT / self.out / "tasks" / tid / "validation" / "report.json")
         elif self.phase == "gate self-test":
             fx = next((f for f in self.fixtures if f.ok is None and not f.got), None)
             if fx:

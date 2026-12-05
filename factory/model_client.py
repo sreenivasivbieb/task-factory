@@ -160,19 +160,52 @@ class BedrockConverse:
         return text
 
 
-class ModelClient:
-    _GEMINI_OPENAI_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+def _tool_calls_text(tool_calls: object, function_call: object = None) -> str:
+    """Convert native OpenAI-compatible tool_calls into ``{"tool": ..., "args": ...}`` JSON lines."""
+    items = list(tool_calls) if isinstance(tool_calls, list) else []
+    if not items and isinstance(function_call, dict):
+        items = [{"function": function_call}]
+    lines: list[str] = []
+    for tc in items:
+        if not isinstance(tc, dict):
+            continue
+        fn = tc.get("function") if isinstance(tc.get("function"), dict) else tc
+        name = str(fn.get("name") or "").strip()
+        if not name:
+            continue
+        raw_args = fn.get("arguments")
+        if isinstance(raw_args, dict):
+            args = raw_args
+        elif isinstance(raw_args, str) and raw_args.strip():
+            try:
+                parsed = json.loads(raw_args)
+                args = parsed if isinstance(parsed, dict) else {}
+            except ValueError:
+                args = {}
+        else:
+            args = {}
+        lines.append(json.dumps({"tool": name, "args": args}, ensure_ascii=False))
+    return "\n".join(lines)
 
+
+_PREFIX_ENDPOINTS = {
+    "gemini/": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "openrouter/": "https://openrouter.ai/api/v1",
+}
+_HOST_ENV_KEYS = {
+    "api.openai.com": "OPENAI_API_KEY",
+    "generativelanguage.googleapis.com": "GEMINI_API_KEY",
+    "openrouter.ai": "OPENROUTER_API_KEY",
+}
+
+
+class ModelClient:
     def __init__(self, model: str | None):
         self.model = model or os.environ.get("FACTORY_MODEL")
         self._bedrock = BedrockConverse(self.model.split("/", 1)[1]) if (self.model or "").startswith("bedrock/") else None
         self._cli = OpencodeCLI(self.model) if self._bedrock is None and uses_opencode_cli(self.model) else None
-        default_url = (
-            self._GEMINI_OPENAI_URL
-            if (self.model or "").startswith("gemini/") and not os.environ.get("FACTORY_MODEL_URL")
-            else "https://api.openai.com/v1"
-        )
-        base = os.environ.get("FACTORY_MODEL_URL", default_url).strip()
+        prefix_url = next((u for p, u in _PREFIX_ENDPOINTS.items() if (self.model or "").startswith(p)), None)
+        base = (os.environ.get("FACTORY_MODEL_URL") or prefix_url or "https://api.openai.com/v1").strip()
         url = urlsplit(base)
         if (not url.hostname or url.username or url.password or url.query or url.fragment
                 or (url.scheme != "https" and not (
@@ -181,16 +214,14 @@ class ModelClient:
             raise ConfigError("FACTORY_MODEL_URL must use HTTPS or loopback HTTP")
         self.base_url = base.rstrip("/")
         self.key = os.environ.get("FACTORY_MODEL_KEY")
-        if self.key is None and url.hostname == "api.openai.com":
-            self.key = os.environ.get("OPENAI_API_KEY")
-        elif self.key is None and url.hostname == "generativelanguage.googleapis.com":
-            self.key = os.environ.get("GEMINI_API_KEY")
+        if self.key is None and url.hostname in _HOST_ENV_KEYS:
+            self.key = os.environ.get(_HOST_ENV_KEYS[url.hostname])
         self.key = self.key.strip() if self.key else None
-        self._wire_model = (
-            self.model.split("/", 1)[1]
-            if (self.model or "").startswith("gemini/") and url.hostname == "generativelanguage.googleapis.com"
-            else self.model
+        strip_prefix = any(
+            (self.model or "").startswith(p) and url.hostname == urlsplit(u).hostname
+            for p, u in _PREFIX_ENDPOINTS.items()
         )
+        self._wire_model = self.model.split("/", 1)[1] if strip_prefix else self.model
 
     def _request(self, route: str, data: dict | None = None) -> dict:
         import time
@@ -244,7 +275,12 @@ class ModelClient:
             return self._bedrock.reply(messages)
         if self._cli is not None:
             return self._cli.reply(messages)
-        content = self.complete(messages).get("content")
-        if not isinstance(content, str) or not content.strip():
-            raise PackageError("The model returned no text")
-        return content
+        message = self.complete(messages)
+        content = message.get("content")
+        text = content if isinstance(content, str) and content.strip() else ""
+        calls_text = _tool_calls_text(message.get("tool_calls"), message.get("function_call"))
+        if calls_text:
+            return f"{text}\n{calls_text}".strip() if text else calls_text
+        if text:
+            return text
+        raise ModelProviderError("The model returned no text")

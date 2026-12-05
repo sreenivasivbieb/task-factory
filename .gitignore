@@ -28,6 +28,7 @@ node_modules/
 # they hold the verifier output behind every reward in the Harbor matrix (validation evidence).
 *.log
 !submission/click/harbor-check/**/*.log
+!submission/click/track1_build.log
 
 # OS
 .DS_Store

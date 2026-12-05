@@ -22,9 +22,16 @@ def status_text(status: str) -> Text:
 
 def tasks_table(entries: list[TaskEntry], assigned: dict[str, list[str]] | None = None) -> Table:
     assigned = assigned or {}
-    t = Table(box=box.SIMPLE_HEAVY, header_style="bold", expand=False)
-    for col in ("#", "task", "status", "kind", "tags", "tests", "mutants", "author", "assigned"):
-        t.add_column(col, overflow="fold", no_wrap=(col == "task"))
+    t = Table(box=box.SIMPLE_HEAVY, header_style="bold", expand=True)
+    t.add_column("#", justify="right", no_wrap=True)
+    t.add_column("task", ratio=3, min_width=24, no_wrap=True, overflow="ellipsis")
+    t.add_column("status", no_wrap=True)
+    t.add_column("kind", no_wrap=True)
+    t.add_column("tags", ratio=2, no_wrap=True, overflow="ellipsis")
+    t.add_column("tests", justify="right", no_wrap=True)
+    t.add_column("mutants", justify="right", no_wrap=True)
+    t.add_column("author", no_wrap=True)
+    t.add_column("assigned", no_wrap=True, overflow="ellipsis")
     for i, e in enumerate(entries, 1):
         v = e.meta.validation
         score = f"{v.mutants_caught}/{v.mutants_run}" if v.mutants_run else "-"

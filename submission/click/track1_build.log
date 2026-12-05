@@ -1,0 +1,208 @@
+$ factory pipeline configs/pipeline-click.toml --skip benchmark --skip evidence
+
+$ factory load --repo https://github.com/pallets/click --commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+INFO    loaded click at cf19179e8e2f
+loaded click at cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (language: python)
+next: factory inspect   (build the environment and run the existing tests)
+
+$ factory inspect --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+INFO    pinned base image python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+INFO    built image factory-click:2b177d8572a94575
+INFO    baseline: {'passed': 2434, 'failed': 0, 'skipped': 25, 'error': 0}
+╭─ environment ok ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ repository  click @ cf19179e8e2fd54c601378cec9e0d21bb12b6fb1                                                         │
+│ image       python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c                 │
+│ setup       apt-get update -qq && apt-get install -y -qq --no-install-recommends less && rm -rf /var/lib/apt/lists/* │
+│             pip install -q -e .                                                                                      │
+│             pip install -q pytest==9.2.0                                                                             │
+│ tests       pytest: python -m pytest -p no:cacheprovider -q -o junit_family=xunit1 --junitxml={report} {select}      │
+│ baseline    2434 passed · 0 failed · 25 skipped                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+next: factory produce --count 5 --model opencode/beam-free
+
+$ factory tasks add examples/click/drafts/click-callback-pipeline --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    click-cf19179-parameter-callback-pipelines-001: valid (69.5s)
+INFO    wrote package workdir/pipeline-click/click/tasks/click-cf19179-parameter-callback-pipelines-001
+  G0  pass  2434 passed
+  G1  pass  patch applies cleanly
+  G7  pass  every repository name the tests import exists or is named in the requirements
+  G2  pass  21 feature tests pass
+  G3  pass  all 21 feature tests fail without the patch
+  G4  pass  2434 existing tests still pass
+  G6  pass  empty: caught (G3); revert_half#1: caught; flip_comparison#1: caught; drop_error_branch#1: caught; drop_error_branch#2: caught; hardcode_expected#1: caught; off_by_one#1: caught; off_by_one#2: caught; negate_condition#1: caught; 
+negate_condition#2: caught
+  G5  pass  same result in 3 repeat(s)
+added click-cf19179-parameter-callback-pipelines-001 (approved) -> workdir/pipeline-click/click/tasks/click-cf19179-parameter-callback-pipelines-001
+
+$ factory tasks add examples/click/drafts/click-default-factory --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    click-cf19179-default-factory-for-options-and-002: valid (54.6s)
+INFO    wrote package workdir/pipeline-click/click/tasks/click-cf19179-default-factory-for-options-and-002
+  G0  pass  2434 passed
+  G1  pass  patch applies cleanly
+  G7  pass  every repository name the tests import exists or is named in the requirements
+  G2  pass  28 feature tests pass
+  G3  pass  all 28 feature tests fail without the patch
+  G4  pass  2434 existing tests still pass
+  G6  pass  empty: caught (G3); revert_half#1: caught; swap_arguments#1: caught; drop_error_branch#1: caught; drop_error_branch#2: caught; hardcode_expected#1: caught; negate_condition#1: caught; negate_condition#2: caught; swap_boolean#1: caught; 
+swap_boolean#2: caught
+  G5  pass  same result in 3 repeat(s)
+added click-cf19179-default-factory-for-options-and-002 (approved) -> workdir/pipeline-click/click/tasks/click-cf19179-default-factory-for-options-and-002
+
+$ factory tasks add examples/click/drafts/click-mutually-exclusive-options --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    click-cf19179-mutually-exclusive-option-groups-003: valid (42.0s)
+INFO    wrote package workdir/pipeline-click/click/tasks/click-cf19179-mutually-exclusive-option-groups-003
+  G0  pass  2434 passed
+  G1  pass  patch applies cleanly
+  G7  pass  every repository name the tests import exists or is named in the requirements
+  G2  pass  29 feature tests pass
+  G3  pass  all 29 feature tests fail without the patch
+  G4  pass  2434 existing tests still pass
+  G6  pass  empty: caught (G3); revert_half#1: caught; flip_comparison#1: caught; swap_arguments#1: caught; drop_error_branch#1: caught; drop_error_branch#2: caught; hardcode_expected#1: caught; off_by_one#1: caught; off_by_one#2: caught; 
+negate_condition#1: caught; negate_condition#2: caught; swap_boolean#1: caught; swap_boolean#2: caught
+  G5  pass  same result in 3 repeat(s)
+added click-cf19179-mutually-exclusive-option-groups-003 (approved) -> workdir/pipeline-click/click/tasks/click-cf19179-mutually-exclusive-option-groups-003
+
+$ factory tasks add examples/click/drafts/click-option-help-groups --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    click-cf19179-group-options-into-named-section-004: valid (38.3s)
+INFO    wrote package workdir/pipeline-click/click/tasks/click-cf19179-group-options-into-named-section-004
+  G0  pass  2434 passed
+  G1  pass  patch applies cleanly
+  G7  pass  every repository name the tests import exists or is named in the requirements
+  G2  pass  16 feature tests pass
+  G3  pass  all 16 feature tests fail without the patch
+  G4  pass  2434 existing tests still pass
+  G6  pass  empty: caught (G3); revert_half#1: caught; swap_arguments#1: caught; swap_arguments#2: caught; drop_error_branch#1: caught; drop_error_branch#2: caught; negate_condition#1: caught; negate_condition#2: caught; swap_boolean#1: caught
+  G5  pass  same result in 3 repeat(s)
+added click-cf19179-group-options-into-named-section-004 (approved) -> workdir/pipeline-click/click/tasks/click-cf19179-group-options-into-named-section-004
+
+$ factory tasks add examples/click/drafts/click-subcommand-aliases --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    click-cf19179-subcommand-aliases-for-click-com-005: valid (46.9s)
+INFO    wrote package workdir/pipeline-click/click/tasks/click-cf19179-subcommand-aliases-for-click-com-005
+  G0  pass  2434 passed
+  G1  pass  patch applies cleanly
+  G7  pass  every repository name the tests import exists or is named in the requirements
+  G2  pass  23 feature tests pass
+  G3  pass  all 23 feature tests fail without the patch
+  G4  pass  2434 existing tests still pass
+  G6  pass  empty: caught (G3); revert_half#1: caught; flip_comparison#1: caught; flip_comparison#2: caught; swap_arguments#1: caught; swap_arguments#2: caught; drop_error_branch#1: caught; drop_error_branch#2: caught; hardcode_expected#1: caught; 
+negate_condition#1: caught; negate_condition#2: caught; swap_boolean#1: caught; swap_boolean#2: caught
+  G5  pass  same result in 3 repeat(s)
+added click-cf19179-subcommand-aliases-for-click-com-005 (approved) -> workdir/pipeline-click/click/tasks/click-cf19179-subcommand-aliases-for-click-com-005
+
+$ factory selftest --fixtures examples/click/selftest --out workdir/pipeline-click/click/selftest.json --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    click-cf19179-subcommand-aliases-for-click-com-001: rejected [FEATURE_TESTS_FAIL_WITH_PATCH] (3.8s)
+  selftest ok  bad_fails_with_patch         expected FEATURE_TESTS_FAIL_WITH_PATCH      got FEATURE_TESTS_FAIL_WITH_PATCH
+INFO    click-cf19179-subcommand-aliases-for-click-com-002: rejected [FEATURE_TESTS_PASS_WITHOUT_PATCH] (4.4s)
+  selftest ok  bad_passes_without_patch     expected FEATURE_TESTS_PASS_WITHOUT_PATCH   got FEATURE_TESTS_PASS_WITHOUT_PATCH
+INFO    click-cf19179-subcommand-aliases-for-click-com-003: rejected [PATCH_APPLY_FAIL] (0.9s)
+  selftest ok  bad_patch_apply              expected PATCH_APPLY_FAIL                   got PATCH_APPLY_FAIL
+INFO    click-cf19179-subcommand-aliases-for-click-com-004: rejected [REGRESSION] (16.1s)
+  selftest ok  bad_regression               expected REGRESSION                         got REGRESSION
+INFO    click-cf19179-subcommand-aliases-for-click-com-005: rejected [SOLUTION_TOUCHES_PROTECTED] (0.0s)
+  selftest ok  bad_touches_protected        expected SOLUTION_TOUCHES_PROTECTED         got SOLUTION_TOUCHES_PROTECTED
+INFO    click-cf19179-mutually-exclusive-option-groups-006: rejected [UNDERSPECIFIED] (1.7s)
+  selftest ok  bad_underspecified           expected UNDERSPECIFIED                     got UNDERSPECIFIED
+INFO    click-cf19179-subcommand-aliases-for-click-com-007: rejected [NEG_CONTROL_PASSED] (19.9s)
+  selftest ok  bad_weak_tests               expected NEG_CONTROL_PASSED                 got NEG_CONTROL_PASSED
+INFO    click-cf19179-subcommand-aliases-for-click-com-008: valid (46.3s)
+  selftest ok  good_subcommand_aliases      expected valid                              got valid
+8/8 fixtures got the expected verdict -> workdir/pipeline-click/click/selftest.json
+
+$ factory tasks publish --out submission/click/tasks --format native --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+published 5 task(s) to submission/click/tasks (native format); review_summary.json lists deletions and manual edits
+
+$ factory tasks publish --out submission/click/harbor --format harbor --workdir workdir/pipeline-click/click --config configs/click-hackathon.toml
+published 5 task(s) to submission/click/harbor (harbor format); review_summary.json lists deletions and manual edits
+  run them with Harbor:  harbor run -p submission/click/harbor -a oracle
+
+$ factory harness run --agent oracle --tasks submission/click/tasks --no-branch --workers 2 --workdir workdir/pipeline-click/_bench --config configs/click-hackathon.toml
+running oracle on 5 task(s), k=1
+INFO    running 5 attempt(s) with 2 workers
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    reusing image factory-click:2b177d8572a94575
+  resolved         click-cf19179-group-options-into-named-section-004 (attempt 1, agent 1.21s)
+  resolved         click-cf19179-default-factory-for-options-and-002 (attempt 1, agent 1.22s)
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    reusing image factory-click:2b177d8572a94575
+  resolved         click-cf19179-mutually-exclusive-option-groups-003 (attempt 1, agent 0.8s)
+INFO    reusing image factory-click:2b177d8572a94575
+  resolved         click-cf19179-parameter-callback-pipelines-001 (attempt 1, agent 0.95s)
+  resolved         click-cf19179-subcommand-aliases-for-click-com-005 (attempt 1, agent 0.84s)
+                  oracle · resolved@1 100% · pass rate 100%                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ task                                               ┃ resolved ┃ difficulty ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ click-cf19179-group-options-into-named-section-004 │ 1/1      │ all        │
+│ click-cf19179-default-factory-for-options-and-002  │ 1/1      │ all        │
+│ click-cf19179-mutually-exclusive-option-groups-003 │ 1/1      │ all        │
+│ click-cf19179-parameter-callback-pipelines-001     │ 1/1      │ all        │
+│ click-cf19179-subcommand-aliases-for-click-com-005 │ 1/1      │ all        │
+└────────────────────────────────────────────────────┴──────────┴────────────┘
+results: workdir/pipeline-click/_bench/harness/20261201-194517-oracle
+
+$ factory harness run --agent noop --tasks submission/click/tasks --no-branch --workers 2 --workdir workdir/pipeline-click/_bench --config configs/click-hackathon.toml
+running noop on 5 task(s), k=1
+INFO    running 5 attempt(s) with 2 workers
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    reusing image factory-click:2b177d8572a94575
+  no_change        click-cf19179-group-options-into-named-section-004 (attempt 1, agent 0.18s)
+  no_change        click-cf19179-default-factory-for-options-and-002 (attempt 1, agent 0.18s)
+INFO    reusing image factory-click:2b177d8572a94575
+INFO    reusing image factory-click:2b177d8572a94575
+  no_change        click-cf19179-parameter-callback-pipelines-001 (attempt 1, agent 0.39s)
+  no_change        click-cf19179-mutually-exclusive-option-groups-003 (attempt 1, agent 0.35s)
+INFO    reusing image factory-click:2b177d8572a94575
+  no_change        click-cf19179-subcommand-aliases-for-click-com-005 (attempt 1, agent 0.2s)
+                     noop · resolved@1 0% · pass rate 0%                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ task                                               ┃ resolved ┃ difficulty ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ click-cf19179-group-options-into-named-section-004 │ 0/1      │ none       │
+│ click-cf19179-default-factory-for-options-and-002  │ 0/1      │ none       │
+│ click-cf19179-parameter-callback-pipelines-001     │ 0/1      │ none       │
+│ click-cf19179-mutually-exclusive-option-groups-003 │ 0/1      │ none       │
+│ click-cf19179-subcommand-aliases-for-click-com-005 │ 0/1      │ none       │
+└────────────────────────────────────────────────────┴──────────┴────────────┘
+results: workdir/pipeline-click/_bench/harness/20261201-194604-noop
+$ factory harbor-check submission/click/harbor --out submission/click/harbor-check
+pass nop=0.0 oracle=1.0  click-cf19179-default-factory-for-options-and-002
+pass nop=0.0 oracle=1.0  click-cf19179-group-options-into-named-section-004
+pass nop=0.0 oracle=1.0  click-cf19179-mutually-exclusive-option-groups-003
+pass nop=0.0 oracle=1.0  click-cf19179-parameter-callback-pipelines-001
+pass nop=0.0 oracle=1.0  click-cf19179-subcommand-aliases-for-click-com-005
+Harbor validation matrix (harbor 0.25.0)
+                                                                                                                
+  task                                                 nop (expect 0.0)   oracle (expect 1.0)    time   result  
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  click-cf19179-default-factory-for-options-and-002                 0.0                   1.0   1m10s   pass    
+  click-cf19179-group-options-into-named-section-004                0.0                   1.0   1m22s   pass    
+  click-cf19179-mutually-exclusive-option-groups-003                0.0                   1.0   1m30s   pass    
+  click-cf19179-parameter-callback-pipelines-001                    0.0                   1.0   1m14s   pass    
+  click-cf19179-subcommand-aliases-for-click-com-005                0.0                   1.0   1m23s   pass    
+                                                                                                                
+5/5 tasks pass the validation matrix; summary: submission/click/harbor-check/summary.md
+$ factory pipeline configs/pipeline-click.toml --only evidence
+
+report: submission/click/REPORT.md
+{
+  "tasks": 5,
+  "repos": 1,
+  "languages": 1,
+  "all_gates_passed": 5,
+  "mean_mutation_score": 1.0,
+  "mutants_total": 55,
+  "oracle_resolved": 1.0,
+  "noop_resolved": 0.0,
+  "selftest_pass": 8,
+  "selftest_total": 8,
+  "selftest_bad": 7,
+  "rejected_drafts": 0,
+  "models_benchmarked": 0,
+  "isolated_backend": true
+}

@@ -98,3 +98,41 @@ def test_gemini_model_client_defaults_and_hackathon_configs(monkeypatch):
     for name in ("click-hackathon.toml", "zod-hackathon.toml", "jsoncpp-hackathon.toml"):
         cfg = FactoryConfig.load(ROOT / "configs" / name)
         assert cfg.reference.models.profiler == ["gemini/gemini-3.5-flash-lite"]
+
+
+def test_model_client_reply_converts_native_tool_calls_and_errors_on_empty(monkeypatch):
+    import pytest
+
+    from factory.errors import ModelProviderError
+    from factory.model_client import ModelClient
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gem-key")
+    client = ModelClient("gemini/gemini-3.5-flash-lite")
+
+    monkeypatch.setattr(client, "complete", lambda _m: {
+        "role": "assistant",
+        "tool_calls": [{"function": {"name": " peers ", "arguments": "{}"}}],
+    })
+    assert client.reply([{"role": "user", "content": "hi"}]) == '{"tool": "peers", "args": {}}'
+
+    monkeypatch.setattr(client, "complete", lambda _m: {"role": "assistant", "content": ""})
+    with pytest.raises(ModelProviderError, match="no text"):
+        client.reply([{"role": "user", "content": "hi"}])
+
+
+def test_openrouter_model_client_defaults_and_key_fallback(monkeypatch):
+    from factory.model_client import ModelClient
+
+    monkeypatch.delenv("FACTORY_MODEL_URL", raising=False)
+    monkeypatch.delenv("FACTORY_MODEL_KEY", raising=False)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    client = ModelClient("openrouter/qwen/qwen3-coder:free")
+    assert client.base_url == "https://openrouter.ai/api/v1"
+    assert client.key == "sk-or-test"
+    assert client._wire_model == "qwen/qwen3-coder:free"
+
+    monkeypatch.setenv("FACTORY_MODEL_URL", "https://openrouter.ai/api/v1")
+    direct = ModelClient("nvidia/nemotron-3-ultra-550b-a55b:free")
+    assert direct.base_url == "https://openrouter.ai/api/v1"
+    assert direct.key == "sk-or-test"
+    assert direct._wire_model == "nvidia/nemotron-3-ultra-550b-a55b:free"
