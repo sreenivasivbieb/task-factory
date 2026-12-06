@@ -1,6 +1,6 @@
 # Task Factory walkthrough
 
-[Watch the finished video](demo/task-factory-demo.mp4) · [Captions](demo/task-factory-demo.srt) · [Architecture diagram](demo/architecture.png) · [Media verification](demo/verification.json)
+[Watch on YouTube](https://youtu.be/9SsNq0JPmi0) · [Download MP4](demo/task-factory-demo.mp4?raw=1) · [Captions](demo/task-factory-demo.srt) · [Architecture diagram](demo/architecture.png) · [Media verification](demo/verification.json)
 
 The **5:05** walkthrough follows subcommand aliases through the Task Factory CLI and OpenCode-based TUI. It shows the Tavily adapter, critic, the Claude Code author connected over MCP, the pipeline architecture, and the complete 167-line reference diff. The recorded Click build, gate logs and saved Harbor and Gemini results show how the package was evaluated. The audio contains only Sarvam Manan narration.
 

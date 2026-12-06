@@ -3,7 +3,7 @@
 The submission is **pallets/click** at release 8.5.1 (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). It has 5
 new-feature tasks in Harbor 0.25 format. The full write-up is
 [`submission/click/TECHNICAL_EXPLANATION.md`](../submission/click/TECHNICAL_EXPLANATION.md), and every
-manual fix is in [`submission/click/PROVENANCE.md`](../submission/click/PROVENANCE.md). [Judge setup](../agent.md) · [Finished walkthrough](../submission/click/demo/task-factory-demo.mp4)
+manual fix is in [`submission/click/PROVENANCE.md`](../submission/click/PROVENANCE.md). [Judge setup](../agent.md) · [Walkthrough on YouTube](https://youtu.be/9SsNq0JPmi0)
 
 ## Reproduce everything
 

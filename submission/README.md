@@ -5,7 +5,7 @@
 - **Base commit** · `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
 - **Packages** · Five new feature-development tasks compatible with Harbor `0.25.x`
 
-[Watch the walkthrough](click/demo/task-factory-demo.mp4) · [Set up the factory](../agent.md) · [Read the technical explanation](click/TECHNICAL_EXPLANATION.md)
+[Watch the walkthrough on YouTube](https://youtu.be/9SsNq0JPmi0) · [Set up the factory](../agent.md) · [Read the technical explanation](click/TECHNICAL_EXPLANATION.md)
 
 ## Submission checklist
 
@@ -15,7 +15,7 @@
 | Sample outputs pinned to the starter commit | [Five Harbor packages](click/harbor/) and [native packages with checksums and per-gate logs](click/tasks/) |
 | Validation evidence and manual fixes | [Evidence report](click/REPORT.md), [gate matrix](click/evidence/validation_matrix.csv), [self-test](click/evidence/gate_selftest.json), [Harbor validation and trial logs](click/harbor-check/), and [authorship, rejections and interventions](click/PROVENANCE.md) |
 | Technical explanation | [Architecture, assumptions, model choices, variation and limitations](click/TECHNICAL_EXPLANATION.md) |
-| Walkthrough demo | [Finished MP4](click/demo/task-factory-demo.mp4), [captions](click/demo/task-factory-demo.srt) and [chapter guide](click/DEMO.md) |
+| Walkthrough demo | [Watch on YouTube](https://youtu.be/9SsNq0JPmi0), [download MP4](click/demo/task-factory-demo.mp4?raw=1), [captions](click/demo/task-factory-demo.srt) and [chapter guide](click/DEMO.md) |
 
 ## The five tasks
 

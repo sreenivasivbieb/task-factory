@@ -177,7 +177,7 @@ The recorded baseline is **2,434 passing tests** and 25 platform-specific skips.
 | Sample output packages | [Harbor-ready tasks](submission/click/harbor/) and [native tasks with gate logs](submission/click/tasks/) |
 | Validation, failures and metrics | [Evidence report](submission/click/REPORT.md), [gate matrix](submission/click/evidence/validation_matrix.csv), [gate self-test](submission/click/evidence/gate_selftest.json), [Harbor matrix](submission/click/harbor-check/summary.md), [benchmark results](submission/click/benchmark/results.jsonl) |
 | Technical explanation and disclosure | [Design and variation](submission/click/TECHNICAL_EXPLANATION.md) and [authorship and observed fixes](submission/click/PROVENANCE.md) |
-| Walkthrough | [Finished walkthrough](submission/click/demo/task-factory-demo.mp4), [captions](submission/click/demo/task-factory-demo.srt), [chapter guide](submission/click/DEMO.md) and [recorded build log](submission/click/track1_build.log) |
+| Walkthrough | [Watch on YouTube](https://youtu.be/9SsNq0JPmi0), [captions](submission/click/demo/task-factory-demo.srt), [chapter guide](submission/click/DEMO.md) and [recorded build log](submission/click/track1_build.log) |
 
 ## 8. Troubleshooting
 
