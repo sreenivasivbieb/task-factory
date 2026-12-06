@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "duration_s": 305.066667,
+  "video": [
+    1920,
+    1080,
+    30,
+    "h264"
+  ],
+  "audio": "aac",
+  "audio_mean_dbfs": -20.6,
+  "audio_peak_dbfs": -0.8,
+  "captions": 86,
+  "last_caption_at_s": 302.445,
+  "decoded_full_video": true,
+  "black_segments_detected": 0,
+  "interactive_tui_footage": true,
+  "sarvam_voice": "manan",
+  "sarvam_narration_chapters": 12
+}
