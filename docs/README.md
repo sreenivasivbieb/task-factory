@@ -3,7 +3,7 @@
 ## Start here
 
 - **Hackathon judges** · [Click submission](../submission/README.md) · [Setup and execution](../agent.md) ·
-  [Walkthrough video](../submission/click/demo/task-factory-demo.mp4) · [Track 1 guide](hackathon.md)
+  [Walkthrough video on YouTube](https://youtu.be/9SsNq0JPmi0) · [Track 1 guide](hackathon.md)
 - [Getting started](getting-started.md) — install, make your first task, run an agent
 - [Concepts](concepts.md) — the vocabulary used everywhere else
 

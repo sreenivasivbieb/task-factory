@@ -6,9 +6,9 @@ Task Factory turns feature requests into runnable evaluation tasks with a pinned
 
 **Innodata AI Hackathon 2026 · Track 1 · Coding Task Factory**
 
-[Watch the 5:05 terminal demo](submission/click/demo/task-factory-demo.mp4) · [Judge setup guide](agent.md) · [Submission index](submission/README.md) · [Technical explanation](submission/click/TECHNICAL_EXPLANATION.md) · [Validation report](submission/click/REPORT.md)
+[Watch the 5:05 terminal demo on YouTube](https://youtu.be/9SsNq0JPmi0) · [Judge setup guide](agent.md) · [Submission index](submission/README.md) · [Technical explanation](submission/click/TECHNICAL_EXPLANATION.md) · [Validation report](submission/click/REPORT.md)
 
-[![Task Factory walkthrough opening card](submission/click/demo/poster.png)](submission/click/demo/task-factory-demo.mp4)
+[![Watch the Task Factory walkthrough on YouTube](submission/click/demo/poster.png)](https://youtu.be/9SsNq0JPmi0)
 
 ## Track 1 submission
 
