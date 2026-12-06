@@ -1,0 +1,398 @@
+1
+00:00:00,360 --> 00:00:04,305
+Welcome to Task Factory, our Track One
+submission for the Innodata AI
+
+2
+00:00:04,340 --> 00:00:05,205
+Hackathon.
+
+3
+00:00:06,153 --> 00:00:09,998
+Hello everyone. This is Task Factory for
+Innodata's Coding Task Factory
+
+4
+00:00:10,033 --> 00:00:13,958
+track. I'll follow one Click feature from
+research through grading.
+
+5
+00:00:13,993 --> 00:00:17,858
+The build configuration pins Click eight
+point five point one to this exact
+
+6
+00:00:17,893 --> 00:00:22,038
+Git commit. The factory builds a Docker
+environment and checks the untouched
+
+7
+00:00:22,073 --> 00:00:25,238
+source first. Click recorded two thousand
+four hundred and thirty-four
+
+8
+00:00:25,273 --> 00:00:27,678
+passing tests at that starting point.
+
+9
+00:00:28,480 --> 00:00:30,505
+Here's the web search adapter.
+
+10
+00:00:30,540 --> 00:00:33,705
+With Tavily configured, the researcher turns
+repository capabilities into
+
+11
+00:00:33,740 --> 00:00:37,765
+search queries. It looks for feature requests
+and alternative designs using
+
+12
+00:00:37,800 --> 00:00:42,245
+public descriptions. Those results are saved
+with the research evidence.
+
+13
+00:00:42,280 --> 00:00:45,745
+The factory can also inspect the starter's
+own code, issues and pull
+
+14
+00:00:45,780 --> 00:00:48,585
+requests, and compare features from peer
+repositories.
+
+15
+00:00:48,620 --> 00:00:51,205
+Tavily gives us leads for proposed features.
+
+16
+00:00:51,993 --> 00:00:54,798
+The critic checks ideas against the starter.
+
+17
+00:00:54,833 --> 00:00:56,458
+Does this behavior already exist?
+
+18
+00:00:56,493 --> 00:00:58,438
+Is the change a focused feature?
+
+19
+00:00:58,473 --> 00:01:00,978
+Can the repository's own runner test it
+deterministically?
+
+20
+00:01:01,013 --> 00:01:05,078
+The critic can ask for one revision, and the
+factory checks for duplicates
+
+21
+00:01:05,113 --> 00:01:09,538
+before building. An author writes the
+instruction and reference change, and a
+
+22
+00:01:09,573 --> 00:01:12,438
+test writer works from the instruction
+separately.
+
+23
+00:01:12,473 --> 00:01:16,358
+For this submission, automated research
+supplied ideas, and the final drafts
+
+24
+00:01:16,393 --> 00:01:20,018
+were authored by a model through the
+factory's MCP tools.
+
+25
+00:01:20,793 --> 00:01:24,938
+Our task author was Claude Code running
+Claude Opus five point five,
+
+26
+00:01:24,973 --> 00:01:27,398
+connected to Task Factory over MCP.
+
+27
+00:01:27,433 --> 00:01:31,998
+The author turns an accepted feature idea
+into the instruction, the reference
+
+28
+00:01:32,033 --> 00:01:34,558
+implementation, and the hidden feature tests.
+
+29
+00:01:34,593 --> 00:01:39,078
+Claude Code uses the factory tools to
+scaffold the draft, submit it for
+
+30
+00:01:39,113 --> 00:01:41,438
+validation, and read any gate failures.
+
+31
+00:01:41,473 --> 00:01:45,618
+The factory's executed tests determine
+whether each package passes.
+
+32
+00:01:46,380 --> 00:01:49,505
+Here's the Click build from baseline through
+publication.
+
+33
+00:01:49,540 --> 00:01:53,445
+The runner pins the input, validates the
+committed drafts, runs the
+
+34
+00:01:53,480 --> 00:01:56,905
+validator's own challenge cases, and exports
+native and Harbor packages.
+
+35
+00:01:56,940 --> 00:02:00,405
+The rows fill in as each task clears the
+gates.
+
+36
+00:02:00,440 --> 00:02:04,345
+Notice the separate oracle and no-op controls
+for the factory grader.
+
+37
+00:02:04,380 --> 00:02:07,125
+The last column is Harbor's independent
+check.
+
+38
+00:02:07,160 --> 00:02:11,205
+The run writes its logs and the evidence
+report alongside the packages.
+
+39
+00:02:11,960 --> 00:02:13,845
+The two paths meet at validation.
+
+40
+00:02:13,880 --> 00:02:17,025
+Research, the critic, and the author produce
+a draft.
+
+41
+00:02:17,060 --> 00:02:19,905
+The pinned repository supplies a clean Docker
+baseline.
+
+42
+00:02:19,940 --> 00:02:23,245
+The gates bring those inputs together and
+verify the change.
+
+43
+00:02:23,280 --> 00:02:27,145
+The packages then go to Harbor and the agent
+benchmark, with the results
+
+44
+00:02:27,180 --> 00:02:28,965
+written to the evidence folder.
+
+45
+00:02:29,860 --> 00:02:31,485
+Let's open subcommand aliases.
+
+46
+00:02:31,520 --> 00:02:35,245
+The requirement is that a short name
+dispatches to the same command and
+
+47
+00:02:35,280 --> 00:02:37,605
+appears appropriately in help and completion.
+
+48
+00:02:37,640 --> 00:02:40,045
+This is the actual Harbor task folder.
+
+49
+00:02:40,080 --> 00:02:44,025
+You can see the instruction, Docker
+environment, test files, and patch.
+
+50
+00:02:44,060 --> 00:02:46,125
+Here's the generated Git diff.
+
+51
+00:02:46,160 --> 00:02:48,865
+It applies changes to Click's command code.
+
+52
+00:02:48,900 --> 00:02:51,085
+I'm showing it from the judge's side.
+
+53
+00:02:51,120 --> 00:02:54,845
+The evaluated agent receives the baseline
+repository and the instruction.
+
+54
+00:02:55,713 --> 00:02:59,738
+Here is the full reference diff from the
+published aliases package.
+
+55
+00:02:59,773 --> 00:03:02,838
+It adds the aliases parameter and validates
+the list.
+
+56
+00:03:02,873 --> 00:03:06,858
+The group checks for naming conflicts when
+commands are registered, resolves
+
+57
+00:03:06,893 --> 00:03:10,038
+aliases at dispatch, and keeps the canonical
+command name.
+
+58
+00:03:10,073 --> 00:03:13,898
+The remaining changes make aliases visible in
+help and completion.
+
+59
+00:03:13,933 --> 00:03:18,738
+The diff is paginated in file order so every
+hunk is available to inspect.
+
+60
+00:03:30,693 --> 00:03:33,238
+Read the gate log in execution order.
+
+61
+00:03:33,273 --> 00:03:35,438
+G zero checks the original tests.
+
+62
+00:03:35,473 --> 00:03:38,758
+G one checks the patch and protects test
+files.
+
+63
+00:03:38,793 --> 00:03:43,418
+G seven checks that APIs used by the hidden
+tests are existing or specified.
+
+64
+00:03:43,453 --> 00:03:47,038
+G two requires the new tests to pass with the
+patch.
+
+65
+00:03:47,073 --> 00:03:49,718
+G three requires them to fail without it.
+
+66
+00:03:49,753 --> 00:03:53,798
+G four checks regressions. G six checks
+deliberately broken patches, and G
+
+67
+00:03:53,833 --> 00:03:56,638
+five checks stability over three repeats.
+
+68
+00:03:56,673 --> 00:03:59,138
+The aliases task caught thirteen mutants.
+
+69
+00:03:59,173 --> 00:04:03,518
+Across the build, fifty-five were caught, and
+all eight validator self-tests
+
+70
+00:04:03,553 --> 00:04:05,198
+returned the expected verdicts.
+
+71
+00:04:06,013 --> 00:04:08,658
+In Harbor, nop leaves Click unchanged.
+
+72
+00:04:08,693 --> 00:04:13,198
+The regression suite stays green and the
+alias tests fail, giving zero.
+
+73
+00:04:13,233 --> 00:04:17,638
+Oracle applies the reference diff and both
+suites pass, giving one.
+
+74
+00:04:17,673 --> 00:04:21,818
+The saved Harbor matrix shows those two
+rewards for all five packages.
+
+75
+00:04:21,853 --> 00:04:25,818
+The verifier keeps separate feature and
+regression test lists, and any
+
+76
+00:04:25,853 --> 00:04:28,598
+regression failure sets the score to zero.
+
+77
+00:04:29,460 --> 00:04:32,065
+Now I'll open the Task Factory terminal.
+
+78
+00:04:32,100 --> 00:04:36,685
+Slash tasks lets me inspect the same aliases
+instruction and its test counts.
+
+79
+00:04:36,720 --> 00:04:40,525
+I'll open slash results to look at the saved
+agent run.
+
+80
+00:04:40,560 --> 00:04:45,105
+Mini SWE Agent with Gemini three point five
+Flash Lite resolved five of five
+
+81
+00:04:45,140 --> 00:04:47,845
+on one attempt per task in this run.
+
+82
+00:04:47,880 --> 00:04:50,785
+We also recorded an earlier four of five.
+
+83
+00:04:50,820 --> 00:04:55,045
+The model runs in a separate sandbox, and the
+grader checks its changes with
+
+84
+00:04:55,080 --> 00:04:59,865
+the hidden tests. That's the full pipeline,
+from a feature idea to an
+
+85
+00:04:59,900 --> 00:05:01,745
+independently verified coding task.
+
+86
+00:05:01,780 --> 00:05:02,445
+Thank you!

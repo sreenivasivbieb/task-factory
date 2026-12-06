@@ -3,12 +3,12 @@
 The submission is **pallets/click** at release 8.5.1 (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). It has 5
 new-feature tasks in Harbor 0.25 format. The full write-up is
 [`submission/click/TECHNICAL_EXPLANATION.md`](../submission/click/TECHNICAL_EXPLANATION.md), and every
-manual fix is in [`submission/click/PROVENANCE.md`](../submission/click/PROVENANCE.md).
+manual fix is in [`submission/click/PROVENANCE.md`](../submission/click/PROVENANCE.md). [Judge setup](../agent.md) · [Finished walkthrough](../submission/click/demo/task-factory-demo.mp4)
 
 ## Reproduce everything
 
 ```sh
-uv sync
+uv sync --locked --python 3.12
 bash scripts/track1.sh click                    # live dashboard; ~15 min from scratch; writes submission/click/
 bash scripts/track1.sh status click             # look at the results without running anything
 ```
@@ -17,8 +17,8 @@ bash scripts/track1.sh status click             # look at the results without ru
   - Linux or WSL2;
   - Docker Engine with Compose v2;
   - git;
-  - Python 3.11+ with uv;
-  - Harbor 0.25 on `PATH` (`uv tool install "harbor==0.25.*"`).
+  - Python 3.12 with uv for the submission environment;
+  - Harbor 0.25.0 on `PATH` (`uv tool install --python 3.12 'harbor==0.25.0'`).
   - The preflight step checks each of these and says what is missing.
 - **Model under test:** add `--benchmark mini-gemini:gemini/gemini-3.5-flash-lite` (`GEMINI_API_KEY`). Any
   other agent works the same way: `factory harness agents`.
@@ -50,8 +50,8 @@ flowchart LR
 
 | Stage | Command it runs | Output (under `submission/click/`) |
 |---|---|---|
-| Generate | `factory load`, `factory inspect`, `factory tasks add` per draft | native packages in `tasks/` |
-| Validate | the gates inside `tasks add`; `factory selftest` on the known-bad drafts | `tasks/<id>/validation/`, `evidence/gate_selftest.json` |
+| Prepare | `factory load` and `factory inspect` | Pinned repository, environment and baseline under `workdir/pipeline-click/` |
+| Validate drafts | the gates inside `factory tasks add` on the five committed drafts; `factory selftest` on the validation fixtures | `tasks/<id>/validation/`, `evidence/gate_selftest.json` |
 | Publish | `factory tasks publish` (native and Harbor) | `tasks/`, `harbor/` |
 | Sanity | `factory harness run --agent oracle` and `--agent noop` | must be 100 % and 0 % |
 | Harbor | `factory harbor-check` (Harbor's own `nop` and `oracle` agents) | `harbor-check/` |
@@ -62,7 +62,7 @@ flowchart LR
 
 | Criterion (participant guide) | Evidence | Mechanism |
 |---|---|---|
-| Implementation and repeatability | `scripts/track1.sh`, `configs/pipeline-click.toml`, `submission/click/track1_run.json`, `dashboard.svg` | One command from committed inputs. Each step is a file-to-file `factory` command. Pinned commit, base image by digest and pinned pytest. Deterministic task IDs, checksums, and a resumable run. 291 automated tests of the factory itself. |
+| Implementation and repeatability | `scripts/track1.sh`, `configs/pipeline-click.toml`, `submission/click/track1_run.json`, `dashboard.svg` | One command from committed inputs. Each step is a file-to-file `factory` command. Pinned commit, base image by digest and pinned pytest. Deterministic task IDs, checksums, and a resumable run. |
 | Validity and validation evidence | `submission/click/REPORT.md`, `harbor-check/`, `evidence/validation_matrix.csv`, `evidence/gate_selftest.json`, `tasks/<id>/validation/logs/` | Eight executed gates, including fail-to-pass per test, full pass-to-pass and mutation score 1.0. The self-test rejects 7 known-bad click drafts with their exact codes. oracle/noop run through the models' grader, plus Harbor's own nop/oracle. |
 | Task quality and novelty | `harbor/<id>/instruction.md`, `diversity/stats.json`, TECHNICAL_EXPLANATION.md §3 and §8 | Five features absent upstream, each in a different part of click. G7 makes each instruction name every API. Instruction similarity is 0.22 on average, with no near-duplicates. |
 

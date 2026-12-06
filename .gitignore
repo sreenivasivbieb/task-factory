@@ -1,4 +1,7 @@
 workdir/
+/video-production/
+/zod/
+/extras/
 __pycache__/
 *.py[cod]
 *.pyd
@@ -23,6 +26,17 @@ node_modules/
 *.env
 .mcp.json
 .claude/
+/.aws/
+/.ssh/
+/.codex/
+/factory.toml
+.git-credentials
+.netrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
 
 # Logs. The submission's Harbor trial folders (submission/click/harbor-check/{nop,oracle}/) are kept:
 # they hold the verifier output behind every reward in the Harbor matrix (validation evidence).

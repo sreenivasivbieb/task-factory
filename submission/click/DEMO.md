@@ -1,71 +1,60 @@
-# Walkthrough demo: script for the video (about 5 minutes)
+# Task Factory walkthrough
 
-The participant guide asks for "a video demonstration showing the pipeline operating end-to-end". The script
-below shows the pipeline from a clean state to finished evidence. Record it in a WSL/Linux terminal at least
-150 columns wide. Every command is real and can be repeated.
+[Watch the finished video](demo/task-factory-demo.mp4) · [Captions](demo/task-factory-demo.srt) · [Architecture diagram](demo/architecture.png) · [Media verification](demo/verification.json)
 
-**Video link:** _add the link here after uploading_
+The **5:05** walkthrough follows subcommand aliases through the Task Factory CLI and OpenCode-based TUI. It shows the Tavily adapter, critic, the Claude Code author connected over MCP, the pipeline architecture, and the complete 167-line reference diff. The recorded Click build, gate logs and saved Harbor and Gemini results show how the package was evaluated. The audio contains only Sarvam Manan narration.
 
-## 0:00 · What it is (20 s)
+| Time | Chapter |
+| --- | --- |
+| 0:00 | Task Factory opening |
+| 0:06 | Pin Click and verify the recorded baseline |
+| 0:28 | Tavily's feature search and query inputs |
+| 0:52 | Critic policy, refinement, duplicate checks and author/test-writer wiring |
+| 1:21 | The submitted author, Claude Code with Opus 5.5 via MCP |
+| 1:46 | Recorded Click build from validation to publication |
+| 2:12 | Architecture from discovery to independent grading |
+| 2:30 | Subcommand aliases instruction and test package |
+| 2:55 | Full reference diff, shown in file order |
+| 3:30 | All eight validation gates, mutation testing and validator self-test |
+| 4:06 | Harbor's independent `nop` and `oracle` results |
+| 4:29 | OpenCode TUI `/tasks` and `/results` with the saved Gemini benchmark |
+| 5:01 | Thank-you card |
 
-Show the top of `README.md`:
+## Follow the terminal walkthrough
 
-> "Task Factory turns a repository into validated feature tasks. One command builds 5 Harbor tasks on
-> pallets/click 8.5.1. Every task is proven by executed tests, including mutation testing, and Harbor's own
-> nop/oracle runs."
+After [setup](../../agent.md), run these commands from the repository root.
 
-## 0:20 · Inputs (40 s)
-
-```sh
-cat configs/pipeline-click.toml                 # repo + pinned 40-char commit + drafts + self-test fixtures
-ls examples/click/drafts/                       # the 5 task drafts
-ls examples/click/drafts/click-subcommand-aliases/   # requirements.md, after/ (reference), tests/ (hidden)
-ls examples/click/selftest/                     # 7 known-bad drafts + 1 good one
+```bash
+bash scripts/track1.sh status click
+bash scripts/track1.sh click --replay submission/click/track1_build.log
+uv run factory harbor-check submission/click/harbor --out workdir/judge-harbor
 ```
 
-## 1:00 · One command, live (2 min)
+The first command reads the saved results and the second replays the committed log. The third starts new Docker validation and saves its own results. [Recorded evidence](REPORT.md) · [Independent Harbor matrix](harbor-check/summary.md)
 
-```sh
-rm -rf workdir/pipeline-click                   # start from nothing
-bash scripts/track1.sh click
+## Open the same task in the TUI
+
+For an interactive review, build the TUI engine, prepare a separate Click clone at the base commit, and launch Task Factory from that clone. [Terminal installation](../../docs/terminal.md)
+
+```bash
+factory_root="$PWD"
+mkdir -p workdir/tui-demo
+uv run python scripts/build_terminal.py workdir/tui-demo/opencode-engine
+git clone https://github.com/pallets/click.git workdir/tui-demo/click
+git -C workdir/tui-demo/click checkout --detach cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+cp configs/click-hackathon.toml workdir/tui-demo/click/factory.toml
+
+cd "$factory_root/workdir/tui-demo/click"
+"$factory_root/.venv/bin/task-factory" chat
 ```
 
-Point at these while it runs:
-- **preflight:** Docker, Harbor 0.25, git, memory.
-- **stage 1:**
-  - clone and pin, then the baseline run (2434 tests);
-  - each task row filling in G0 … G5, its hidden tests and its mutants (for example "13/13");
-  - the self-test table: each known-bad draft rejected with its own code.
-- **stage 2:** the Harbor column filling with `✔ 0 / 1` (nop reward 0, oracle reward 1).
-- **the final panel:** 5/5 tasks, 55/55 mutants, self-test 8/8, oracle 100 %, noop 0 %, Harbor 5/5.
+The TUI reads a per-project task store. To open the aliases task, copy its native package into the demo project's store from a separate shell at the Task Factory root. The review actions apply to the demo copy.
 
-For a shorter video, replay a recorded run at full speed:
-`bash scripts/track1.sh click --replay workdir/logs/track1-click-<time>.log`.
-
-## 3:00 · Open one package (1 min)
-
-```sh
-P=submission/click/harbor/click-cf19179-subcommand-aliases-for-click-com-005
-cat $P/task.toml | head -20                     # base_commit, repository, license, author model
-sed -n 1,25p $P/instruction.md                  # the only file the AI under test sees
-head -30 $P/tests/test.sh                       # grader: 0 if a regression fails, else share of feature tests
-cat $P/environment/Dockerfile                   # base image pinned by digest, pytest pinned
+```bash
+task_id=click-cf19179-subcommand-aliases-for-click-com-005
+tui_workdir=$(uv run python -c 'from pathlib import Path; from factory.terminal_ops import project_workdir; print(project_workdir(Path("workdir/tui-demo/click")).root)')
+mkdir -p "$tui_workdir/tasks"
+cp -a "submission/click/tasks/$task_id" "$tui_workdir/tasks/"
 ```
 
-## 4:00 · Evidence and a model under test (1 min)
-
-```sh
-bash scripts/track1.sh status click             # the task matrix from the files on disk
-sed -n 1,40p submission/click/REPORT.md         # headline, validity matrix, leaderboard
-```
-
-Optionally show the benchmark stage:
-`bash scripts/track1.sh click --skip-harbor --benchmark mini-gemini:gemini/gemini-3.5-flash-lite`.
-Then show which tasks the model solved and how it failed the others (REPORT.md §4–5).
-
-## 4:40 · Close (20 s)
-
-Show `submission/click/PROVENANCE.md` and say:
-
-> "The tasks were written by a model (claude-opus-5-5), and every rejection and manual fix is listed. Only
-> executed checks decide validity, and the whole build reruns from one command."
+Open `/tasks`, select **Subcommand aliases for click commands and groups**, then choose **Show details**. The page displays the public instruction, base commit and test counts. To try a model attempt, run `/setup` with Docker, connect a provider with `/connect`, then use `/run-task` and inspect the verdict in `/results`. [TUI commands](../../docs/terminal.md#commands)
